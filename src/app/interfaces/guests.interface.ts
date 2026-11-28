@@ -230,6 +230,7 @@ export interface IQueryParamsGuests {
   continent?: string;
   region?: string;
   country?: string;
+  livingIn?: string;
   // Slugs, for example "new-york".
   hometownState?: string;
   livingInState?: string;

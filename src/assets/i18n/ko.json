@@ -117,7 +117,8 @@
     "UNKNOWN_COUNTRY": "알 수 없는 국가",
     "VIEW_GUESTS": "게스트 보기",
     "VIEW_GUEST": "게스트 보기",
-    "COUNTRIES_VISITED": "방문한 국가"
+    "COUNTRIES_VISITED": "방문한 국가",
+    "AGE_YEARS": "{{age}}세"
   },
   "GUESTS_CARDS": {
     "GUEST": "명",
