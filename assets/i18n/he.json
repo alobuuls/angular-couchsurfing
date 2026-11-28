@@ -117,7 +117,8 @@
     "UNKNOWN_COUNTRY": "מדינה לא ידועה",
     "VIEW_GUESTS": "צפייה באורחים",
     "VIEW_GUEST": "הצגת אורח",
-    "COUNTRIES_VISITED": "מדינות שבהן ביקר"
+    "COUNTRIES_VISITED": "מדינות שבהן ביקר",
+    "AGE_YEARS": "{{age}} שנים"
   },
   "GUESTS_CARDS": {
     "GUEST": "אורח",

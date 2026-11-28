@@ -117,7 +117,8 @@
     "UNKNOWN_COUNTRY": "País desconhecido",
     "VIEW_GUESTS": "Ver hóspedes",
     "VIEW_GUEST": "Ver hóspede",
-    "COUNTRIES_VISITED": "Países visitados"
+    "COUNTRIES_VISITED": "Países visitados",
+    "AGE_YEARS": "{{age}} anos"
   },
   "GUESTS_CARDS": {
     "GUEST": "hóspede",
