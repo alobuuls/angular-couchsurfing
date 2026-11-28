@@ -26,6 +26,7 @@ export class GuestsService {
     limit = 10,
     page = 1,
     country,
+    livingIn,
     from,
     to,
     groupType,
@@ -49,6 +50,7 @@ export class GuestsService {
     let params = new HttpParams().set('limit', String(limit)).set('page', String(page));
 
     if (country) params = params.set('country', country);
+    if (livingIn) params = params.set('livingIn', livingIn);
     if (from) params = params.set('from', from);
     if (to) params = params.set('to', to);
     if (continent) params = params.set('continent', continent);

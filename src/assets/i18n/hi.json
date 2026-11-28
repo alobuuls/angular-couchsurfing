@@ -117,7 +117,8 @@
     "UNKNOWN_COUNTRY": "अज्ञात देश",
     "VIEW_GUESTS": "मेहमान देखें",
     "VIEW_GUEST": "मेहमान देखें",
-    "COUNTRIES_VISITED": "देखे गए देश"
+    "COUNTRIES_VISITED": "देखे गए देश",
+    "AGE_YEARS": "{{age}} वर्ष"
   },
   "GUESTS_CARDS": {
     "GUEST": "मेहमान",

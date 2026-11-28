@@ -17,5 +17,31 @@
 </div>
 
 <div class="map-wrapper">
+  <div class="map-location-switch" role="radiogroup" [attr.aria-label]="'MAP.SHOW_BY' | translate">
+    <button
+      type="button"
+      role="radio"
+      class="map-location-option"
+      [class.is-active]="!isLivingInMode"
+      [attr.aria-checked]="!isLivingInMode"
+      (click)="setLocationMode('hometown')"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">flag</span>
+      <span class="map-location-label">{{ 'GUESTS_TABLE.HOMETOWN' | translate }}</span>
+    </button>
+
+    <button
+      type="button"
+      role="radio"
+      class="map-location-option"
+      [class.is-active]="isLivingInMode"
+      [attr.aria-checked]="isLivingInMode"
+      (click)="setLocationMode('livingIn')"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">home</span>
+      <span class="map-location-label">{{ 'GUESTS_TABLE.LIVING_IN' | translate }}</span>
+    </button>
+  </div>
+
   <div #mapCtn id="guests-map" class="map"></div>
 </div>

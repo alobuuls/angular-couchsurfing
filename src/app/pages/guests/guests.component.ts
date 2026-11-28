@@ -632,6 +632,7 @@ export class GuestsComponent implements OnInit {
       continent: str('continent'),
       region: str('region'),
       country: str('country'),
+      livingIn: str('livingIn'),
       hometownState: str('hometownState'),
       livingInState: str('livingInState'),
       from: str('from'),
