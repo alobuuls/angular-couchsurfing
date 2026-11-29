@@ -13,7 +13,8 @@ import { GeonameService } from '@shared/services/geoname.service';
 
 // Helpers
 import { isGroup } from '@utils';
-import { getGuestDetailRoute } from '../../../utils/helpers/guest-routing.utils';
+import { getGuestDetailRoute } from '@utils';
+import { GuestsNavigationService } from '@pages/guests/services/guests-navigation.service';
 
 @Component({
   selector: 'guests-table',
@@ -21,8 +22,6 @@ import { getGuestDetailRoute } from '../../../utils/helpers/guest-routing.utils'
   styleUrls: ['./guests-table.component.css'],
 })
 export class GuestsTableComponent {
-  getGuestDetailRoute = getGuestDetailRoute;
-
   _format = inject(FormatService);
   csUrl: string = 'https://www.couchsurfing.com/c/users/';
 
@@ -32,6 +31,7 @@ export class GuestsTableComponent {
 
   private _data: IGuestTableRow[] = [];
   private readonly _geoname = inject(GeonameService);
+  private _nav = inject(GuestsNavigationService);
 
   @Input() set data(value: IGuestTableRow[]) {
     this._data = value ?? [];
@@ -76,5 +76,10 @@ export class GuestsTableComponent {
 
   trackByIndexAge(index: number): number {
     return index;
+  }
+
+  // View guest details
+  async navigateToDetail(guest: IGuestListItem): Promise<void> {
+    await this._nav.toDetail(getGuestDetailRoute(guest));
   }
 }

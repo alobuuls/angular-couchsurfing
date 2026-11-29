@@ -9,6 +9,7 @@ import { GUEST_GENDER_CONFIG, createElement, getGuestLocation, toCountryCode } f
 
 import type { LocationMode, MapArea } from '@type/guests-map.types';
 import { CountryResolverService } from '@pages/guests/services/country-resolver.service';
+import { GuestsNavigationService } from '../services/guests-navigation.service';
 
 /**
  * Builds popup content as real DOM nodes (no innerHTML, so remote names can't inject markup) and
@@ -24,6 +25,7 @@ export class GuestsMapPopupFactory {
   private readonly _translate = inject(TranslateService);
   private readonly _geoname = inject(GeonameService);
   private readonly _resolver = inject(CountryResolverService);
+  private readonly _nav = inject(GuestsNavigationService);
 
   // COUNTRY / UK NATION
   createAreaPopup(area: MapArea, mode: LocationMode): HTMLElement {
@@ -82,16 +84,16 @@ export class GuestsMapPopupFactory {
   }
 
   private openGuests(code: string, area: MapArea, mode: LocationMode): void {
-    // Leaflet runs outside Angular: navigation must go back inside the zone.
     this._zone.run(() => {
       if (area.count === 1 && area.guestIds.length === 1) {
-        void this._router.navigate(['/guests', area.guestIds[0]]);
+        void this._nav.toGuest(area.guestIds[0]);
         return;
       }
-
-      // hometown mode filters by `country`; living-in mode filters by `livingIn`
       const filterParam = mode === 'livingIn' ? 'livingIn' : 'country';
-      void this._router.navigate(['/guests'], { queryParams: { view: 'cards', [filterParam]: code } });
+
+      this._nav.toList({
+        [filterParam]: code,
+      });
     });
   }
 
@@ -148,7 +150,10 @@ export class GuestsMapPopupFactory {
     button.disabled = !person.guestId;
     button.addEventListener('click', () => {
       if (!person.guestId) return;
-      this._zone.run(() => void this._router.navigate(['/guests', person.guestId]));
+
+      this._zone.run(() => {
+        void this._nav.toGuest(person.guestId!);
+      });
     });
     container.append(button);
 

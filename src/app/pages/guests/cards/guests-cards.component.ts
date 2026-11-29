@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, Output, SimpleChanges, inject, NgZone, OnDestroy, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, ElementRef } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs/operators';
-import { Router } from '@angular/router';
 
 // Services
 import { GuestsService } from '@pages/guests/services/guests.service';
@@ -10,6 +9,7 @@ import { GeonameService } from '@shared/services/geoname.service';
 import { LanguageService } from '@core/services/language.service';
 import { AlertsService } from '@core/services/alerts.service';
 import { ErrorHandlerService } from '@core/services/err-handler.service';
+import { GuestsNavigationService } from '@pages/guests/services/guests-navigation.service';
 
 // Interfaces
 import { IGuestTableMember, IGuestTableRow, DataState } from '@interfaces/data-structure-api';
@@ -52,7 +52,7 @@ export class GuestsCardsComponent implements OnInit, OnDestroy {
   private readonly _geoname = inject(GeonameService);
   private readonly _alerts = inject(AlertsService);
   private readonly _errHandler = inject(ErrorHandlerService);
-  private readonly _router = inject(Router);
+  private readonly _nav = inject(GuestsNavigationService);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly _element = inject(ElementRef<HTMLElement>);
 
@@ -248,46 +248,7 @@ export class GuestsCardsComponent implements OnInit, OnDestroy {
 
   // NAVIGATE TO GUEST/GROUP DETAIL WITH VIEW TRANSITION
   async navigateWithTransition(guest: IGuestListItem): Promise<void> {
-    // Get the route corresponding to the selected guest or group.
-    const route = getGuestDetailRoute(guest);
-
-    // Store the current URL to return to the same view and preserve its query parameters.
-    const returnUrl = this._router.url;
-
-    // Extend the Document type to include the native View Transitions API.
-    // The optional (?) indicates that the browser might not support this API.
-    const documentWithTransitions = document as Document & {
-      startViewTransition?: (callback: () => Promise<void>) => {
-        finished: Promise<void>;
-      };
-    };
-
-    // FALLBACK: Navigate normally if the browser does not support View Transitions.
-    if (!documentWithTransitions.startViewTransition) {
-      await this._router.navigate(route, {
-        state: { returnUrl },
-      });
-      return;
-    }
-
-    // Add the forward class to <html> to trigger the forward CSS animations.
-    const root = document.documentElement;
-    root.classList.add('forward');
-
-    try {
-      // Start the View Transition and navigate to the guest or group detail.
-      const transition = documentWithTransitions.startViewTransition(async () => {
-        await this._router.navigate(route, {
-          state: { returnUrl },
-        });
-      });
-
-      // Wait until the visual transition finishes.
-      await transition.finished;
-    } finally {
-      // Remove the forward class to prevent it from affecting future navigations.
-      root.classList.remove('forward');
-    }
+    await this._nav.toDetail(getGuestDetailRoute(guest));
   }
 
   formatDate(value: Date | string): string {
