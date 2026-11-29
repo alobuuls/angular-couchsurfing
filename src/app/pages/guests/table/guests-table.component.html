@@ -272,15 +272,16 @@
       </th>
       <td mat-cell *matCellDef="let guest">
         <div class="actions">
-          <a
+          <button
+            type="button"
             [matTooltip]="'GUESTS_TABLE.VIEW_GUEST' | translate"
             [attr.aria-label]="guest.people[0].fullName + ' — ' + ('GUESTS_TABLE.VIEW_GUEST' | translate)"
             mat-icon-button
             class="btn-detail"
-            [routerLink]="getGuestDetailRoute(guest)"
+            (click)="navigateToDetail(guest)"
           >
             <mat-icon class="material-symbols-outlined" fontIcon="visibility" />
-          </a>
+          </button>
 
           <a
             [matTooltip]="'GUESTS_TABLE.EDIT_GUEST' | translate"

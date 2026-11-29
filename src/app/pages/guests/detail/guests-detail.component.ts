@@ -13,6 +13,7 @@ import { Continents, Regions } from '@type/word.types';
 
 // Utils
 import { formatLocation, getValidValues, hasValue } from '@utils';
+import { GuestsNavigationService } from '../services/guests-navigation.service';
 
 @Component({
   selector: 'guests-detail',
@@ -34,7 +35,7 @@ export class GuestsDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private _guests = inject(GuestsService);
   private readonly _geoname = inject(GeonameService);
-  private readonly _router = inject(Router);
+  private readonly _nav = inject(GuestsNavigationService);
 
   ngOnInit(): void {
     this.getById();
@@ -93,39 +94,6 @@ export class GuestsDetailComponent implements OnInit {
 
   // NAVIGATE BACK WITH VIEW TRANSITION
   async goBack(): Promise<void> {
-    // Get the previous URL stored when navigating to the guest detail.
-    // If no previous URL exists, redirect to /guests.
-    const returnUrl = history.state?.returnUrl || '/guests';
-
-    // Extend the Document type to include the native View Transitions API.
-    // The optional (?) indicates that the browser might not support this API.
-    const documentWithTransitions = document as Document & {
-      startViewTransition?: (callback: () => Promise<void>) => {
-        finished: Promise<void>;
-      };
-    };
-
-    // FALLBACK: Navigate normally if the browser does not support View Transitions.
-    if (!documentWithTransitions.startViewTransition) {
-      await this._router.navigateByUrl(returnUrl);
-      return;
-    }
-
-    // Add the backward class to <html> to trigger the reverse CSS animations.
-    const root = document.documentElement;
-    root.classList.add('backward');
-
-    try {
-      // Start the View Transition and navigate to the previous URL.
-      const transition = documentWithTransitions.startViewTransition(async () => {
-        await this._router.navigateByUrl(returnUrl);
-      });
-
-      // Wait until the visual transition finishes.
-      await transition.finished;
-    } finally {
-      // Remove the backward class to prevent it from affecting future navigations.
-      root.classList.remove('backward');
-    }
+    await this._nav.goBack();
   }
 }

@@ -224,11 +224,6 @@ export class GuestBirthdaysChartComponent extends StatsChartContainer {
     };
   }
 
-  // Cells are created month by month with 31 days each.
-  private getCalendarPosition(index: number): { month: number; day: number } {
-    return { month: Math.floor(index / 31) + 1, day: (index % 31) + 1 };
-  }
-
   private navigateToBirthday(month: number, day: number): void {
     const pad = (value: number) => String(value).padStart(2, '0');
     this._nav.toList({ birthDate: `${pad(month)}-${pad(day)}` });
