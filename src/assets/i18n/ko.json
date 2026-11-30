@@ -898,5 +898,35 @@
     "BTN_BACK": "이전 페이지로 돌아가기",
     "BTN_HOME": "홈 페이지로 돌아가기",
     "GOOD_LUCK": "행운을 빕니다 😁"
+  },
+  "SETTINGS": {
+    "TITLE": "설정",
+    "SUBTITLE": "나만의 CouchSurfing 경험을 설정하세요",
+    "CLOSE": "설정 닫기",
+    "SIDEBAR": {
+      "PREFERENCES": "환경설정",
+      "NAVIGATION": "설정 탐색",
+      "GENERAL": "일반"
+    },
+    "SECTIONS": {
+      "APPEARANCE": "화면 모양",
+      "LANGUAGE": "언어",
+      "ANIMATIONS": "애니메이션",
+      "LAYOUT": "레이아웃",
+      "TABLE": "테이블",
+      "TOAST": "알림",
+      "MAP": "지도",
+      "OTHER": "기타 설정"
+    },
+    "APPEARANCE": {
+      "EYEBROW": "개인화",
+      "DESCRIPTION": "애플리케이션의 시각적 모양을 사용자 지정합니다.",
+      "PLACEHOLDER_TITLE": "나만의 방식으로 경험하기",
+      "PLACEHOLDER_DESCRIPTION": "여기에서 테마와 색상 팔레트를 선택하고 나만의 스타일을 만들 수 있습니다."
+    },
+    "FOOTER": {
+      "TITLE": "CouchSurfing 설정",
+      "DESCRIPTION": "환경설정이 로컬에 저장되었습니다"
+    }
   }
 }
