@@ -898,5 +898,35 @@
     "BTN_BACK": "前のページに戻る",
     "BTN_HOME": "ホームページに戻る",
     "GOOD_LUCK": "幸運を祈ります 😁"
+  },
+  "SETTINGS": {
+    "TITLE": "設定",
+    "SUBTITLE": "CouchSurfingの利用体験をカスタマイズ",
+    "CLOSE": "設定を閉じる",
+    "SIDEBAR": {
+      "PREFERENCES": "環境設定",
+      "NAVIGATION": "設定ナビゲーション",
+      "GENERAL": "一般"
+    },
+    "SECTIONS": {
+      "APPEARANCE": "外観",
+      "LANGUAGE": "言語",
+      "ANIMATIONS": "アニメーション",
+      "LAYOUT": "レイアウト",
+      "TABLE": "テーブル",
+      "TOAST": "通知",
+      "MAP": "地図",
+      "OTHER": "その他の設定"
+    },
+    "APPEARANCE": {
+      "EYEBROW": "パーソナライズ",
+      "DESCRIPTION": "アプリケーションの外観をカスタマイズします。",
+      "PLACEHOLDER_TITLE": "自分らしい体験を",
+      "PLACEHOLDER_DESCRIPTION": "ここではテーマやカラーパレットを選択し、独自のスタイルを作成できます。"
+    },
+    "FOOTER": {
+      "TITLE": "CouchSurfingの設定",
+      "DESCRIPTION": "設定はローカルに保存されます"
+    }
   }
 }

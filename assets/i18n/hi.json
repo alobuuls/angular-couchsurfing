@@ -898,5 +898,35 @@
     "BTN_BACK": "पिछले पृष्ठ पर वापस जाएँ",
     "BTN_HOME": "मुखपृष्ठ पर वापस जाएँ",
     "GOOD_LUCK": "शुभकामनाएँ 😁"
+  },
+  "SETTINGS": {
+    "TITLE": "सेटिंग्स",
+    "SUBTITLE": "अपने CouchSurfing अनुभव को अपनी पसंद के अनुसार बनाएँ",
+    "CLOSE": "सेटिंग्स बंद करें",
+    "SIDEBAR": {
+      "PREFERENCES": "प्राथमिकताएँ",
+      "NAVIGATION": "सेटिंग्स नेविगेशन",
+      "GENERAL": "सामान्य"
+    },
+    "SECTIONS": {
+      "APPEARANCE": "रूप-रंग",
+      "LANGUAGE": "भाषा",
+      "ANIMATIONS": "एनिमेशन",
+      "LAYOUT": "लेआउट",
+      "TABLE": "टेबल",
+      "TOAST": "सूचनाएँ",
+      "MAP": "मानचित्र",
+      "OTHER": "अन्य सेटिंग्स"
+    },
+    "APPEARANCE": {
+      "EYEBROW": "निजीकरण",
+      "DESCRIPTION": "अपने एप्लिकेशन के दृश्य स्वरूप को अनुकूलित करें।",
+      "PLACEHOLDER_TITLE": "आपका अनुभव, आपकी पसंद",
+      "PLACEHOLDER_DESCRIPTION": "यहाँ आप थीम, रंगों का पैलेट चुन सकेंगे और अपनी खुद की शैलियाँ बना सकेंगे।"
+    },
+    "FOOTER": {
+      "TITLE": "CouchSurfing सेटिंग्स",
+      "DESCRIPTION": "प्राथमिकताएँ स्थानीय रूप से सहेजी गई हैं"
+    }
   }
 }
