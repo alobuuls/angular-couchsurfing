@@ -898,5 +898,35 @@
     "BTN_BACK": "Voltar à página anterior",
     "BTN_HOME": "Voltar à página inicial",
     "GOOD_LUCK": "Boa sorte 😁"
+  },
+  "SETTINGS": {
+    "TITLE": "Configurações",
+    "SUBTITLE": "Personalize sua experiência no CouchSurfing",
+    "CLOSE": "Fechar configurações",
+    "SIDEBAR": {
+      "PREFERENCES": "PREFERÊNCIAS",
+      "NAVIGATION": "Navegação das configurações",
+      "GENERAL": "GERAL"
+    },
+    "SECTIONS": {
+      "APPEARANCE": "Aparência",
+      "LANGUAGE": "Idioma",
+      "ANIMATIONS": "Animações",
+      "LAYOUT": "Layout",
+      "TABLE": "Tabelas",
+      "TOAST": "Notificações",
+      "MAP": "Mapa",
+      "OTHER": "Outras configurações"
+    },
+    "APPEARANCE": {
+      "EYEBROW": "PERSONALIZAÇÃO",
+      "DESCRIPTION": "Personalize a aparência visual do seu aplicativo.",
+      "PLACEHOLDER_TITLE": "Sua experiência, do seu jeito",
+      "PLACEHOLDER_DESCRIPTION": "Aqui você poderá escolher um tema, uma paleta de cores e criar seus próprios estilos."
+    },
+    "FOOTER": {
+      "TITLE": "Configurações do CouchSurfing",
+      "DESCRIPTION": "Preferências salvas localmente"
+    }
   }
 }

@@ -1,7 +1,10 @@
-<app-menu></app-menu>
+<app-menu (settingsClick)="openSettings()"></app-menu>
 
 <main class="main-content">
   <router-outlet></router-outlet>
 </main>
+
+<!-- Settings modal -->
+<settings-modal *ngIf="isSettingsOpen" (close)="closeSettings()"></settings-modal>
 
 <!-- <app-footer></app-footer> -->

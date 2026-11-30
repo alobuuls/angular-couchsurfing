@@ -897,5 +897,35 @@
     "BTN_BACK": "חזרה לדף הקודם",
     "BTN_HOME": "חזרה לדף הבית",
     "GOOD_LUCK": "בהצלחה 😁"
+  },
+  "SETTINGS": {
+    "TITLE": "הגדרות",
+    "SUBTITLE": "התאם אישית את חוויית השימוש שלך ב-CouchSurfing",
+    "CLOSE": "סגירת ההגדרות",
+    "SIDEBAR": {
+      "PREFERENCES": "העדפות",
+      "NAVIGATION": "ניווט בהגדרות",
+      "GENERAL": "כללי"
+    },
+    "SECTIONS": {
+      "APPEARANCE": "מראה",
+      "LANGUAGE": "שפה",
+      "ANIMATIONS": "אנימציות",
+      "LAYOUT": "פריסה",
+      "TABLE": "טבלאות",
+      "TOAST": "התראות",
+      "MAP": "מפה",
+      "OTHER": "הגדרות נוספות"
+    },
+    "APPEARANCE": {
+      "EYEBROW": "התאמה אישית",
+      "DESCRIPTION": "התאם אישית את המראה החזותי של האפליקציה שלך.",
+      "PLACEHOLDER_TITLE": "החוויה שלך, בדרך שלך",
+      "PLACEHOLDER_DESCRIPTION": "כאן תוכל לבחור ערכת נושא, פלטת צבעים וליצור סגנונות משלך."
+    },
+    "FOOTER": {
+      "TITLE": "הגדרות CouchSurfing",
+      "DESCRIPTION": "ההעדפות נשמרו באופן מקומי"
+    }
   }
 }

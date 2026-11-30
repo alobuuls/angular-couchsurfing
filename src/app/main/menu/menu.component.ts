@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, inject, OnInit } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, inject, OnInit, Output } from '@angular/core';
 
 /* Services */
 import { ThemePalette, ThemeService } from '@core/services/theme.service';
@@ -13,6 +13,13 @@ import { Language } from '@type/word.types';
   styleUrls: ['./menu.component.css'],
 })
 export class MenuComponent implements OnInit {
+  @Output() settingsClick = new EventEmitter<void>();
+
+  openSettings(): void {
+    this.closeSelectors();
+    this.settingsClick.emit();
+  }
+
   // Navigation
   showNabBar = false;
 

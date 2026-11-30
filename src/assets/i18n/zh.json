@@ -902,5 +902,35 @@
     "BTN_BACK": "返回上一页",
     "BTN_HOME": "返回首页",
     "GOOD_LUCK": "祝您好运 😁"
+  },
+  "SETTINGS": {
+    "TITLE": "设置",
+    "SUBTITLE": "个性化您的 CouchSurfing 使用体验",
+    "CLOSE": "关闭设置",
+    "SIDEBAR": {
+      "PREFERENCES": "偏好设置",
+      "NAVIGATION": "设置导航",
+      "GENERAL": "常规"
+    },
+    "SECTIONS": {
+      "APPEARANCE": "外观",
+      "LANGUAGE": "语言",
+      "ANIMATIONS": "动画",
+      "LAYOUT": "布局",
+      "TABLE": "表格",
+      "TOAST": "通知",
+      "MAP": "地图",
+      "OTHER": "其他设置"
+    },
+    "APPEARANCE": {
+      "EYEBROW": "个性化",
+      "DESCRIPTION": "自定义应用程序的视觉外观。",
+      "PLACEHOLDER_TITLE": "打造属于您的体验",
+      "PLACEHOLDER_DESCRIPTION": "您可以在这里选择主题、配色方案并创建自己的样式。"
+    },
+    "FOOTER": {
+      "TITLE": "CouchSurfing 设置",
+      "DESCRIPTION": "偏好设置已保存在本地"
+    }
   }
 }
