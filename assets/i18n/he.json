@@ -919,9 +919,25 @@
     },
     "APPEARANCE": {
       "EYEBROW": "התאמה אישית",
-      "DESCRIPTION": "התאם אישית את המראה החזותי של האפליקציה שלך.",
-      "PLACEHOLDER_TITLE": "החוויה שלך, בדרך שלך",
-      "PLACEHOLDER_DESCRIPTION": "כאן תוכל לבחור ערכת נושא, פלטת צבעים וליצור סגנונות משלך."
+      "THEME_MODE": "מצב ערכת נושא",
+      "THEME_MODE_DESCRIPTION": "בחר כיצד ייקבע המראה של האפליקציה שלך.",
+      "SYSTEM": "מערכת",
+      "LIGHT": "בהיר",
+      "DARK": "כהה",
+      "PALETTE": "ערכת צבעים",
+      "PALETTE_DESCRIPTION": "בחר את ערכת הצבעים שבה ברצונך להשתמש.",
+      "CREATE_THEME": "ערכת נושא מותאמת אישית",
+      "CREATE_THEME_DESCRIPTION": "צור ערכת צבעים משלך והתאם אישית כל פרט.",
+      "COMING_SOON": "בקרוב",
+      "SYSTEM": "מערכת",
+      "LIGHT": "בהיר",
+      "DARK": "כהה",
+      "PALETTES": {
+        "OCEAN": "כחול אוקיינוס",
+        "COASTAL": "נווד חופים",
+        "PINK": "פריחה ורודה",
+        "LAVENDER": "נווד לבנדר"
+      }
     },
     "FOOTER": {
       "TITLE": "הגדרות CouchSurfing",

@@ -921,8 +921,25 @@
     "APPEARANCE": {
       "EYEBROW": "PERSONALISIERUNG",
       "DESCRIPTION": "Passe das visuelle Erscheinungsbild deiner Anwendung an.",
-      "PLACEHOLDER_TITLE": "Dein Erlebnis, dein Stil",
-      "PLACEHOLDER_DESCRIPTION": "Hier kannst du ein Design und eine Farbpalette auswählen sowie eigene Stile erstellen."
+      "THEME_MODE": "Designmodus",
+      "THEME_MODE_DESCRIPTION": "Lege fest, wie das Erscheinungsbild deiner Anwendung bestimmt wird.",
+      "SYSTEM": "System",
+      "LIGHT": "Hell",
+      "DARK": "Dunkel",
+      "PALETTE": "Farbpalette",
+      "PALETTE_DESCRIPTION": "Wähle das Farbschema aus, das du verwenden möchtest.",
+      "CREATE_THEME": "Eigenes Design",
+      "CREATE_THEME_DESCRIPTION": "Erstelle deine eigene Farbpalette und gestalte jedes Detail individuell.",
+      "COMING_SOON": "Demnächst verfügbar",
+      "SYSTEM": "System",
+      "LIGHT": "Hell",
+      "DARK": "Dunkel",
+      "PALETTES": {
+        "OCEAN": "Ozeanblau",
+        "COASTAL": "Küsten-Nomade",
+        "PINK": "Rosa Blütenzauber",
+        "LAVENDER": "Lavendel-Nomade"
+      }
     },
     "FOOTER": {
       "TITLE": "CouchSurfing-Einstellungen",

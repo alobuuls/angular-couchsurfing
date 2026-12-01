@@ -921,8 +921,25 @@
     "APPEARANCE": {
       "EYEBROW": "निजीकरण",
       "DESCRIPTION": "अपने एप्लिकेशन के दृश्य स्वरूप को अनुकूलित करें।",
-      "PLACEHOLDER_TITLE": "आपका अनुभव, आपकी पसंद",
-      "PLACEHOLDER_DESCRIPTION": "यहाँ आप थीम, रंगों का पैलेट चुन सकेंगे और अपनी खुद की शैलियाँ बना सकेंगे।"
+      "THEME_MODE": "थीम मोड",
+      "THEME_MODE_DESCRIPTION": "चुनें कि आपके ऐप का रूप-रंग कैसे निर्धारित किया जाए।",
+      "SYSTEM": "सिस्टम",
+      "LIGHT": "हल्का",
+      "DARK": "गहरा",
+      "PALETTE": "रंग पैलेट",
+      "PALETTE_DESCRIPTION": "वह रंग योजना चुनें जिसका आप उपयोग करना चाहते हैं।",
+      "CREATE_THEME": "कस्टम थीम",
+      "CREATE_THEME_DESCRIPTION": "अपना रंग पैलेट बनाएँ और हर विवरण को अपनी पसंद के अनुसार अनुकूलित करें।",
+      "COMING_SOON": "जल्द आ रहा है",
+      "SYSTEM": "सिस्टम",
+      "LIGHT": "हल्का",
+      "DARK": "गहरा",
+      "PALETTES": {
+        "OCEAN": "समुद्री नीला",
+        "COASTAL": "तटीय घुमक्कड़",
+        "PINK": "गुलाबी फूल",
+        "LAVENDER": "लैवेंडर घुमक्कड़"
+      }
     },
     "FOOTER": {
       "TITLE": "CouchSurfing सेटिंग्स",

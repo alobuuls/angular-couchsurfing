@@ -925,8 +925,25 @@
     "APPEARANCE": {
       "EYEBROW": "个性化",
       "DESCRIPTION": "自定义应用程序的视觉外观。",
-      "PLACEHOLDER_TITLE": "打造属于您的体验",
-      "PLACEHOLDER_DESCRIPTION": "您可以在这里选择主题、配色方案并创建自己的样式。"
+      "THEME_MODE": "主题模式",
+      "THEME_MODE_DESCRIPTION": "选择应用程序外观的确定方式。",
+      "SYSTEM": "跟随系统",
+      "LIGHT": "浅色",
+      "DARK": "深色",
+      "PALETTE": "配色方案",
+      "PALETTE_DESCRIPTION": "选择你想使用的配色方案。",
+      "CREATE_THEME": "自定义主题",
+      "CREATE_THEME_DESCRIPTION": "创建自己的配色方案，自定义每一个细节。",
+      "COMING_SOON": "即将推出",
+      "SYSTEM": "跟随系统",
+      "LIGHT": "浅色",
+      "DARK": "深色",
+      "PALETTES": {
+        "OCEAN": "海洋蓝",
+        "COASTAL": "海岸游牧",
+        "PINK": "粉色花语",
+        "LAVENDER": "薰衣草游牧"
+      }
     },
     "FOOTER": {
       "TITLE": "CouchSurfing 设置",
