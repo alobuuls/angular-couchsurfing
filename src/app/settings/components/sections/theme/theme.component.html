@@ -1,0 +1,82 @@
+<div class="appearance-settings">
+  <!-- THEME MODE -->
+  <section class="appearance-group">
+    <div class="appearance-group-header">
+      <h3>{{ 'SETTINGS.APPEARANCE.THEME_MODE' | translate }}</h3>
+      <p>{{ 'SETTINGS.APPEARANCE.THEME_MODE_DESCRIPTION' | translate }}</p>
+    </div>
+
+    <div class="theme-mode-options" role="radiogroup" aria-label="Theme mode">
+      <label
+        *ngFor="let preference of themePreferences"
+        class="theme-mode-option"
+        [class.selected]="currentThemePreference === preference.value"
+      >
+        <input
+          type="radio"
+          name="themePreference"
+          [value]="preference.value"
+          [checked]="currentThemePreference === preference.value"
+          (change)="selectThemePreference(preference.value)"
+        />
+
+        <span class="custom-radio"></span>
+        <span class="option-label">
+          {{ preference.label | translate }}
+        </span>
+      </label>
+    </div>
+  </section>
+
+  <!-- COLOR PALETTE -->
+  <section class="appearance-group">
+    <div class="appearance-group-header">
+      <h3>{{ 'SETTINGS.APPEARANCE.PALETTE' | translate }}</h3>
+      <p>{{ 'SETTINGS.APPEARANCE.PALETTE_DESCRIPTION' | translate }}</p>
+    </div>
+
+    <div class="palette-grid" role="radiogroup" aria-label="Color palette">
+      <label
+        *ngFor="let palette of themePalettes"
+        class="palette-card"
+        [class.selected]="currentPalette === palette.value"
+        [class.palette-ocean]="palette.value === 'ocean'"
+        [class.palette-coastal]="palette.value === 'coastal'"
+        [class.palette-pink]="palette.value === 'pink'"
+        [class.palette-lavender]="palette.value === 'lavender'"
+      >
+        <input
+          type="radio"
+          name="themePalette"
+          [value]="palette.value"
+          [checked]="currentPalette === palette.value"
+          (change)="selectPalette(palette.value)"
+        />
+
+        <div class="palette-preview">
+          <span class="palette-color primary"></span>
+          <span class="palette-color secondary"></span>
+          <span class="palette-color accent"></span>
+        </div>
+
+        <div class="palette-info">
+          <span class="palette-name">{{ palette.label | translate }}</span>
+          <span class="custom-radio"></span>
+        </div>
+      </label>
+    </div>
+  </section>
+
+  <!-- CREATE CUSTOM THEME -->
+  <section class="appearance-group create-theme-section">
+    <div class="appearance-group-header">
+      <h3>{{ 'SETTINGS.APPEARANCE.CREATE_THEME' | translate }}</h3>
+      <p>{{ 'SETTINGS.APPEARANCE.CREATE_THEME_DESCRIPTION' | translate }}</p>
+    </div>
+
+    <button type="button" class="create-theme-button" disabled>
+      <mat-icon>add</mat-icon>
+      {{ 'SETTINGS.APPEARANCE.COMING_SOON' | translate }}
+    </button>
+  </section>
+</div>

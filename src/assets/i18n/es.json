@@ -921,8 +921,25 @@
     "APPEARANCE": {
       "EYEBROW": "PERSONALIZACIÓN",
       "DESCRIPTION": "Personaliza la apariencia visual de tu aplicación.",
-      "PLACEHOLDER_TITLE": "Tu experiencia, a tu manera",
-      "PLACEHOLDER_DESCRIPTION": "Aquí podrás elegir un tema, una paleta de colores y crear tus propios estilos."
+      "THEME_MODE": "Modo de tema",
+      "THEME_MODE_DESCRIPTION": "Elige cómo se determina la apariencia de tu aplicación.",
+      "SYSTEM": "Sistema",
+      "LIGHT": "Claro",
+      "DARK": "Oscuro",
+      "PALETTE": "Paleta de colores",
+      "PALETTE_DESCRIPTION": "Elige la combinación de colores que deseas utilizar.",
+      "CREATE_THEME": "Tema personalizado",
+      "CREATE_THEME_DESCRIPTION": "Crea tu propia paleta de colores y personaliza cada detalle.",
+      "COMING_SOON": "Próximamente",
+      "SYSTEM": "Sistema",
+      "LIGHT": "Claro",
+      "DARK": "Oscuro",
+      "PALETTES": {
+        "OCEAN": "Azul océano",
+        "COASTAL": "Nómada costero",
+        "PINK": "Flores rosas",
+        "LAVENDER": "Nómada lavanda"
+      }
     },
     "FOOTER": {
       "TITLE": "Configuración de CouchSurfing",
