@@ -941,6 +941,13 @@
         "LAVENDER": "Nómada lavanda"
       }
     },
+    "LANGUAGE": {
+      "EYEBROW": "PREFERENCIAS",
+      "TITLE": "Idioma",
+      "DESCRIPTION": "Selecciona el idioma de la aplicación.",
+      "SELECT": "Seleccionar idioma",
+      "DESCRIPTION": "Elige el idioma que deseas utilizar en toda la aplicación."
+    },
     "FOOTER": {
       "TITLE": "Configuración de CouchSurfing",
       "DESCRIPTION": "Preferencias guardadas localmente"

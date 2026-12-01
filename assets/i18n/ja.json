@@ -941,6 +941,13 @@
         "LAVENDER": "ラベンダーノマド"
       }
     },
+    "LANGUAGE": {
+      "EYEBROW": "設定",
+      "TITLE": "言語",
+      "DESCRIPTION": "アプリの言語を選択してください。",
+      "SELECT": "言語を選択",
+      "DESCRIPTION": "アプリ全体で使用する言語を選択してください。"
+    },
     "FOOTER": {
       "TITLE": "CouchSurfingの設定",
       "DESCRIPTION": "設定はローカルに保存されます"

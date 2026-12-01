@@ -931,6 +931,13 @@
         "LAVENDER": "Lavender Nomad"
       }
     },
+    "LANGUAGE": {
+      "EYEBROW": "PREFERENCIAS",
+      "TITLE": "Idioma",
+      "DESCRIPTION": "Selecciona el idioma de la aplicación.",
+      "SELECT": "Select language",
+      "DESCRIPTION": "Choose the language you want to use throughout the application."
+    },
     "FOOTER": {
       "TITLE": "CouchSurfing Settings",
       "DESCRIPTION": "Preferences saved locally"
