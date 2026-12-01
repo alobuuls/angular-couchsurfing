@@ -30,7 +30,6 @@
 
   .sidebar-item {
     align-items: center;
-    background: transparent;
     border: 1px solid transparent;
     border-radius: 0.65rem;
     color: var(--color-text);

@@ -931,9 +931,6 @@
       "CREATE_THEME": "カスタムテーマ",
       "CREATE_THEME_DESCRIPTION": "独自のカラーパレットを作成し、細部まで自由にカスタマイズできます。",
       "COMING_SOON": "近日公開",
-      "SYSTEM": "システム",
-      "LIGHT": "ライト",
-      "DARK": "ダーク",
       "PALETTES": {
         "OCEAN": "オーシャンブルー",
         "COASTAL": "海辺のノマド",
@@ -944,9 +941,19 @@
     "LANGUAGE": {
       "EYEBROW": "設定",
       "TITLE": "言語",
-      "DESCRIPTION": "アプリの言語を選択してください。",
       "SELECT": "言語を選択",
       "DESCRIPTION": "アプリ全体で使用する言語を選択してください。"
+    },
+    "ANIMATIONS": {
+      "EYEBROW": "動きとアクセシビリティ",
+      "SELECT": "アニメーション設定",
+      "DESCRIPTION": "アプリ全体のアニメーションや画面遷移の動作を選択してください。",
+      "DEFAULT": "デフォルト",
+      "DEFAULT_DESC": "デバイスの視差効果を減らす設定に従います。",
+      "ENABLED": "有効",
+      "ENABLED_DESC": "アニメーションや画面遷移を常に許可します。",
+      "DISABLED": "無効",
+      "DISABLED_DESC": "アプリ全体のアニメーションや画面遷移を減らします。"
     },
     "FOOTER": {
       "TITLE": "CouchSurfingの設定",

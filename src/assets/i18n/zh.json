@@ -935,9 +935,6 @@
       "CREATE_THEME": "自定义主题",
       "CREATE_THEME_DESCRIPTION": "创建自己的配色方案，自定义每一个细节。",
       "COMING_SOON": "即将推出",
-      "SYSTEM": "跟随系统",
-      "LIGHT": "浅色",
-      "DARK": "深色",
       "PALETTES": {
         "OCEAN": "海洋蓝",
         "COASTAL": "海岸游牧",
@@ -948,9 +945,19 @@
     "LANGUAGE": {
       "EYEBROW": "偏好设置",
       "TITLE": "语言",
-      "DESCRIPTION": "选择应用程序的语言。",
       "SELECT": "选择语言",
       "DESCRIPTION": "选择你希望在整个应用程序中使用的语言。"
+    },
+    "ANIMATIONS": {
+      "EYEBROW": "动态效果与无障碍功能",
+      "SELECT": "动画偏好设置",
+      "DESCRIPTION": "选择整个应用程序中动画和过渡效果的运行方式。",
+      "DEFAULT": "默认",
+      "DEFAULT_DESC": "遵循设备的减少动态效果设置。",
+      "ENABLED": "启用",
+      "ENABLED_DESC": "始终允许动画和过渡效果。",
+      "DISABLED": "禁用",
+      "DISABLED_DESC": "减少整个应用程序中的动画和过渡效果。"
     },
     "FOOTER": {
       "TITLE": "CouchSurfing 设置",

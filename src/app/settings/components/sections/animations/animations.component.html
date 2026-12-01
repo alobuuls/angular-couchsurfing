@@ -1,0 +1,25 @@
+<div class="animations-settings">
+  <section class="animations-group">
+    <div class="animations-group-header">
+      <h3>{{ 'SETTINGS.ANIMATIONS.SELECT' | translate }}</h3>
+      <p>{{ 'SETTINGS.ANIMATIONS.DESCRIPTION' | translate }}</p>
+    </div>
+
+    <div class="animations-options">
+      <label *ngFor="let option of options" class="animations-option" [class.selected]="currentPref === option.value">
+        <input
+          type="radio"
+          name="animations"
+          [value]="option.value"
+          [checked]="currentPref === option.value"
+          (change)="selectPref(option.value)"
+        />
+
+        <span class="animations-text">
+          <span class="animations-name">{{ option.labelKey | translate }}</span>
+          <span class="animations-desc">{{ option.descKey | translate }}</span>
+        </span>
+      </label>
+    </div>
+  </section>
+</div>
