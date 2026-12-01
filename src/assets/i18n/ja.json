@@ -921,8 +921,25 @@
     "APPEARANCE": {
       "EYEBROW": "パーソナライズ",
       "DESCRIPTION": "アプリケーションの外観をカスタマイズします。",
-      "PLACEHOLDER_TITLE": "自分らしい体験を",
-      "PLACEHOLDER_DESCRIPTION": "ここではテーマやカラーパレットを選択し、独自のスタイルを作成できます。"
+      "THEME_MODE": "テーマモード",
+      "THEME_MODE_DESCRIPTION": "アプリの外観をどのように決定するかを選択します。",
+      "SYSTEM": "システム",
+      "LIGHT": "ライト",
+      "DARK": "ダーク",
+      "PALETTE": "カラーパレット",
+      "PALETTE_DESCRIPTION": "使用する配色を選択します。",
+      "CREATE_THEME": "カスタムテーマ",
+      "CREATE_THEME_DESCRIPTION": "独自のカラーパレットを作成し、細部まで自由にカスタマイズできます。",
+      "COMING_SOON": "近日公開",
+      "SYSTEM": "システム",
+      "LIGHT": "ライト",
+      "DARK": "ダーク",
+      "PALETTES": {
+        "OCEAN": "オーシャンブルー",
+        "COASTAL": "海辺のノマド",
+        "PINK": "ピンクブロッサム",
+        "LAVENDER": "ラベンダーノマド"
+      }
     },
     "FOOTER": {
       "TITLE": "CouchSurfingの設定",

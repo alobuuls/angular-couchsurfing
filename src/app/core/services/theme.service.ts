@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 export type ThemeMode = 'light' | 'dark';
+export type ThemePreference = 'system' | ThemeMode;
 export type ThemePalette = 'coastal' | 'ocean' | 'pink' | 'lavender';
 
 @Injectable({
@@ -16,6 +17,7 @@ export class ThemeService {
   private readonly paletteKey = 'themePalette';
 
   private currentTheme: ThemeMode = 'light';
+  private currentThemePreference: ThemePreference = 'system';
   private currentPalette: ThemePalette = 'ocean';
 
   private systemThemeQuery?: MediaQueryList;
@@ -25,17 +27,17 @@ export class ThemeService {
     this.applyTheme(event.matches ? 'dark' : 'light');
   };
 
-  // Initializes the theme and palette.
+  // Initializes the theme preference and palette.
   initTheme(): void {
     const savedTheme = localStorage.getItem(this.themeKey);
     const savedPalette = localStorage.getItem(this.paletteKey);
 
-    if (savedTheme === 'light' || savedTheme === 'dark') {
+    if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') {
       // Respect the user's saved preference.
-      this.applyTheme(savedTheme);
+      this.setThemePreference(savedTheme);
     } else {
       // No manual preference: follow the system.
-      this.applySystemTheme();
+      this.setThemePreference('system');
     }
 
     // Restore the saved palette.
@@ -55,7 +57,7 @@ export class ThemeService {
     this.themeSubject.next(theme);
   }
 
-  // Follows the system until the user chooses a theme manually.
+  // Follows the system until the user chooses a manual preference.
   private applySystemTheme(): void {
     this.stopListeningToSystemTheme();
 
@@ -71,24 +73,40 @@ export class ThemeService {
   // Stops following the system after a manual selection.
   private stopListeningToSystemTheme(): void {
     this.systemThemeQuery?.removeEventListener('change', this.onSystemThemeChange);
-
     this.systemThemeQuery = undefined;
   }
 
-  // Applies and saves the user's manual choice.
-  setTheme(theme: ThemeMode): void {
-    this.stopListeningToSystemTheme();
+  // Applies and saves the user's theme preference.
+  setThemePreference(preference: ThemePreference): void {
+    this.currentThemePreference = preference;
 
-    this.applyTheme(theme);
-    localStorage.setItem(this.themeKey, theme);
+    localStorage.setItem(this.themeKey, preference);
+
+    if (preference === 'system') {
+      this.applySystemTheme();
+      return;
+    }
+
+    this.stopListeningToSystemTheme();
+    this.applyTheme(preference);
   }
 
-  // Returns the current mode.
+  // Keeps compatibility with existing components using setTheme().
+  setTheme(theme: ThemeMode): void {
+    this.setThemePreference(theme);
+  }
+
+  // Returns the effective theme.
   get theme(): ThemeMode {
     return this.currentTheme;
   }
 
-  // Applies the selected color palette.
+  // Returns the user's selected preference.
+  get themePreference(): ThemePreference {
+    return this.currentThemePreference;
+  }
+
+  // Applies and saves the selected color palette.
   setPalette(palette: ThemePalette): void {
     this.currentPalette = palette;
 

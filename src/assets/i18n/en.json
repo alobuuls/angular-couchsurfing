@@ -911,8 +911,25 @@
     "APPEARANCE": {
       "EYEBROW": "PERSONALIZATION",
       "DESCRIPTION": "Customize the visual appearance of your application.",
-      "PLACEHOLDER_TITLE": "Your experience, your way",
-      "PLACEHOLDER_DESCRIPTION": "Here you will be able to choose a theme, color palette, and create your own styles."
+      "THEME_MODE": "Theme mode",
+      "THEME_MODE_DESCRIPTION": "Choose how your application appearance is determined.",
+      "SYSTEM": "System",
+      "LIGHT": "Light",
+      "DARK": "Dark",
+      "PALETTE": "Color palette",
+      "PALETTE_DESCRIPTION": "Choose the color scheme you want to use.",
+      "CREATE_THEME": "Custom theme",
+      "CREATE_THEME_DESCRIPTION": "Create your own color palette and personalize every detail.",
+      "COMING_SOON": "Coming soon",
+      "SYSTEM": "System",
+      "LIGHT": "Light",
+      "DARK": "Dark",
+      "PALETTES": {
+        "OCEAN": "Ocean Blue",
+        "COASTAL": "Coastal Nomad",
+        "PINK": "Pink Blossom",
+        "LAVENDER": "Lavender Nomad"
+      }
     },
     "FOOTER": {
       "TITLE": "CouchSurfing Settings",
