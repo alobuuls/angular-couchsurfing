@@ -1,5 +1,5 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-
+import { SettingsSection } from '@settings/components/settings-sidebar/settings-sidebar.component';
 @Component({
   selector: 'settings-modal',
   templateUrl: './settings-modal.component.html',
@@ -14,8 +14,20 @@ export class SettingsModalComponent implements OnInit, AfterViewInit, OnDestroy 
 
   @ViewChild('closeButton')
   private closeButton!: ElementRef<HTMLButtonElement>;
+
   private previousFocus: HTMLElement | null = null;
   private previousBodyOverflow = '';
+
+  // Sidebar
+  activeSection: SettingsSection = 'appearance';
+
+  selectSection(section: SettingsSection): void {
+    this.activeSection = section;
+  }
+
+  get activeSectionLabel(): string {
+    return `SETTINGS.SECTIONS.${this.activeSection.toUpperCase()}`;
+  }
 
   ngOnInit(): void {
     this.previousFocus = document.activeElement as HTMLElement;
