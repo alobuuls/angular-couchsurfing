@@ -945,6 +945,13 @@
         "LAVENDER": "薰衣草游牧"
       }
     },
+    "LANGUAGE": {
+      "EYEBROW": "偏好设置",
+      "TITLE": "语言",
+      "DESCRIPTION": "选择应用程序的语言。",
+      "SELECT": "选择语言",
+      "DESCRIPTION": "选择你希望在整个应用程序中使用的语言。"
+    },
     "FOOTER": {
       "TITLE": "CouchSurfing 设置",
       "DESCRIPTION": "偏好设置已保存在本地"

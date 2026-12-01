@@ -1,0 +1,30 @@
+<div class="language-settings">
+  <section class="language-group">
+    <div class="language-group-header">
+      <h3>{{ 'SETTINGS.LANGUAGE.SELECT' | translate }}</h3>
+      <p>{{ 'SETTINGS.LANGUAGE.DESCRIPTION' | translate }}</p>
+    </div>
+
+    <div class="language-options">
+      <label
+        *ngFor="let language of languages"
+        class="language-option"
+        [class.selected]="currentLanguage === language.value"
+      >
+        <input
+          type="radio"
+          name="language"
+          [value]="language.value"
+          [checked]="currentLanguage === language.value"
+          (change)="selectLanguage(language.value)"
+        />
+
+        <span class="fi" [ngClass]="'fi-' + language.flag"></span>
+
+        <span class="language-name">
+          {{ language.label }}
+        </span>
+      </label>
+    </div>
+  </section>
+</div>

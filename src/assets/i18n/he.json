@@ -939,6 +939,13 @@
         "LAVENDER": "נווד לבנדר"
       }
     },
+    "LANGUAGE": {
+      "EYEBROW": "העדפות",
+      "TITLE": "שפה",
+      "DESCRIPTION": "בחר את שפת האפליקציה.",
+      "SELECT": "בחירת שפה",
+      "DESCRIPTION": "בחר את השפה שבה תרצה להשתמש בכל חלקי האפליקציה."
+    },
     "FOOTER": {
       "TITLE": "הגדרות CouchSurfing",
       "DESCRIPTION": "ההעדפות נשמרו באופן מקומי"
