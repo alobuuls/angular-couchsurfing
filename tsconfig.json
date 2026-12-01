@@ -34,7 +34,8 @@
       "@utils": ["src/app/utils/index.ts"],
       "@pages/*": ["src/app/pages/*"],
       "@interfaces/*": ["src/app/interfaces/*"],
-      "@type/*": ["src/app/types/*"]
+      "@type/*": ["src/app/types/*"],
+      "@settings/*": ["src/app/settings/*"]
     }
   },
   "angularCompilerOptions": {

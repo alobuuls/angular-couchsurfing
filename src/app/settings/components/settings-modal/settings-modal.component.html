@@ -36,59 +36,7 @@
   <!-- CONTENT -->
   <div class="settings-body">
     <!-- SIDEBAR -->
-    <aside class="settings-sidebar">
-      <span class="sidebar-label">
-        {{ 'SETTINGS.SIDEBAR.PREFERENCES' | translate }}
-      </span>
-
-      <nav [attr.aria-label]="'SETTINGS.SIDEBAR.NAVIGATION' | translate">
-        <button type="button" class="sidebar-item active">
-          <mat-icon fontIcon="palette"></mat-icon>
-          <span>{{ 'SETTINGS.SECTIONS.APPEARANCE' | translate }}</span>
-        </button>
-
-        <button type="button" class="sidebar-item">
-          <mat-icon fontIcon="language"></mat-icon>
-          <span>{{ 'SETTINGS.SECTIONS.LANGUAGE' | translate }}</span>
-        </button>
-
-        <button type="button" class="sidebar-item">
-          <mat-icon fontIcon="animation"></mat-icon>
-          <span>{{ 'SETTINGS.SECTIONS.ANIMATIONS' | translate }}</span>
-        </button>
-
-        <button type="button" class="sidebar-item">
-          <mat-icon fontIcon="dashboard"></mat-icon>
-          <span>{{ 'SETTINGS.SECTIONS.LAYOUT' | translate }}</span>
-        </button>
-
-        <button type="button" class="sidebar-item">
-          <mat-icon fontIcon="table_chart"></mat-icon>
-          <span>{{ 'SETTINGS.SECTIONS.TABLE' | translate }}</span>
-        </button>
-
-        <button type="button" class="sidebar-item">
-          <mat-icon fontIcon="notifications"></mat-icon>
-          <span>{{ 'SETTINGS.SECTIONS.TOAST' | translate }}</span>
-        </button>
-
-        <button type="button" class="sidebar-item">
-          <mat-icon fontIcon="map"></mat-icon>
-          <span>{{ 'SETTINGS.SECTIONS.MAP' | translate }}</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-divider"></div>
-
-      <span class="sidebar-label">
-        {{ 'SETTINGS.SIDEBAR.GENERAL' | translate }}
-      </span>
-
-      <button type="button" class="sidebar-item">
-        <mat-icon fontIcon="tune"></mat-icon>
-        <span>{{ 'SETTINGS.SECTIONS.OTHER' | translate }}</span>
-      </button>
-    </aside>
+    <settings-sidebar [activeSection]="activeSection" (sectionChange)="selectSection($event)"></settings-sidebar>
 
     <!-- MAIN PANEL -->
     <main class="settings-content">

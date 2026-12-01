@@ -1,0 +1,40 @@
+<aside class="settings-sidebar">
+  <!-- PREFERENCES -->
+  <span class="sidebar-label">
+    {{ 'SETTINGS.SIDEBAR.PREFERENCES' | translate }}
+  </span>
+
+  <nav [attr.aria-label]="'SETTINGS.SIDEBAR.NAVIGATION' | translate">
+    <button
+      *ngFor="let item of preferenceItems"
+      type="button"
+      class="sidebar-item"
+      [class.active]="activeSection === item.id"
+      [attr.aria-current]="activeSection === item.id ? 'page' : null"
+      (click)="selectSection(item.id)"
+    >
+      <mat-icon [fontIcon]="item.icon"></mat-icon>
+      <span>{{ item.label | translate }}</span>
+    </button>
+  </nav>
+
+  <!-- DIVIDER -->
+  <div class="sidebar-divider"></div>
+
+  <!-- GENERAL -->
+  <span class="sidebar-label">
+    {{ 'SETTINGS.SIDEBAR.GENERAL' | translate }}
+  </span>
+
+  <button
+    *ngFor="let item of generalItems"
+    type="button"
+    class="sidebar-item"
+    [class.active]="activeSection === item.id"
+    [attr.aria-current]="activeSection === item.id ? 'page' : null"
+    (click)="selectSection(item.id)"
+  >
+    <mat-icon [fontIcon]="item.icon"></mat-icon>
+    <span>{{ item.label | translate }}</span>
+  </button>
+</aside>
