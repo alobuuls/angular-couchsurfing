@@ -941,6 +941,13 @@
         "LAVENDER": "Lavendel-Nomade"
       }
     },
+    "LANGUAGE": {
+      "EYEBROW": "VOREINSTELLUNGEN",
+      "TITLE": "Sprache",
+      "DESCRIPTION": "Wähle die Sprache der Anwendung aus.",
+      "SELECT": "Sprache auswählen",
+      "DESCRIPTION": "Wähle die Sprache aus, die du in der gesamten Anwendung verwenden möchtest."
+    },
     "FOOTER": {
       "TITLE": "CouchSurfing-Einstellungen",
       "DESCRIPTION": "Einstellungen lokal gespeichert"

@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, HostListener, inject, OnInit, Output } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, inject, Output } from '@angular/core';
 
 /* Services */
 import { ThemePalette, ThemeService } from '@core/services/theme.service';
@@ -12,7 +12,7 @@ import { Language } from '@type/word.types';
   templateUrl: './menu.component.html',
   styleUrls: ['./menu.component.css'],
 })
-export class MenuComponent implements OnInit {
+export class MenuComponent {
   @Output() settingsClick = new EventEmitter<void>();
 
   openSettings(): void {
@@ -96,10 +96,6 @@ export class MenuComponent implements OnInit {
   private readonly _theme = inject(ThemeService);
   private readonly _language = inject(LanguageService);
   private readonly elementRef = inject(ElementRef<HTMLElement>);
-
-  ngOnInit(): void {
-    this._language.initLanguage();
-  }
 
   // ==========================================
   // CURRENT SETTINGS
