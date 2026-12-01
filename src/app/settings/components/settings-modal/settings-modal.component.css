@@ -2,44 +2,68 @@
   display: contents;
 }
 
-/* BACKDROP */
-.settings-backdrop {
-  align-items: center;
-  backdrop-filter: blur(10px);
-  background-color: rgba(0, 0, 0, 0.65);
-  display: flex;
-  inset: 0;
-  justify-content: center;
-  padding: 2rem;
-  position: fixed;
-  z-index: 1;
-
-  animation: backdrop-enter 0.25s ease both;
-}
-
 /* MODAL */
 .settings-modal {
   background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 55%), var(--color-background);
-
   border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
   border-radius: 1.25rem;
   box-shadow:
     0 25px 80px #00000070,
     0 0 30px color-mix(in srgb, var(--color-primary) 12%, transparent);
-
   color: var(--color-text);
   display: flex;
   flex-direction: column;
   height: 85dvh;
   max-height: 800px;
   max-width: 1200px;
-  min-height: 450px;
   width: 90vw;
-
-  animation: modal-enter 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  margin: auto;
+  opacity: 0;
+  transform: translateY(15px) scale(0.96);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
 
   &:focus {
     outline: none;
+  }
+
+  &:open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* INITIAL OPEN STATE */
+@starting-style {
+  .settings-modal:open {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+  }
+}
+
+/* BACKDROP */
+.settings-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0);
+  transition:
+    background-color 0.35s ease,
+    backdrop-filter 0.35s ease,
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+}
+
+.settings-modal:open::backdrop {
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(10px);
+}
+
+@starting-style {
+  .settings-modal:open::backdrop {
+    background-color: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0);
   }
 }
 
@@ -256,42 +280,8 @@
   padding: 0.9rem 1.75rem;
 }
 
-/* ANIMATIONS */
-@keyframes backdrop-enter {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes modal-enter {
-  from {
-    opacity: 0;
-    scale: 0.96;
-    translate: 0 15px;
-  }
-
-  to {
-    opacity: 1;
-    scale: 1;
-    translate: 0;
-  }
-}
-
 /* RESPONSIVE */
 @media (max-width: 900px) {
-  .settings-backdrop {
-    padding: 1rem;
-  }
-
-  .settings-modal {
-    width: 96vw;
-    height: 92vh;
-    height: 92dvh;
-  }
-
   .settings-sidebar {
     flex-basis: 200px;
   }
@@ -302,20 +292,6 @@
 }
 
 @media (max-width: 600px) {
-  .settings-backdrop {
-    padding: 0;
-  }
-
-  .settings-modal {
-    border: 0;
-    border-radius: 0;
-    height: 100vh;
-    height: 100dvh;
-    max-height: none;
-    min-height: 0;
-    width: 100vw;
-  }
-
   .settings-header {
     padding: 1rem;
 

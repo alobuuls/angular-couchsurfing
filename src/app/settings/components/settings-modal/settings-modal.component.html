@@ -1,116 +1,120 @@
-<div class="settings-backdrop" (click)="onBackdropClick($event)">
-  <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" tabindex="-1">
-    <!-- HEADER -->
-    <header class="settings-header">
-      <div class="settings-heading">
-        <span class="settings-icon">
-          <mat-icon fontIcon="settings"></mat-icon>
-        </span>
+<dialog
+  #settingsDialog
+  class="settings-modal"
+  aria-labelledby="settings-title"
+  (click)="onBackdropClick($event)"
+  (close)="onDialogClose()"
+>
+  <!-- HEADER -->
+  <header class="settings-header">
+    <div class="settings-heading">
+      <span class="settings-icon">
+        <mat-icon fontIcon="settings"></mat-icon>
+      </span>
 
-        <div>
-          <h2 id="settings-title">
-            {{ 'SETTINGS.TITLE' | translate }}
-          </h2>
+      <div>
+        <h2 id="settings-title">
+          {{ 'SETTINGS.TITLE' | translate }}
+        </h2>
 
-          <p>{{ 'SETTINGS.SUBTITLE' | translate }}</p>
-        </div>
+        <p>{{ 'SETTINGS.SUBTITLE' | translate }}</p>
       </div>
-
-      <button
-        #closeButton
-        type="button"
-        class="settings-close"
-        [attr.aria-label]="'SETTINGS.CLOSE' | translate"
-        [attr.title]="'SETTINGS.CLOSE' | translate"
-        (click)="onClose()"
-      >
-        <mat-icon fontIcon="close"></mat-icon>
-      </button>
-    </header>
-
-    <!-- CONTENT -->
-    <div class="settings-body">
-      <!-- SIDEBAR -->
-      <aside class="settings-sidebar">
-        <span class="sidebar-label">
-          {{ 'SETTINGS.SIDEBAR.PREFERENCES' | translate }}
-        </span>
-
-        <nav [attr.aria-label]="'SETTINGS.SIDEBAR.NAVIGATION' | translate">
-          <button type="button" class="sidebar-item active">
-            <mat-icon fontIcon="palette"></mat-icon>
-            <span>{{ 'SETTINGS.SECTIONS.APPEARANCE' | translate }}</span>
-          </button>
-
-          <button type="button" class="sidebar-item">
-            <mat-icon fontIcon="language"></mat-icon>
-            <span>{{ 'SETTINGS.SECTIONS.LANGUAGE' | translate }}</span>
-          </button>
-
-          <button type="button" class="sidebar-item">
-            <mat-icon fontIcon="animation"></mat-icon>
-            <span>{{ 'SETTINGS.SECTIONS.ANIMATIONS' | translate }}</span>
-          </button>
-
-          <button type="button" class="sidebar-item">
-            <mat-icon fontIcon="dashboard"></mat-icon>
-            <span>{{ 'SETTINGS.SECTIONS.LAYOUT' | translate }}</span>
-          </button>
-
-          <button type="button" class="sidebar-item">
-            <mat-icon fontIcon="table_chart"></mat-icon>
-            <span>{{ 'SETTINGS.SECTIONS.TABLE' | translate }}</span>
-          </button>
-
-          <button type="button" class="sidebar-item">
-            <mat-icon fontIcon="notifications"></mat-icon>
-            <span>{{ 'SETTINGS.SECTIONS.TOAST' | translate }}</span>
-          </button>
-
-          <button type="button" class="sidebar-item">
-            <mat-icon fontIcon="map"></mat-icon>
-            <span>{{ 'SETTINGS.SECTIONS.MAP' | translate }}</span>
-          </button>
-        </nav>
-
-        <div class="sidebar-divider"></div>
-
-        <span class="sidebar-label">
-          {{ 'SETTINGS.SIDEBAR.GENERAL' | translate }}
-        </span>
-
-        <button type="button" class="sidebar-item">
-          <mat-icon fontIcon="tune"></mat-icon>
-          <span>{{ 'SETTINGS.SECTIONS.OTHER' | translate }}</span>
-        </button>
-      </aside>
-
-      <!-- MAIN PANEL -->
-      <main class="settings-content">
-        <div class="section-heading">
-          <span class="section-eyebrow">
-            {{ 'SETTINGS.APPEARANCE.EYEBROW' | translate }}
-          </span>
-
-          <h3>{{ 'SETTINGS.SECTIONS.APPEARANCE' | translate }}</h3>
-
-          <p>{{ 'SETTINGS.APPEARANCE.DESCRIPTION' | translate }}</p>
-        </div>
-
-        <div class="settings-placeholder">
-          <mat-icon fontIcon="palette"></mat-icon>
-
-          <h4>{{ 'SETTINGS.APPEARANCE.PLACEHOLDER_TITLE' | translate }}</h4>
-
-          <p>{{ 'SETTINGS.APPEARANCE.PLACEHOLDER_DESCRIPTION' | translate }}</p>
-        </div>
-      </main>
     </div>
 
-    <!-- FOOTER -->
-    <footer class="settings-footer">
-      <span>{{ 'SETTINGS.FOOTER.TITLE' | translate }}</span>
-      <span>{{ 'SETTINGS.FOOTER.DESCRIPTION' | translate }}</span>
-    </footer>
-  </section>
-</div>
+    <button
+      #closeButton
+      type="button"
+      class="settings-close"
+      [attr.aria-label]="'SETTINGS.CLOSE' | translate"
+      [attr.title]="'SETTINGS.CLOSE' | translate"
+      (click)="onClose()"
+    >
+      <mat-icon fontIcon="close"></mat-icon>
+    </button>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="settings-body">
+    <!-- SIDEBAR -->
+    <aside class="settings-sidebar">
+      <span class="sidebar-label">
+        {{ 'SETTINGS.SIDEBAR.PREFERENCES' | translate }}
+      </span>
+
+      <nav [attr.aria-label]="'SETTINGS.SIDEBAR.NAVIGATION' | translate">
+        <button type="button" class="sidebar-item active">
+          <mat-icon fontIcon="palette"></mat-icon>
+          <span>{{ 'SETTINGS.SECTIONS.APPEARANCE' | translate }}</span>
+        </button>
+
+        <button type="button" class="sidebar-item">
+          <mat-icon fontIcon="language"></mat-icon>
+          <span>{{ 'SETTINGS.SECTIONS.LANGUAGE' | translate }}</span>
+        </button>
+
+        <button type="button" class="sidebar-item">
+          <mat-icon fontIcon="animation"></mat-icon>
+          <span>{{ 'SETTINGS.SECTIONS.ANIMATIONS' | translate }}</span>
+        </button>
+
+        <button type="button" class="sidebar-item">
+          <mat-icon fontIcon="dashboard"></mat-icon>
+          <span>{{ 'SETTINGS.SECTIONS.LAYOUT' | translate }}</span>
+        </button>
+
+        <button type="button" class="sidebar-item">
+          <mat-icon fontIcon="table_chart"></mat-icon>
+          <span>{{ 'SETTINGS.SECTIONS.TABLE' | translate }}</span>
+        </button>
+
+        <button type="button" class="sidebar-item">
+          <mat-icon fontIcon="notifications"></mat-icon>
+          <span>{{ 'SETTINGS.SECTIONS.TOAST' | translate }}</span>
+        </button>
+
+        <button type="button" class="sidebar-item">
+          <mat-icon fontIcon="map"></mat-icon>
+          <span>{{ 'SETTINGS.SECTIONS.MAP' | translate }}</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <span class="sidebar-label">
+        {{ 'SETTINGS.SIDEBAR.GENERAL' | translate }}
+      </span>
+
+      <button type="button" class="sidebar-item">
+        <mat-icon fontIcon="tune"></mat-icon>
+        <span>{{ 'SETTINGS.SECTIONS.OTHER' | translate }}</span>
+      </button>
+    </aside>
+
+    <!-- MAIN PANEL -->
+    <main class="settings-content">
+      <div class="section-heading">
+        <span class="section-eyebrow">
+          {{ 'SETTINGS.APPEARANCE.EYEBROW' | translate }}
+        </span>
+
+        <h3>{{ 'SETTINGS.SECTIONS.APPEARANCE' | translate }}</h3>
+
+        <p>{{ 'SETTINGS.APPEARANCE.DESCRIPTION' | translate }}</p>
+      </div>
+
+      <div class="settings-placeholder">
+        <mat-icon fontIcon="palette"></mat-icon>
+
+        <h4>{{ 'SETTINGS.APPEARANCE.PLACEHOLDER_TITLE' | translate }}</h4>
+
+        <p>{{ 'SETTINGS.APPEARANCE.PLACEHOLDER_DESCRIPTION' | translate }}</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="settings-footer">
+    <span>{{ 'SETTINGS.FOOTER.TITLE' | translate }}</span>
+    <span>{{ 'SETTINGS.FOOTER.DESCRIPTION' | translate }}</span>
+  </footer>
+</dialog>
