@@ -931,9 +931,6 @@
       "CREATE_THEME": "कस्टम थीम",
       "CREATE_THEME_DESCRIPTION": "अपना रंग पैलेट बनाएँ और हर विवरण को अपनी पसंद के अनुसार अनुकूलित करें।",
       "COMING_SOON": "जल्द आ रहा है",
-      "SYSTEM": "सिस्टम",
-      "LIGHT": "हल्का",
-      "DARK": "गहरा",
       "PALETTES": {
         "OCEAN": "समुद्री नीला",
         "COASTAL": "तटीय घुमक्कड़",
@@ -944,9 +941,19 @@
     "LANGUAGE": {
       "EYEBROW": "प्राथमिकताएँ",
       "TITLE": "भाषा",
-      "DESCRIPTION": "ऐप की भाषा चुनें।",
       "SELECT": "भाषा चुनें",
       "DESCRIPTION": "वह भाषा चुनें जिसे आप पूरे ऐप में उपयोग करना चाहते हैं।"
+    },
+    "ANIMATIONS": {
+      "EYEBROW": "动态效果与无障碍功能",
+      "SELECT": "动画偏好设置",
+      "DESCRIPTION": "选择整个应用程序中动画和过渡效果的运行方式。",
+      "DEFAULT": "默认",
+      "DEFAULT_DESC": "遵循设备的减少动态效果设置。",
+      "ENABLED": "启用",
+      "ENABLED_DESC": "始终允许动画和过渡效果。",
+      "DISABLED": "禁用",
+      "DISABLED_DESC": "减少整个应用程序中的动画和过渡效果。"
     },
     "FOOTER": {
       "TITLE": "CouchSurfing सेटिंग्स",

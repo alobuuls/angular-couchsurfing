@@ -43,12 +43,8 @@
       <!-- APPEARANCE -->
       <ng-container *ngIf="activeSection === 'appearance'">
         <div class="section-heading">
-          <span class="section-eyebrow">
-            {{ 'SETTINGS.APPEARANCE.EYEBROW' | translate }}
-          </span>
-
+          <span class="section-eyebrow">{{ 'SETTINGS.APPEARANCE.EYEBROW' | translate }}</span>
           <h3>{{ 'SETTINGS.SECTIONS.APPEARANCE' | translate }}</h3>
-
           <p>{{ 'SETTINGS.APPEARANCE.DESCRIPTION' | translate }}</p>
         </div>
 
@@ -58,16 +54,23 @@
       <!-- LANGUAGE -->
       <ng-container *ngIf="activeSection === 'language'">
         <div class="section-heading">
-          <span class="section-eyebrow">
-            {{ 'SETTINGS.LANGUAGE.EYEBROW' | translate }}
-          </span>
-
+          <span class="section-eyebrow">{{ 'SETTINGS.LANGUAGE.EYEBROW' | translate }}</span>
           <h3>{{ 'SETTINGS.SECTIONS.LANGUAGE' | translate }}</h3>
-
           <p>{{ 'SETTINGS.LANGUAGE.DESCRIPTION' | translate }}</p>
         </div>
 
         <settings-language></settings-language>
+      </ng-container>
+
+      <!-- ANIMATIONS -->
+      <ng-container *ngIf="activeSection === 'animations'">
+        <div class="section-heading">
+          <span class="section-eyebrow">{{ 'SETTINGS.ANIMATIONS.EYEBROW' | translate }}</span>
+          <h3>{{ 'SETTINGS.SECTIONS.ANIMATIONS' | translate }}</h3>
+          <p>{{ 'SETTINGS.ANIMATIONS.DESCRIPTION' | translate }}</p>
+        </div>
+
+        <settings-animations></settings-animations>
       </ng-container>
     </main>
   </div>

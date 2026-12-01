@@ -921,9 +921,6 @@
       "CREATE_THEME": "Custom theme",
       "CREATE_THEME_DESCRIPTION": "Create your own color palette and personalize every detail.",
       "COMING_SOON": "Coming soon",
-      "SYSTEM": "System",
-      "LIGHT": "Light",
-      "DARK": "Dark",
       "PALETTES": {
         "OCEAN": "Ocean Blue",
         "COASTAL": "Coastal Nomad",
@@ -933,10 +930,20 @@
     },
     "LANGUAGE": {
       "EYEBROW": "PREFERENCIAS",
-      "TITLE": "Idioma",
-      "DESCRIPTION": "Selecciona el idioma de la aplicación.",
+      "TITLE": "Language",
       "SELECT": "Select language",
       "DESCRIPTION": "Choose the language you want to use throughout the application."
+    },
+    "ANIMATIONS": {
+      "EYEBROW": "MOTION & ACCESSIBILITY",
+      "SELECT": "Animation preferences",
+      "DESCRIPTION": "Choose how animations and transitions behave throughout the application.",
+      "DEFAULT": "Default",
+      "DEFAULT_DESC": "Follow your device's reduced motion preference.",
+      "ENABLED": "Enabled",
+      "ENABLED_DESC": "Always allow animations and transitions.",
+      "DISABLED": "Disabled",
+      "DISABLED_DESC": "Reduce animations and transitions throughout the application."
     },
     "FOOTER": {
       "TITLE": "CouchSurfing Settings",

@@ -7,10 +7,11 @@ import { MaterialModule } from '../material/material.module';
 import { SettingsModalComponent } from '@settings/components/settings-modal/settings-modal.component';
 import { SettingsSidebarComponent } from '@settings/components/settings-sidebar/settings-sidebar.component';
 import { ThemeComponent } from '@settings/components/sections/theme/theme.component';
-import { LanguageComponent } from './components/sections/language/language.component';
+import { LanguageComponent } from '@settings/components/sections/language/language.component';
+import { AnimationsComponent } from '@settings/components/sections/animations/animations.component';
 
 @NgModule({
-  declarations: [SettingsModalComponent, SettingsSidebarComponent, ThemeComponent, LanguageComponent],
+  declarations: [SettingsModalComponent, SettingsSidebarComponent, ThemeComponent, LanguageComponent, AnimationsComponent],
   imports: [SharedModule, MaterialModule],
   exports: [SettingsModalComponent],
 })
