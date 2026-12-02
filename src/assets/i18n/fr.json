@@ -960,6 +960,15 @@
       "TITLE": "Personnalisation de la mise en page",
       "DESCRIPTION": "Vous pourrez bientôt personnaliser la mise en page de votre application en réorganisant les sections par glisser-déposer."
     },
+    "TABLE": {
+      "EYEBROW": "PRÉFÉRENCES D'AFFICHAGE",
+      "SELECT": "Affichage du tableau",
+      "DESCRIPTION": "Choisissez la quantité d'informations affichées dans le tableau de vos invités.",
+      "BASIC": "Simplifié",
+      "BASIC_DESC": "Afficher les informations essentielles sur les invités.",
+      "DETAILED": "Détaillé",
+      "DETAILED_DESC": "Afficher toutes les informations disponibles sur les invités."
+    },
     "FOOTER": {
       "TITLE": "Paramètres CouchSurfing",
       "DESCRIPTION": "Préférences enregistrées localement"

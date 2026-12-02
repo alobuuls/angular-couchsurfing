@@ -950,6 +950,15 @@
       "TITLE": "Layout customization",
       "DESCRIPTION": "You'll soon be able to customize your application layout by rearranging sections with drag and drop."
     },
+    "TABLE": {
+      "EYEBROW": "DISPLAY PREFERENCES",
+      "SELECT": "Table display",
+      "DESCRIPTION": "Choose how much information is displayed in your guests table.",
+      "BASIC": "Basic",
+      "BASIC_DESC": "Show essential guest information.",
+      "DETAILED": "Detailed",
+      "DETAILED_DESC": "Show all available guest information."
+    },
     "FOOTER": {
       "TITLE": "CouchSurfing Settings",
       "DESCRIPTION": "Preferences saved locally"
