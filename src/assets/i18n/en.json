@@ -959,6 +959,18 @@
       "DETAILED": "Detailed",
       "DETAILED_DESC": "Show all available guest information."
     },
+    "MAP": {
+      "EYEBROW": "MAP PREFERENCES",
+      "DESCRIPTION": "Customize guest thresholds that determine country colors.",
+      "LOW": "Low",
+      "MEDIUM": "Medium",
+      "HIGH": "High",
+      "UP_TO": "Up to",
+      "AUTOMATIC": "Automatic",
+      "LOW_DESCRIPTION": "Countries with few guests.",
+      "MEDIUM_DESCRIPTION": "Countries with a moderate number of guests.",
+      "HIGH_DESCRIPTION": "Countries with more guests than the Medium limit."
+    },
     "FOOTER": {
       "TITLE": "CouchSurfing Settings",
       "DESCRIPTION": "Preferences saved locally"

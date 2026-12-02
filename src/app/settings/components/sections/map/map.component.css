@@ -1,0 +1,115 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.map-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.map-level {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  background: color-mix(in srgb, var(--color-background) 92%, var(--color-text));
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.map-level:hover {
+  border-color: var(--color-primary);
+}
+
+.map-level-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.level-indicator {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.level-low {
+  background: var(--map-country-low);
+}
+
+.level-medium {
+  background: var(--map-country-medium);
+}
+
+.level-high {
+  background: var(--map-country-high);
+}
+
+.map-level-info h4 {
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.map-level-info p {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+}
+
+.level-input {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.level-input span {
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+.level-input input {
+  width: 4.5rem;
+  padding: 0.55rem 0.4rem;
+  color: var(--color-text);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-align: center;
+  transition: border-color 0.2s ease;
+}
+
+.level-input input:focus {
+  border-color: var(--color-primary);
+}
+
+.level-automatic {
+  padding: 0.4rem 0.7rem;
+  color: var(--color-text-secondary);
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .map-level {
+    padding: 0.85rem;
+  }
+
+  .map-level-info {
+    gap: 0.65rem;
+  }
+
+  .map-level-info p {
+    max-width: 12rem;
+  }
+}

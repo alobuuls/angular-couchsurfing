@@ -31,6 +31,7 @@ import { EMPTY_STATS, buildGuestMapStats, buildProgress, createElement, getGuest
 import { CountryResolverService } from '@pages/guests/services/country-resolver.service';
 import { GuestsMapGeometryService } from '@pages/guests/services/guests-maps-geometry.service';
 import { GuestsMapPopupFactory } from '@pages/guests/map/guests-map-popup-factory';
+import { MapSettingsService } from '@settings/services/map-settings.service';
 
 @Component({
   providers: [MapService, GuestsMapGeometryService, GuestsMapPopupFactory],
@@ -54,6 +55,7 @@ export class GuestsMapComponent implements OnInit, OnChanges, OnDestroy {
   private readonly _resolver = inject(CountryResolverService);
   private readonly _geometry = inject(GuestsMapGeometryService);
   private readonly _popups = inject(GuestsMapPopupFactory);
+  private readonly _mapSettings = inject(MapSettingsService);
 
   // Data derived from `data`
   private stats: GuestMapStats = EMPTY_STATS;
@@ -96,7 +98,12 @@ export class GuestsMapComponent implements OnInit, OnChanges, OnDestroy {
     this.refreshStats();
     this.loadGeoData();
 
-    // Tooltips and popups use content functions, so they only need a refresh of the one that is open.
+    this._mapSettings.thresholds$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      this._zone.runOutsideAngular(() => {
+        this.refreshStyles();
+      });
+    });
+
     this._translate.onLangChange.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.openPopup?.update());
   }
 
@@ -349,8 +356,9 @@ export class GuestsMapComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   private countryColor(count: number): string {
-    if (count < COUNTRY_COLOR_THRESHOLDS.medium) return this.palette.low;
-    if (count < COUNTRY_COLOR_THRESHOLDS.high) return this.palette.medium;
+    const { low, medium } = this._mapSettings.currentThresholds;
+    if (count <= low) return this.palette.low;
+    if (count <= medium) return this.palette.medium;
     return this.palette.high;
   }
 

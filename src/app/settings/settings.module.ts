@@ -10,10 +10,11 @@ import { ThemeComponent } from '@settings/components/sections/theme/theme.compon
 import { LanguageComponent } from '@settings/components/sections/language/language.component';
 import { AnimationsComponent } from '@settings/components/sections/animations/animations.component';
 import { LayoutComponent } from '@settings/components/sections/layout/layout.component';
-import { TableComponent } from './components/sections/table/table.component';
+import { TableComponent } from '@settings/components/sections/table/table.component';
+import { MapComponent } from '@settings/components/sections/map/map.component';
 
 @NgModule({
-  declarations: [SettingsModalComponent, SettingsSidebarComponent, ThemeComponent, LanguageComponent, AnimationsComponent, LayoutComponent, TableComponent],
+  declarations: [SettingsModalComponent, SettingsSidebarComponent, ThemeComponent, LanguageComponent, AnimationsComponent, LayoutComponent, TableComponent, MapComponent],
   imports: [SharedModule, MaterialModule],
   exports: [SettingsModalComponent],
 })
