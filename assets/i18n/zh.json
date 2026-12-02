@@ -964,6 +964,15 @@
       "TITLE": "自定义布局",
       "DESCRIPTION": "很快，你就可以通过拖放重新排列各个版块，自定义应用程序的布局。"
     },
+    "TABLE": {
+      "EYEBROW": "显示偏好设置",
+      "SELECT": "表格显示方式",
+      "DESCRIPTION": "选择在客人表格中显示多少信息。",
+      "BASIC": "基础",
+      "BASIC_DESC": "显示客人的基本信息。",
+      "DETAILED": "详细",
+      "DETAILED_DESC": "显示客人的所有可用信息。"
+    },
     "FOOTER": {
       "TITLE": "CouchSurfing 设置",
       "DESCRIPTION": "偏好设置已保存在本地"
