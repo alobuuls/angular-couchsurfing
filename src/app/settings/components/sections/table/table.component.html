@@ -1,0 +1,25 @@
+<div class="table-settings">
+  <section class="table-group">
+    <div class="table-group-header">
+      <h3>{{ 'SETTINGS.TABLE.SELECT' | translate }}</h3>
+      <p>{{ 'SETTINGS.TABLE.DESCRIPTION' | translate }}</p>
+    </div>
+
+    <div class="table-options">
+      <label *ngFor="let option of options" class="table-option" [class.selected]="currentMode === option.value">
+        <input
+          type="radio"
+          name="tableView"
+          [value]="option.value"
+          [checked]="currentMode === option.value"
+          (change)="selectMode(option.value)"
+        />
+
+        <span class="table-text">
+          <span class="table-name">{{ option.labelKey | translate }}</span>
+          <span class="table-desc">{{ option.descKey | translate }}</span>
+        </span>
+      </label>
+    </div>
+  </section>
+</div>

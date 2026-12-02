@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, inject, Input, Output } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, Inject, inject, Input, OnInit, Output } from '@angular/core';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 
@@ -15,13 +15,15 @@ import { GeonameService } from '@shared/services/geoname.service';
 import { isGroup } from '@utils';
 import { getGuestDetailRoute } from '@utils';
 import { GuestsNavigationService } from '@pages/guests/services/guests-navigation.service';
+import { TableSettingsService, TableViewMode } from '@settings/services/table-settings.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'guests-table',
   templateUrl: './guests-table.component.html',
   styleUrls: ['./guests-table.component.css'],
 })
-export class GuestsTableComponent {
+export class GuestsTableComponent implements OnInit {
   _format = inject(FormatService);
   csUrl: string = 'https://www.couchsurfing.com/c/users/';
 
@@ -46,7 +48,10 @@ export class GuestsTableComponent {
   @Output() page = new EventEmitter<PageEvent>();
   @Output() sort = new EventEmitter<Sort>();
 
-  readonly displayedColumns: string[] = [
+  private readonly _tableSettings = inject(TableSettingsService);
+  private readonly _destroyRef = inject(DestroyRef);
+
+  private readonly _allColumns: string[] = [
     'no',
     'hangOut',
     'nights',
@@ -60,6 +65,14 @@ export class GuestsTableComponent {
     'rating',
     'actions',
   ];
+
+  displayedColumns: string[] = [...this._allColumns];
+
+  ngOnInit(): void {
+    this._tableSettings.mode$.pipe(takeUntilDestroyed(this._destroyRef)).subscribe(mode => {
+      this.updateDisplayedColumns(mode);
+    });
+  }
 
   getContinentName(continent: Continents): string {
     return this._geoname.getContinentName(continent);
@@ -76,6 +89,11 @@ export class GuestsTableComponent {
 
   trackByIndexAge(index: number): number {
     return index;
+  }
+
+  private updateDisplayedColumns(mode: TableViewMode): void {
+    const hiddenColumns = ['hangOut', 'livingInCode', 'rating'];
+    this.displayedColumns = mode === 'basic' ? this._allColumns.filter(column => !hiddenColumns.includes(column)) : [...this._allColumns];
   }
 
   // View guest details

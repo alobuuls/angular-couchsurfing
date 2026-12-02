@@ -960,6 +960,15 @@
       "TITLE": "Personalización del diseño",
       "DESCRIPTION": "Pronto podrás personalizar el diseño de tu aplicación reorganizando las secciones mediante arrastrar y soltar."
     },
+    "TABLE": {
+      "EYEBROW": "PREFERENCIAS DE VISUALIZACIÓN",
+      "SELECT": "Visualización de la tabla",
+      "DESCRIPTION": "Elige cuánta información se muestra en la tabla de huéspedes.",
+      "BASIC": "Básica",
+      "BASIC_DESC": "Muestra la información esencial de los huéspedes.",
+      "DETAILED": "Detallada",
+      "DETAILED_DESC": "Muestra toda la información disponible de los huéspedes."
+    },
     "FOOTER": {
       "TITLE": "Configuración de CouchSurfing",
       "DESCRIPTION": "Preferencias guardadas localmente"

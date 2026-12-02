@@ -903,7 +903,7 @@
     "TITLE": "Einstellungen",
     "SUBTITLE": "Personalisiere dein CouchSurfing-Erlebnis",
     "CLOSE": "Einstellungen schließen",
-    "COMING_SOON": "Coming soon",
+    "COMING_SOON": "Demnächst verfügbar",
     "SIDEBAR": {
       "PREFERENCES": "VOREINSTELLUNGEN",
       "NAVIGATION": "Einstellungsnavigation",
@@ -957,8 +957,17 @@
       "DISABLED_DESC": "Animationen und Übergänge in der gesamten Anwendung reduzieren."
     },
     "LAYOUT": {
-      "TITLE": "Layout customization",
-      "DESCRIPTION": "You'll soon be able to customize your application layout by rearranging sections with drag and drop."
+      "TITLE": "Layout anpassen",
+      "DESCRIPTION": "Schon bald kannst du das Layout deiner Anwendung individuell gestalten, indem du die Bereiche per Drag-and-drop neu anordnest."
+    },
+    "TABLE": {
+      "EYEBROW": "ANZEIGEEINSTELLUNGEN",
+      "SELECT": "Tabellenansicht",
+      "DESCRIPTION": "Wähle aus, wie viele Informationen in deiner Gästetabelle angezeigt werden.",
+      "BASIC": "Einfach",
+      "BASIC_DESC": "Zeigt die wichtigsten Informationen zu den Gästen an.",
+      "DETAILED": "Detailliert",
+      "DETAILED_DESC": "Zeigt alle verfügbaren Informationen zu den Gästen an."
     },
     "FOOTER": {
       "TITLE": "CouchSurfing-Einstellungen",

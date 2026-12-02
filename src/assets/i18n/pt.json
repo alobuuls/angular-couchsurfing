@@ -960,6 +960,15 @@
       "TITLE": "Personalização do layout",
       "DESCRIPTION": "Em breve, poderá personalizar o layout da sua aplicação reorganizando as secções através de arrastar e largar."
     },
+    "TABLE": {
+      "EYEBROW": "PREFERÊNCIAS DE EXIBIÇÃO",
+      "SELECT": "Exibição da tabela",
+      "DESCRIPTION": "Escolha a quantidade de informações exibidas na tabela de hóspedes.",
+      "BASIC": "Básica",
+      "BASIC_DESC": "Mostrar as informações essenciais dos hóspedes.",
+      "DETAILED": "Detalhada",
+      "DETAILED_DESC": "Mostrar todas as informações disponíveis dos hóspedes."
+    },
     "FOOTER": {
       "TITLE": "Configurações do CouchSurfing",
       "DESCRIPTION": "Preferências salvas localmente"

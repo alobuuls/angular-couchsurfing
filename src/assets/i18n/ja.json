@@ -960,6 +960,15 @@
       "TITLE": "レイアウトのカスタマイズ",
       "DESCRIPTION": "まもなく、ドラッグ＆ドロップでセクションを並べ替えて、アプリのレイアウトをカスタマイズできるようになります。"
     },
+    "TABLE": {
+      "EYEBROW": "表示設定",
+      "SELECT": "テーブル表示",
+      "DESCRIPTION": "ゲストテーブルに表示する情報量を選択してください。",
+      "BASIC": "基本",
+      "BASIC_DESC": "ゲストの基本情報を表示します。",
+      "DETAILED": "詳細",
+      "DETAILED_DESC": "ゲストのすべての情報を表示します。"
+    },
     "FOOTER": {
       "TITLE": "CouchSurfingの設定",
       "DESCRIPTION": "設定はローカルに保存されます"

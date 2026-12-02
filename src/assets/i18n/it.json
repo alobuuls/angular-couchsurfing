@@ -960,6 +960,15 @@
       "TITLE": "Personalizzazione del layout",
       "DESCRIPTION": "Presto potrai personalizzare il layout della tua applicazione riordinando le sezioni tramite trascinamento."
     },
+    "TABLE": {
+      "EYEBROW": "PREFERENZE DI VISUALIZZAZIONE",
+      "SELECT": "Visualizzazione tabella",
+      "DESCRIPTION": "Scegli quante informazioni mostrare nella tabella degli ospiti.",
+      "BASIC": "Essenziale",
+      "BASIC_DESC": "Mostra le informazioni essenziali sugli ospiti.",
+      "DETAILED": "Dettagliata",
+      "DETAILED_DESC": "Mostra tutte le informazioni disponibili sugli ospiti."
+    },
     "FOOTER": {
       "TITLE": "Impostazioni CouchSurfing",
       "DESCRIPTION": "Preferenze salvate localmente"
