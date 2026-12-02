@@ -13,8 +13,9 @@ import { ShProgressBarComponent } from '@shared/components/progress-bar/progress
 import { LoadingComponent } from '@shared/components/loading/loading.component';
 import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 import { StatsViewSwitcherComponent } from '@shared/components/stats-view-switcher/stats-view-switcher.component';
+import { ToastContainerComponent } from '@shared/components/toast-container/toast-container.component';
 
-const components = [ShTitleComponent, ShProgressBarComponent, LoadingComponent, EmptyStateComponent, StatsViewSwitcherComponent];
+const components = [ShTitleComponent, ShProgressBarComponent, LoadingComponent, EmptyStateComponent, StatsViewSwitcherComponent, ToastContainerComponent];
 
 @NgModule({
   declarations: [FlagPipe, SocialLinkPipe, ...components],

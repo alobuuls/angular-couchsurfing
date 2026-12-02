@@ -3,34 +3,40 @@ import Swal, { SweetAlertResult } from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
 
 // Interfaces
-import { IAlert, IToast } from '@interfaces/alerts.interface';
+import { IAlert, IToast, IToastNotification } from '@interfaces/alerts.interface';
+import { DEFAULT_TOAST_DURATION_SECONDS, ToastSettingsService } from '@settings/services/toast-settings.service';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AlertsService {
   private _translate = inject(TranslateService);
+  private readonly _toastSettings = inject(ToastSettingsService);
 
-  showToast({ icon, title, time = 3500, stopTimer = true }: IToast) {
-    return Swal.mixin({
-      toast: true,
-      position: 'top-end',
-      timer: time,
-      timerProgressBar: true,
-      showConfirmButton: false,
-      customClass: {
-        popup: 'custom-swal-toast',
-      },
+  private readonly _toasts$ = new BehaviorSubject<IToastNotification[]>([]);
+  readonly toasts$ = this._toasts$.asObservable();
 
-      didOpen: toast => {
-        if (!stopTimer) return;
-        toast.onmouseenter = Swal.stopTimer;
-        toast.onmouseleave = Swal.resumeTimer;
-      },
-    }).fire({
+  private _toastId = 0;
+
+  showToast({ icon, title, time, stopTimer = true }: IToast): void {
+    const settings = this._toastSettings.currentSettings;
+    const duration = time ?? (settings.durationMode === 'custom' ? settings.customDuration * 1000 : 3500);
+    const notification: IToastNotification = {
+      id: ++this._toastId,
       icon,
       title,
-    });
+      duration,
+      stopTimer,
+    };
+
+    const currentToasts = settings.accumulative ? [...this._toasts$.value, notification] : [notification];
+    this._toasts$.next(currentToasts);
+  }
+
+  removeToast(id: number): void {
+    const currentToasts = this._toasts$.value.filter(toast => toast.id !== id);
+    this._toasts$.next(currentToasts);
   }
 
   showAlert({ title, html, icon, allowClose = true, confirmText, cancelText, showCancelButton = true, opts }: IAlert) {

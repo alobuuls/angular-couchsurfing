@@ -5,21 +5,23 @@
 /* MODAL */
 .settings-modal {
   background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 55%), var(--color-background);
-  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  border-style: none;
   border-radius: 1.25rem;
   box-shadow:
+    0 0 0 1px inset color-mix(in srgb, var(--color-text) 12%, transparent),
     0 25px 80px #00000070,
     0 0 30px color-mix(in srgb, var(--color-primary) 12%, transparent);
   color: var(--color-text);
   display: flex;
   flex-direction: column;
+  height: 85vh;
   height: 85dvh;
   max-height: 800px;
   max-width: 1200px;
   width: 90vw;
   margin: auto;
   opacity: 0;
-  transform: translateY(15px) scale(0.96);
+  transform: translateY(-100vh) scale(0.1);
   transition:
     opacity 0.35s ease,
     transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -70,7 +72,7 @@
 /* HEADER */
 .settings-header {
   align-items: center;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  box-shadow: 1px 0 0 1px color-mix(in srgb, var(--color-text) 12%, transparent);
   display: flex;
   justify-content: space-between;
   padding: 1.25rem 1.75rem;
@@ -83,7 +85,7 @@
     .settings-icon {
       align-items: center;
       background-color: color-mix(in srgb, var(--color-primary) 18%, transparent);
-      border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-primary) 35%, transparent);
       border-radius: 0.85rem;
       color: var(--color-primary);
       display: flex;
@@ -113,19 +115,20 @@
 
 .settings-close {
   align-items: center;
-  border: 1px solid transparent;
   border-radius: 0.7rem;
+  box-shadow: 0 0 0 1px transparent;
   color: var(--color-text);
   cursor: pointer;
   display: flex;
   height: 2.5rem;
   justify-content: center;
-  transition: 0.25s ease;
+  transition-duration: 0.4s;
+  transition-property: background-color, box-shadow, color, rotate;
   width: 2.5rem;
 
   &:hover {
     background-color: color-mix(in srgb, var(--color-danger) 15%, transparent);
-    border-color: color-mix(in srgb, var(--color-danger) 30%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-danger) 30%, transparent);
     color: var(--color-danger);
     rotate: 90deg;
   }
@@ -171,41 +174,9 @@
   }
 }
 
-.settings-placeholder {
-  align-items: center;
-  background-color: color-mix(in srgb, var(--color-surface) 65%, transparent);
-  border: 1px dashed color-mix(in srgb, var(--color-primary) 35%, transparent);
-  border-radius: 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 250px;
-  padding: 2rem;
-  text-align: center;
-
-  mat-icon {
-    color: var(--color-primary);
-    font-size: 2.5rem;
-    height: 2.5rem;
-    width: 2.5rem;
-  }
-
-  h4 {
-    font-size: 1.1rem;
-    margin: 1rem 0 0.5rem;
-  }
-
-  p {
-    color: var(--color-text-secondary);
-    font-size: 0.9rem;
-    line-height: 1.6;
-    max-width: 350px;
-  }
-}
-
 /* FOOTER */
 .settings-footer {
-  border-top: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  box-shadow: -1px 0 0 1px color-mix(in srgb, var(--color-text) 12%, transparent);
   color: var(--color-text-secondary);
   display: flex;
   font-size: 0.72rem;

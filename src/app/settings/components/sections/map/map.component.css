@@ -15,7 +15,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.1rem;
-  background: color-mix(in srgb, var(--color-background) 92%, var(--color-text));
+  background-color: color-mix(in srgb, var(--color-background) 92%, var(--color-text));
   border: 1px solid var(--color-border);
   border-radius: 14px;
   transition:
@@ -41,15 +41,15 @@
 }
 
 .level-low {
-  background: var(--map-country-low);
+  background-color: var(--map-country-low);
 }
 
 .level-medium {
-  background: var(--map-country-medium);
+  background-color: var(--map-country-medium);
 }
 
 .level-high {
-  background: var(--map-country-high);
+  background-color: var(--map-country-high);
 }
 
 .map-level-info h4 {
@@ -79,7 +79,7 @@
   width: 4.5rem;
   padding: 0.55rem 0.4rem;
   color: var(--color-text);
-  background: var(--color-background);
+  background-color: var(--color-background);
   border: 1px solid var(--color-border);
   border-radius: 8px;
   font-size: 0.9rem;
@@ -94,7 +94,7 @@
 .level-automatic {
   padding: 0.4rem 0.7rem;
   color: var(--color-text-secondary);
-  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  background-color: color-mix(in srgb, var(--color-text) 7%, transparent);
   border-radius: 20px;
   font-size: 0.75rem;
   font-weight: 600;

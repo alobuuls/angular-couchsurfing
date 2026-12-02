@@ -48,7 +48,9 @@ export class SettingsModalComponent implements OnInit, AfterViewInit, OnDestroy 
 
   // CLOSE MODAL
   onClose(): void {
-    this.settingsDialog.nativeElement.close();
+    this.settingsDialog.nativeElement.addEventListener('transitionend', () => {
+      this.settingsDialog.nativeElement.close();
+    });
   }
 
   onDialogClose(): void {

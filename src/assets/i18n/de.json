@@ -981,6 +981,20 @@
       "MEDIUM_DESCRIPTION": "Länder mit einer mittleren Anzahl an Gästen.",
       "HIGH_DESCRIPTION": "Länder mit mehr Gästen als dem mittleren Grenzwert."
     },
+    "TOAST": {
+      "EYEBROW": "BENACHRICHTIGUNGSEINSTELLUNGEN",
+      "DESCRIPTION": "Passe die Dauer und das Verhalten von Benachrichtigungen an.",
+      "DURATION": "Anzeigedauer",
+      "DURATION_DESCRIPTION": "Lege fest, wie lange Benachrichtigungen sichtbar bleiben.",
+      "DEFAULT": "Standard",
+      "DEFAULT_DESC": "Verwende die Standarddauer von 3,5 Sekunden.",
+      "CUSTOM": "Benutzerdefiniert",
+      "CUSTOM_DESC": "Wähle eine Dauer zwischen 1 und 10 Sekunden.",
+      "ACCUMULATIVE": "Benachrichtigungsstapel",
+      "ACCUMULATIVE_DESCRIPTION": "Lege fest, wie aufeinanderfolgende Benachrichtigungen angezeigt werden.",
+      "ENABLE_ACCUMULATIVE": "Benachrichtigungen stapeln",
+      "ACCUMULATIVE_DESC": "Mehrere Benachrichtigungen gleichzeitig sichtbar halten."
+    },
     "FOOTER": {
       "TITLE": "CouchSurfing-Einstellungen",
       "DESCRIPTION": "Einstellungen lokal gespeichert"

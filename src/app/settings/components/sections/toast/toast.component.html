@@ -1,0 +1,99 @@
+<div class="toast-settings">
+  <!-- DURATION -->
+  <section class="toast-group">
+    <div class="toast-group-header">
+      <h3>{{ 'SETTINGS.TOAST.DURATION' | translate }}</h3>
+      <p>{{ 'SETTINGS.TOAST.DURATION_DESCRIPTION' | translate }}</p>
+    </div>
+
+    <div class="duration-options">
+      <!-- DEFAULT -->
+      <label class="duration-option" [class.selected]="currentSettings.durationMode === 'default'">
+        <input
+          type="radio"
+          name="toastDuration"
+          [checked]="currentSettings.durationMode === 'default'"
+          (change)="selectDefault()"
+        />
+
+        <span class="toast-text">
+          <span class="toast-name">
+            {{ 'SETTINGS.TOAST.DEFAULT' | translate }}
+          </span>
+          <span class="toast-desc">
+            {{ 'SETTINGS.TOAST.DEFAULT_DESC' | translate }}
+          </span>
+        </span>
+
+        <span class="duration-value">3.5s</span>
+      </label>
+
+      <!-- CUSTOM -->
+      <div class="duration-custom" [class.selected]="currentSettings.durationMode === 'custom'">
+        <div class="duration-custom-header">
+          <label class="duration-option custom-label">
+            <input
+              type="radio"
+              name="toastDuration"
+              [checked]="currentSettings.durationMode === 'custom'"
+              (change)="selectDuration(currentSettings.customDuration)"
+            />
+
+            <span class="toast-text">
+              <span class="toast-name">
+                {{ 'SETTINGS.TOAST.CUSTOM' | translate }}
+              </span>
+              <span class="toast-desc">
+                {{ 'SETTINGS.TOAST.CUSTOM_DESC' | translate }}
+              </span>
+            </span>
+          </label>
+
+          <span class="duration-value"> {{ currentSettings.customDuration }}s </span>
+        </div>
+
+        <div class="duration-list">
+          <label
+            *ngFor="let seconds of durations"
+            class="duration-checkbox"
+            [class.active]="currentSettings.durationMode === 'custom' && currentSettings.customDuration === seconds"
+          >
+            <input
+              type="radio"
+              name="customDuration"
+              [value]="seconds"
+              [checked]="currentSettings.durationMode === 'custom' && currentSettings.customDuration === seconds"
+              (change)="selectDuration(seconds)"
+            />
+            <span>{{ seconds }}</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCUMULATIVE -->
+  <section class="toast-group">
+    <div class="toast-group-header">
+      <h3>{{ 'SETTINGS.TOAST.ACCUMULATIVE' | translate }}</h3>
+      <p>{{ 'SETTINGS.TOAST.ACCUMULATIVE_DESCRIPTION' | translate }}</p>
+    </div>
+
+    <label class="accumulative-option">
+      <span class="toast-text">
+        <span class="toast-name">
+          {{ 'SETTINGS.TOAST.ENABLE_ACCUMULATIVE' | translate }}
+        </span>
+        <span class="toast-desc">
+          {{ 'SETTINGS.TOAST.ACCUMULATIVE_DESC' | translate }}
+        </span>
+      </span>
+
+      <input
+        type="checkbox"
+        [checked]="currentSettings.accumulative"
+        (change)="toggleAccumulative($any($event.target).checked)"
+      />
+    </label>
+  </section>
+</div>
