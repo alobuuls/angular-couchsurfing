@@ -102,6 +102,17 @@
 
         <settings-map></settings-map>
       </ng-container>
+
+      <!-- TOAST -->
+      <ng-container *ngIf="activeSection === 'toast'">
+        <div class="section-heading">
+          <span class="section-eyebrow">{{ 'SETTINGS.TOAST.EYEBROW' | translate }}</span>
+          <h3>{{ 'SETTINGS.SECTIONS.TOAST' | translate }}</h3>
+          <p>{{ 'SETTINGS.TOAST.DESCRIPTION' | translate }}</p>
+        </div>
+
+        <settings-toast></settings-toast>
+      </ng-container>
     </main>
   </div>
 

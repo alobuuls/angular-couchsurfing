@@ -5,6 +5,15 @@ export interface IToast {
   time?: number;
   stopTimer?: boolean;
 }
+
+export interface IToastNotification {
+  id: number;
+  icon: SweetAlertIcon;
+  title: string;
+  duration: number;
+  stopTimer: boolean;
+}
+
 export interface IAlert {
   title: string;
   html: string;

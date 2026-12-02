@@ -1,0 +1,34 @@
+<div class="toast-container" aria-live="polite" aria-atomic="false">
+  <div
+    *ngFor="let toast of toasts$ | async; trackBy: trackById"
+    class="toast"
+    [class.toast-success]="toast.icon === 'success'"
+    [class.toast-error]="toast.icon === 'error'"
+    [class.toast-warning]="toast.icon === 'warning'"
+    [class.toast-info]="toast.icon === 'info'"
+    [class.toast-question]="toast.icon === 'question'"
+    role="status"
+    (mouseenter)="onMouseEnter(toast)"
+    (mouseleave)="onMouseLeave(toast)"
+  >
+    <!-- ICON -->
+    <span class="toast-icon" aria-hidden="true">
+      {{ getIconSymbol(toast.icon) }}
+    </span>
+
+    <!-- MESSAGE -->
+    <p class="toast-title">
+      {{ toast.title }}
+    </p>
+
+    <!-- CLOSE -->
+    <button type="button" class="toast-close" aria-label="Cerrar notificación" (click)="dismissToast(toast.id)">
+      ×
+    </button>
+
+    <!-- PROGRESS -->
+    <div class="toast-progress">
+      <span [style.animationDuration.ms]="toast.duration" [class.paused]="pausedToastIds.has(toast.id)"></span>
+    </div>
+  </div>
+</div>

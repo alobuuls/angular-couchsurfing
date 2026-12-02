@@ -978,6 +978,20 @@
       "MEDIUM_DESCRIPTION": "מדינות עם מספר מתון של אורחים.",
       "HIGH_DESCRIPTION": "מדינות עם יותר אורחים מהסף הבינוני."
     },
+    "TOAST": {
+      "EYEBROW": "העדפות התראות",
+      "DESCRIPTION": "התאם אישית את משך הזמן ואת אופן הפעולה של ההתראות.",
+      "DURATION": "משך זמן",
+      "DURATION_DESCRIPTION": "בחר כמה זמן ההתראות יישארו גלויות.",
+      "DEFAULT": "ברירת מחדל",
+      "DEFAULT_DESC": "השתמש במשך הזמן הסטנדרטי של 3.5 שניות.",
+      "CUSTOM": "מותאם אישית",
+      "CUSTOM_DESC": "בחר משך זמן בין שנייה אחת ל-10 שניות.",
+      "ACCUMULATIVE": "צבירת התראות",
+      "ACCUMULATIVE_DESCRIPTION": "קבע כיצד יוצגו התראות שמופיעות ברצף.",
+      "ENABLE_ACCUMULATIVE": "התראות מצטברות",
+      "ACCUMULATIVE_DESC": "השאר כמה התראות גלויות בו-זמנית."
+    },
     "FOOTER": {
       "TITLE": "הגדרות CouchSurfing",
       "DESCRIPTION": "ההעדפות נשמרו באופן מקומי"

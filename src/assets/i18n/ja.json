@@ -981,6 +981,20 @@
       "MEDIUM_DESCRIPTION": "ゲスト数が中程度の国。",
       "HIGH_DESCRIPTION": "ゲスト数が中程度のしきい値を超える国。"
     },
+    "TOAST": {
+      "EYEBROW": "通知設定",
+      "DESCRIPTION": "通知の表示時間と動作をカスタマイズします。",
+      "DURATION": "表示時間",
+      "DURATION_DESCRIPTION": "通知を画面に表示する時間を選択してください。",
+      "DEFAULT": "デフォルト",
+      "DEFAULT_DESC": "標準の表示時間である3.5秒を使用します。",
+      "CUSTOM": "カスタム",
+      "CUSTOM_DESC": "1秒から10秒までの表示時間を選択できます。",
+      "ACCUMULATIVE": "通知の蓄積",
+      "ACCUMULATIVE_DESCRIPTION": "連続して届く通知の表示方法を設定します。",
+      "ENABLE_ACCUMULATIVE": "通知をまとめて表示",
+      "ACCUMULATIVE_DESC": "複数の通知を同時に表示したままにします。"
+    },
     "FOOTER": {
       "TITLE": "CouchSurfingの設定",
       "DESCRIPTION": "設定はローカルに保存されます"

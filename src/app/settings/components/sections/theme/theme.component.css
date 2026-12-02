@@ -182,10 +182,11 @@
   height: 65px;
   padding: 0.65rem;
   border-radius: 0.65rem;
-  background-color: var(--preview-background);
+  background-color: color-mix(in srgb, var(--color-text) 10%, transparent);
 }
 
 .palette-color {
+  box-shadow: 0 0 0 1px var(--color-text);
   flex: 1;
   border-radius: 0.35rem;
 

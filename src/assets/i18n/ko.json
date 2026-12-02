@@ -981,6 +981,20 @@
       "MEDIUM_DESCRIPTION": "게스트 수가 보통인 국가.",
       "HIGH_DESCRIPTION": "중간 기준보다 게스트 수가 많은 국가."
     },
+    "TOAST": {
+      "EYEBROW": "알림 설정",
+      "DESCRIPTION": "알림 표시 시간과 동작 방식을 사용자 지정하세요.",
+      "DURATION": "표시 시간",
+      "DURATION_DESCRIPTION": "알림이 화면에 표시되는 시간을 선택하세요.",
+      "DEFAULT": "기본값",
+      "DEFAULT_DESC": "표준 표시 시간인 3.5초를 사용합니다.",
+      "CUSTOM": "사용자 지정",
+      "CUSTOM_DESC": "1초에서 10초 사이의 표시 시간을 선택하세요.",
+      "ACCUMULATIVE": "알림 누적",
+      "ACCUMULATIVE_DESCRIPTION": "연속으로 표시되는 알림의 표시 방식을 설정하세요.",
+      "ENABLE_ACCUMULATIVE": "알림 누적 표시",
+      "ACCUMULATIVE_DESC": "여러 알림을 동시에 화면에 표시합니다."
+    },
     "FOOTER": {
       "TITLE": "CouchSurfing 설정",
       "DESCRIPTION": "환경설정이 로컬에 저장되었습니다"
