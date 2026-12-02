@@ -969,6 +969,18 @@
       "DETAILED": "상세",
       "DETAILED_DESC": "게스트의 모든 정보를 표시합니다."
     },
+    "MAP": {
+      "EYEBROW": "지도 설정",
+      "DESCRIPTION": "국가별 색상을 결정하는 게스트 수 기준을 사용자 지정하세요.",
+      "LOW": "낮음",
+      "MEDIUM": "중간",
+      "HIGH": "높음",
+      "UP_TO": "최대",
+      "AUTOMATIC": "자동",
+      "LOW_DESCRIPTION": "게스트 수가 적은 국가.",
+      "MEDIUM_DESCRIPTION": "게스트 수가 보통인 국가.",
+      "HIGH_DESCRIPTION": "중간 기준보다 게스트 수가 많은 국가."
+    },
     "FOOTER": {
       "TITLE": "CouchSurfing 설정",
       "DESCRIPTION": "환경설정이 로컬에 저장되었습니다"

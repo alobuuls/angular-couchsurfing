@@ -1,0 +1,62 @@
+<div class="map-settings">
+  <!-- LOW -->
+  <div class="map-level">
+    <div class="map-level-info">
+      <span class="level-indicator level-low"></span>
+
+      <div>
+        <h4>{{ 'SETTINGS.MAP.LOW' | translate }}</h4>
+        <p>{{ 'SETTINGS.MAP.LOW_DESCRIPTION' | translate }}</p>
+      </div>
+    </div>
+
+    <label class="level-input">
+      <span>{{ 'SETTINGS.MAP.UP_TO' | translate }}</span>
+      <input
+        type="number"
+        min="1"
+        [max]="currentThresholds.medium - 1"
+        [value]="currentThresholds.low"
+        (change)="updateThreshold('low', $any($event.target))"
+      />
+    </label>
+  </div>
+
+  <!-- MEDIUM -->
+  <div class="map-level">
+    <div class="map-level-info">
+      <span class="level-indicator level-medium"></span>
+
+      <div>
+        <h4>{{ 'SETTINGS.MAP.MEDIUM' | translate }}</h4>
+        <p>{{ 'SETTINGS.MAP.MEDIUM_DESCRIPTION' | translate }}</p>
+      </div>
+    </div>
+
+    <label class="level-input">
+      <span>{{ 'SETTINGS.MAP.UP_TO' | translate }}</span>
+      <input
+        type="number"
+        [min]="currentThresholds.low + 1"
+        [value]="currentThresholds.medium"
+        (change)="updateThreshold('medium', $any($event.target))"
+      />
+    </label>
+  </div>
+
+  <!-- HIGH -->
+  <div class="map-level">
+    <div class="map-level-info">
+      <span class="level-indicator level-high"></span>
+
+      <div>
+        <h4>{{ 'SETTINGS.MAP.HIGH' | translate }}</h4>
+        <p>{{ 'SETTINGS.MAP.HIGH_DESCRIPTION' | translate }}</p>
+      </div>
+    </div>
+
+    <span class="level-automatic">
+      {{ 'SETTINGS.MAP.AUTOMATIC' | translate }}
+    </span>
+  </div>
+</div>

@@ -969,6 +969,18 @@
       "DETAILED": "Détaillé",
       "DETAILED_DESC": "Afficher toutes les informations disponibles sur les invités."
     },
+    "MAP": {
+      "EYEBROW": "PRÉFÉRENCES DE LA CARTE",
+      "DESCRIPTION": "Personnalisez les seuils du nombre d'invités qui déterminent les couleurs des pays.",
+      "LOW": "Faible",
+      "MEDIUM": "Moyen",
+      "HIGH": "Élevé",
+      "UP_TO": "Jusqu'à",
+      "AUTOMATIC": "Automatique",
+      "LOW_DESCRIPTION": "Pays comptant peu d'invités.",
+      "MEDIUM_DESCRIPTION": "Pays comptant un nombre modéré d'invités.",
+      "HIGH_DESCRIPTION": "Pays comptant plus d'invités que la limite moyenne."
+    },
     "FOOTER": {
       "TITLE": "Paramètres CouchSurfing",
       "DESCRIPTION": "Préférences enregistrées localement"

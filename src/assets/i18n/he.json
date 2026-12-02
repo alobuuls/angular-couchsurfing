@@ -966,6 +966,18 @@
       "DETAILED": "מפורטת",
       "DETAILED_DESC": "הצג את כל המידע הזמין על האורחים."
     },
+    "MAP": {
+      "EYEBROW": "העדפות מפה",
+      "DESCRIPTION": "התאם אישית את ספי מספר האורחים שקובעים את צבעי המדינות.",
+      "LOW": "נמוך",
+      "MEDIUM": "בינוני",
+      "HIGH": "גבוה",
+      "UP_TO": "עד",
+      "AUTOMATIC": "אוטומטי",
+      "LOW_DESCRIPTION": "מדינות עם מעט אורחים.",
+      "MEDIUM_DESCRIPTION": "מדינות עם מספר מתון של אורחים.",
+      "HIGH_DESCRIPTION": "מדינות עם יותר אורחים מהסף הבינוני."
+    },
     "FOOTER": {
       "TITLE": "הגדרות CouchSurfing",
       "DESCRIPTION": "ההעדפות נשמרו באופן מקומי"

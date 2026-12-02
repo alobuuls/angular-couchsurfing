@@ -969,6 +969,18 @@
       "DETAILED": "Dettagliata",
       "DETAILED_DESC": "Mostra tutte le informazioni disponibili sugli ospiti."
     },
+    "MAP": {
+      "EYEBROW": "PREFERENZE DELLA MAPPA",
+      "DESCRIPTION": "Personalizza le soglie degli ospiti che determinano i colori dei Paesi.",
+      "LOW": "Basso",
+      "MEDIUM": "Medio",
+      "HIGH": "Alto",
+      "UP_TO": "Fino a",
+      "AUTOMATIC": "Automatico",
+      "LOW_DESCRIPTION": "Paesi con pochi ospiti.",
+      "MEDIUM_DESCRIPTION": "Paesi con un numero moderato di ospiti.",
+      "HIGH_DESCRIPTION": "Paesi con più ospiti rispetto alla soglia media."
+    },
     "FOOTER": {
       "TITLE": "Impostazioni CouchSurfing",
       "DESCRIPTION": "Preferenze salvate localmente"

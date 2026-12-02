@@ -969,6 +969,18 @@
       "DETAILED": "詳細",
       "DETAILED_DESC": "ゲストのすべての情報を表示します。"
     },
+    "MAP": {
+      "EYEBROW": "地図の設定",
+      "DESCRIPTION": "国ごとの色を決めるゲスト数のしきい値をカスタマイズします。",
+      "LOW": "少ない",
+      "MEDIUM": "中程度",
+      "HIGH": "多い",
+      "UP_TO": "最大",
+      "AUTOMATIC": "自動",
+      "LOW_DESCRIPTION": "ゲスト数が少ない国。",
+      "MEDIUM_DESCRIPTION": "ゲスト数が中程度の国。",
+      "HIGH_DESCRIPTION": "ゲスト数が中程度のしきい値を超える国。"
+    },
     "FOOTER": {
       "TITLE": "CouchSurfingの設定",
       "DESCRIPTION": "設定はローカルに保存されます"
