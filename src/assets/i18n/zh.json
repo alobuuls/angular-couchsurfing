@@ -907,6 +907,7 @@
     "TITLE": "设置",
     "SUBTITLE": "个性化您的 CouchSurfing 使用体验",
     "CLOSE": "关闭设置",
+    "COMING_SOON": "即将推出",
     "SIDEBAR": {
       "PREFERENCES": "偏好设置",
       "NAVIGATION": "设置导航",
@@ -958,6 +959,10 @@
       "ENABLED_DESC": "始终允许动画和过渡效果。",
       "DISABLED": "禁用",
       "DISABLED_DESC": "减少整个应用程序中的动画和过渡效果。"
+    },
+    "LAYOUT": {
+      "TITLE": "自定义布局",
+      "DESCRIPTION": "很快，你就可以通过拖放重新排列各个版块，自定义应用程序的布局。"
     },
     "FOOTER": {
       "TITLE": "CouchSurfing 设置",

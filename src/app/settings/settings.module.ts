@@ -9,9 +9,10 @@ import { SettingsSidebarComponent } from '@settings/components/settings-sidebar/
 import { ThemeComponent } from '@settings/components/sections/theme/theme.component';
 import { LanguageComponent } from '@settings/components/sections/language/language.component';
 import { AnimationsComponent } from '@settings/components/sections/animations/animations.component';
+import { LayoutComponent } from '@settings/components/sections/layout/layout.component';
 
 @NgModule({
-  declarations: [SettingsModalComponent, SettingsSidebarComponent, ThemeComponent, LanguageComponent, AnimationsComponent],
+  declarations: [SettingsModalComponent, SettingsSidebarComponent, ThemeComponent, LanguageComponent, AnimationsComponent, LayoutComponent],
   imports: [SharedModule, MaterialModule],
   exports: [SettingsModalComponent],
 })

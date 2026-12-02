@@ -903,6 +903,7 @@
     "TITLE": "Paramètres",
     "SUBTITLE": "Personnalisez votre expérience CouchSurfing",
     "CLOSE": "Fermer les paramètres",
+    "COMING_SOON": "Bientôt disponible",
     "SIDEBAR": {
       "PREFERENCES": "PRÉFÉRENCES",
       "NAVIGATION": "Navigation des paramètres",
@@ -954,6 +955,10 @@
       "ENABLED_DESC": "Toujours autoriser les animations et les transitions.",
       "DISABLED": "Désactivées",
       "DISABLED_DESC": "Réduire les animations et les transitions dans toute l'application."
+    },
+    "LAYOUT": {
+      "TITLE": "Personnalisation de la mise en page",
+      "DESCRIPTION": "Vous pourrez bientôt personnaliser la mise en page de votre application en réorganisant les sections par glisser-déposer."
     },
     "FOOTER": {
       "TITLE": "Paramètres CouchSurfing",
