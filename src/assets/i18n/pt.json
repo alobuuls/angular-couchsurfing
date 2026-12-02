@@ -903,6 +903,7 @@
     "TITLE": "Configurações",
     "SUBTITLE": "Personalize sua experiência no CouchSurfing",
     "CLOSE": "Fechar configurações",
+    "COMING_SOON": "Em breve",
     "SIDEBAR": {
       "PREFERENCES": "PREFERÊNCIAS",
       "NAVIGATION": "Navegação das configurações",
@@ -954,6 +955,10 @@
       "ENABLED_DESC": "Permitir sempre animações e transições.",
       "DISABLED": "Desativadas",
       "DISABLED_DESC": "Reduzir animações e transições em toda a aplicação."
+    },
+    "LAYOUT": {
+      "TITLE": "Personalização do layout",
+      "DESCRIPTION": "Em breve, poderá personalizar o layout da sua aplicação reorganizando as secções através de arrastar e largar."
     },
     "FOOTER": {
       "TITLE": "Configurações do CouchSurfing",

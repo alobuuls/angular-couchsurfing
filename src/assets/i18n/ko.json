@@ -903,6 +903,7 @@
     "TITLE": "설정",
     "SUBTITLE": "나만의 CouchSurfing 경험을 설정하세요",
     "CLOSE": "설정 닫기",
+    "COMING_SOON": "출시 예정",
     "SIDEBAR": {
       "PREFERENCES": "환경설정",
       "NAVIGATION": "설정 탐색",
@@ -954,6 +955,10 @@
       "ENABLED_DESC": "애니메이션과 전환 효과를 항상 허용합니다.",
       "DISABLED": "사용 안 함",
       "DISABLED_DESC": "앱 전체에서 애니메이션과 전환 효과를 줄입니다."
+    },
+    "LAYOUT": {
+      "TITLE": "레이아웃 사용자 지정",
+      "DESCRIPTION": "곧 드래그 앤 드롭으로 섹션을 재배치하여 앱 레이아웃을 원하는 대로 꾸밀 수 있습니다."
     },
     "FOOTER": {
       "TITLE": "CouchSurfing 설정",

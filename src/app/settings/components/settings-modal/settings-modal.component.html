@@ -13,10 +13,7 @@
       </span>
 
       <div>
-        <h2 id="settings-title">
-          {{ 'SETTINGS.TITLE' | translate }}
-        </h2>
-
+        <h2 id="settings-title">{{ 'SETTINGS.TITLE' | translate }}</h2>
         <p>{{ 'SETTINGS.SUBTITLE' | translate }}</p>
       </div>
     </div>
@@ -71,6 +68,17 @@
         </div>
 
         <settings-animations></settings-animations>
+      </ng-container>
+
+      <!-- LAYOUT -->
+      <ng-container *ngIf="activeSection === 'layout'">
+        <div class="section-heading">
+          <span class="section-eyebrow">{{ 'SETTINGS.APPEARANCE.EYEBROW' | translate }}</span>
+          <h3>{{ 'SETTINGS.SECTIONS.LAYOUT' | translate }}</h3>
+          <p>{{ 'SETTINGS.LAYOUT.DESCRIPTION' | translate }}</p>
+        </div>
+
+        <settings-layout></settings-layout>
       </ng-container>
     </main>
   </div>
