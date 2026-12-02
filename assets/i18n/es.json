@@ -981,6 +981,20 @@
       "MEDIUM_DESCRIPTION": "Países con una cantidad moderada de huéspedes.",
       "HIGH_DESCRIPTION": "Países con más huéspedes que el límite medio."
     },
+    "TOAST": {
+      "EYEBROW": "PREFERENCIAS DE NOTIFICACIONES",
+      "DESCRIPTION": "Personaliza la duración y el comportamiento de las notificaciones.",
+      "DURATION": "Duración",
+      "DURATION_DESCRIPTION": "Elige cuánto tiempo permanecen visibles las notificaciones.",
+      "DEFAULT": "Predeterminada",
+      "DEFAULT_DESC": "Utiliza la duración estándar de 3,5 segundos.",
+      "CUSTOM": "Personalizada",
+      "CUSTOM_DESC": "Selecciona una duración entre 1 y 10 segundos.",
+      "ACCUMULATIVE": "Acumulación",
+      "ACCUMULATIVE_DESCRIPTION": "Controla cómo se muestran las notificaciones consecutivas.",
+      "ENABLE_ACCUMULATIVE": "Notificaciones acumuladas",
+      "ACCUMULATIVE_DESC": "Mantén varias notificaciones visibles al mismo tiempo."
+    },
     "FOOTER": {
       "TITLE": "Configuración de CouchSurfing",
       "DESCRIPTION": "Preferencias guardadas localmente"

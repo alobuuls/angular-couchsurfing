@@ -985,6 +985,20 @@
       "MEDIUM_DESCRIPTION": "客人数量适中的国家。",
       "HIGH_DESCRIPTION": "客人数量超过中等阈值的国家。"
     },
+    "TOAST": {
+      "EYEBROW": "通知偏好设置",
+      "DESCRIPTION": "自定义通知的显示时长和行为。",
+      "DURATION": "显示时长",
+      "DURATION_DESCRIPTION": "选择通知保持可见的时间。",
+      "DEFAULT": "默认",
+      "DEFAULT_DESC": "使用标准显示时长：3.5 秒。",
+      "CUSTOM": "自定义",
+      "CUSTOM_DESC": "选择 1 到 10 秒之间的显示时长。",
+      "ACCUMULATIVE": "通知累积",
+      "ACCUMULATIVE_DESCRIPTION": "控制连续通知的显示方式。",
+      "ENABLE_ACCUMULATIVE": "累积显示通知",
+      "ACCUMULATIVE_DESC": "让多条通知同时保持可见。"
+    },
     "FOOTER": {
       "TITLE": "CouchSurfing 设置",
       "DESCRIPTION": "偏好设置已保存在本地"
