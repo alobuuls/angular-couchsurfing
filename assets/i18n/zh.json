@@ -973,6 +973,18 @@
       "DETAILED": "详细",
       "DETAILED_DESC": "显示客人的所有可用信息。"
     },
+    "MAP": {
+      "EYEBROW": "地图偏好设置",
+      "DESCRIPTION": "自定义决定各国颜色的客人数量阈值。",
+      "LOW": "低",
+      "MEDIUM": "中",
+      "HIGH": "高",
+      "UP_TO": "最多",
+      "AUTOMATIC": "自动",
+      "LOW_DESCRIPTION": "客人数量较少的国家。",
+      "MEDIUM_DESCRIPTION": "客人数量适中的国家。",
+      "HIGH_DESCRIPTION": "客人数量超过中等阈值的国家。"
+    },
     "FOOTER": {
       "TITLE": "CouchSurfing 设置",
       "DESCRIPTION": "偏好设置已保存在本地"

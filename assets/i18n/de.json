@@ -969,6 +969,18 @@
       "DETAILED": "Detailliert",
       "DETAILED_DESC": "Zeigt alle verfügbaren Informationen zu den Gästen an."
     },
+    "MAP": {
+      "EYEBROW": "KARTENEINSTELLUNGEN",
+      "DESCRIPTION": "Passe die Gästegrenzwerte an, anhand derer die Länderfarben bestimmt werden.",
+      "LOW": "Niedrig",
+      "MEDIUM": "Mittel",
+      "HIGH": "Hoch",
+      "UP_TO": "Bis zu",
+      "AUTOMATIC": "Automatisch",
+      "LOW_DESCRIPTION": "Länder mit wenigen Gästen.",
+      "MEDIUM_DESCRIPTION": "Länder mit einer mittleren Anzahl an Gästen.",
+      "HIGH_DESCRIPTION": "Länder mit mehr Gästen als dem mittleren Grenzwert."
+    },
     "FOOTER": {
       "TITLE": "CouchSurfing-Einstellungen",
       "DESCRIPTION": "Einstellungen lokal gespeichert"
