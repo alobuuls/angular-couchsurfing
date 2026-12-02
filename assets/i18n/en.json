@@ -893,6 +893,7 @@
     "TITLE": "Settings",
     "SUBTITLE": "Personalize your CouchSurfing experience",
     "CLOSE": "Close settings",
+    "COMING_SOON": "Coming soon",
     "SIDEBAR": {
       "PREFERENCES": "PREFERENCES",
       "NAVIGATION": "Settings navigation",
@@ -903,7 +904,7 @@
       "LANGUAGE": "Language",
       "ANIMATIONS": "Animations",
       "LAYOUT": "Layout",
-      "TABLE": "Tables",
+      "TABLE": "Table",
       "TOAST": "Notifications",
       "MAP": "Map",
       "OTHER": "Other settings"
@@ -944,6 +945,10 @@
       "ENABLED_DESC": "Always allow animations and transitions.",
       "DISABLED": "Disabled",
       "DISABLED_DESC": "Reduce animations and transitions throughout the application."
+    },
+    "LAYOUT": {
+      "TITLE": "Layout customization",
+      "DESCRIPTION": "You'll soon be able to customize your application layout by rearranging sections with drag and drop."
     },
     "FOOTER": {
       "TITLE": "CouchSurfing Settings",

@@ -903,6 +903,7 @@
     "TITLE": "設定",
     "SUBTITLE": "CouchSurfingの利用体験をカスタマイズ",
     "CLOSE": "設定を閉じる",
+    "COMING_SOON": "近日公開",
     "SIDEBAR": {
       "PREFERENCES": "環境設定",
       "NAVIGATION": "設定ナビゲーション",
@@ -954,6 +955,10 @@
       "ENABLED_DESC": "アニメーションや画面遷移を常に許可します。",
       "DISABLED": "無効",
       "DISABLED_DESC": "アプリ全体のアニメーションや画面遷移を減らします。"
+    },
+    "LAYOUT": {
+      "TITLE": "レイアウトのカスタマイズ",
+      "DESCRIPTION": "まもなく、ドラッグ＆ドロップでセクションを並べ替えて、アプリのレイアウトをカスタマイズできるようになります。"
     },
     "FOOTER": {
       "TITLE": "CouchSurfingの設定",
