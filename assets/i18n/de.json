@@ -979,7 +979,10 @@
       "AUTOMATIC": "Automatisch",
       "LOW_DESCRIPTION": "Länder mit wenigen Gästen.",
       "MEDIUM_DESCRIPTION": "Länder mit einer mittleren Anzahl an Gästen.",
-      "HIGH_DESCRIPTION": "Länder mit mehr Gästen als dem mittleren Grenzwert."
+      "HIGH_DESCRIPTION": "Länder mit mehr Gästen als dem mittleren Grenzwert.",
+      "WINNER": "Spitzenreiter",
+      "WINNER_DESCRIPTION": "Land mit den meisten registrierten Gästen",
+      "RESTORE_DEFAULTS": "Standardeinstellungen wiederherstellen"
     },
     "TOAST": {
       "EYEBROW": "BENACHRICHTIGUNGSEINSTELLUNGEN",

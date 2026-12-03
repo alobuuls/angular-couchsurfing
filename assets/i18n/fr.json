@@ -979,7 +979,10 @@
       "AUTOMATIC": "Automatique",
       "LOW_DESCRIPTION": "Pays comptant peu d'invités.",
       "MEDIUM_DESCRIPTION": "Pays comptant un nombre modéré d'invités.",
-      "HIGH_DESCRIPTION": "Pays comptant plus d'invités que la limite moyenne."
+      "HIGH_DESCRIPTION": "Pays comptant plus d'invités que la limite moyenne.",
+      "WINNER": "En tête",
+      "WINNER_DESCRIPTION": "Pays comptant le plus d'invités enregistrés",
+      "RESTORE_DEFAULTS": "Rétablir les valeurs par défaut"
     },
     "TOAST": {
       "EYEBROW": "PRÉFÉRENCES DE NOTIFICATION",

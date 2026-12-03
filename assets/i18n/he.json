@@ -976,7 +976,10 @@
       "AUTOMATIC": "אוטומטי",
       "LOW_DESCRIPTION": "מדינות עם מעט אורחים.",
       "MEDIUM_DESCRIPTION": "מדינות עם מספר מתון של אורחים.",
-      "HIGH_DESCRIPTION": "מדינות עם יותר אורחים מהסף הבינוני."
+      "HIGH_DESCRIPTION": "מדינות עם יותר אורחים מהסף הבינוני.",
+      "WINNER": "המובילה",
+      "WINNER_DESCRIPTION": "המדינה עם מספר האורחים הרשומים הגדול ביותר",
+      "RESTORE_DEFAULTS": "שחזור ברירות המחדל"
     },
     "TOAST": {
       "EYEBROW": "העדפות התראות",
