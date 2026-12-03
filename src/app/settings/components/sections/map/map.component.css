@@ -40,18 +40,6 @@
   box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 12%, transparent);
 }
 
-.level-low {
-  background-color: var(--map-country-low);
-}
-
-.level-medium {
-  background-color: var(--map-country-medium);
-}
-
-.level-high {
-  background-color: var(--map-country-high);
-}
-
 .map-level-info h4 {
   color: var(--color-text);
   font-size: 0.9rem;
@@ -62,6 +50,52 @@
   margin: 0.25rem 0 0;
   color: var(--color-text-secondary);
   font-size: 0.78rem;
+}
+
+.level-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.color-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.25rem;
+  background-color: var(--color-background);
+  box-shadow: 0px 0px 0px 1px var(--color-primary-light);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: scale 1s ease;
+}
+
+.color-input:hover {
+  scale: 1.2;
+}
+
+.color-input input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+.color-input input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-input input::-webkit-color-swatch {
+  border: none;
+  border-radius: 5px;
+}
+
+.color-input input::-moz-color-swatch {
+  border: none;
+  border-radius: 5px;
 }
 
 .level-input {
@@ -88,16 +122,43 @@
 }
 
 .level-input input:focus {
+  outline: none;
   border-color: var(--color-primary);
 }
 
-.level-automatic {
-  padding: 0.4rem 0.7rem;
+.level-range {
+  min-width: 4.5rem;
+  padding: 0.55rem 0.4rem;
   color: var(--color-text-secondary);
-  background-color: color-mix(in srgb, var(--color-text) 7%, transparent);
-  border-radius: 20px;
-  font-size: 0.75rem;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.map-settings-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+}
+
+.reset-button {
+  padding: 0.6rem 0.9rem;
+  color: var(--color-primary);
+  box-shadow: 0px 0px 0px 1px var(--color-primary-light);
+  border-radius: 9px;
+  font-size: 0.82rem;
   font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.reset-button:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  border-color: var(--color-primary);
 }
 
 @media (max-width: 480px) {
@@ -111,5 +172,17 @@
 
   .map-level-info p {
     max-width: 12rem;
+  }
+
+  .level-controls {
+    gap: 0.5rem;
+  }
+
+  .level-input {
+    gap: 0.3rem;
+  }
+
+  .level-input input {
+    width: 3.5rem;
   }
 }

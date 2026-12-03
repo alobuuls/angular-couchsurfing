@@ -969,7 +969,10 @@
       "AUTOMATIC": "Automatic",
       "LOW_DESCRIPTION": "Countries with few guests.",
       "MEDIUM_DESCRIPTION": "Countries with a moderate number of guests.",
-      "HIGH_DESCRIPTION": "Countries with more guests than the Medium limit."
+      "HIGH_DESCRIPTION": "Countries with more guests than the Medium limit.",
+      "WINNER": "Winner",
+      "WINNER_DESCRIPTION": "Country with the most registered guests",
+      "RESTORE_DEFAULTS": "Restore defaults"
     },
     "TOAST": {
       "EYEBROW": "NOTIFICATION PREFERENCES",

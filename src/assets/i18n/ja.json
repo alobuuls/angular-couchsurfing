@@ -979,7 +979,10 @@
       "AUTOMATIC": "自動",
       "LOW_DESCRIPTION": "ゲスト数が少ない国。",
       "MEDIUM_DESCRIPTION": "ゲスト数が中程度の国。",
-      "HIGH_DESCRIPTION": "ゲスト数が中程度のしきい値を超える国。"
+      "HIGH_DESCRIPTION": "ゲスト数が中程度のしきい値を超える国。",
+      "WINNER": "最多",
+      "WINNER_DESCRIPTION": "登録ゲスト数が最も多い国",
+      "RESTORE_DEFAULTS": "デフォルトに戻す"
     },
     "TOAST": {
       "EYEBROW": "通知設定",

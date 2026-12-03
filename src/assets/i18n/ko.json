@@ -979,7 +979,10 @@
       "AUTOMATIC": "자동",
       "LOW_DESCRIPTION": "게스트 수가 적은 국가.",
       "MEDIUM_DESCRIPTION": "게스트 수가 보통인 국가.",
-      "HIGH_DESCRIPTION": "중간 기준보다 게스트 수가 많은 국가."
+      "HIGH_DESCRIPTION": "중간 기준보다 게스트 수가 많은 국가.",
+      "WINNER": "최다",
+      "WINNER_DESCRIPTION": "등록된 게스트 수가 가장 많은 국가",
+      "RESTORE_DEFAULTS": "기본값 복원"
     },
     "TOAST": {
       "EYEBROW": "알림 설정",

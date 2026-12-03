@@ -979,7 +979,10 @@
       "AUTOMATIC": "Automatico",
       "LOW_DESCRIPTION": "Paesi con pochi ospiti.",
       "MEDIUM_DESCRIPTION": "Paesi con un numero moderato di ospiti.",
-      "HIGH_DESCRIPTION": "Paesi con più ospiti rispetto alla soglia media."
+      "HIGH_DESCRIPTION": "Paesi con più ospiti rispetto alla soglia media.",
+      "WINNER": "Primo classificato",
+      "WINNER_DESCRIPTION": "Paese con il maggior numero di ospiti registrati",
+      "RESTORE_DEFAULTS": "Ripristina i valori predefiniti"
     },
     "TOAST": {
       "EYEBROW": "PREFERENZE DELLE NOTIFICHE",
