@@ -1,4 +1,6 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+
+// Component
 import { SettingsSection } from '@settings/components/settings-sidebar/settings-sidebar.component';
 @Component({
   selector: 'settings-modal',
@@ -48,9 +50,7 @@ export class SettingsModalComponent implements OnInit, AfterViewInit, OnDestroy 
 
   // CLOSE MODAL
   onClose(): void {
-    this.settingsDialog.nativeElement.addEventListener('transitionend', () => {
-      this.settingsDialog.nativeElement.close();
-    });
+    this.settingsDialog.nativeElement.close();
   }
 
   onDialogClose(): void {

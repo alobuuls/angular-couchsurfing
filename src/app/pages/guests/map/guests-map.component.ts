@@ -98,8 +98,9 @@ export class GuestsMapComponent implements OnInit, OnChanges, OnDestroy {
     this.refreshStats();
     this.loadGeoData();
 
-    this._mapSettings.thresholds$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+    this._mapSettings.settings$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       this._zone.runOutsideAngular(() => {
+        this.updatePalette();
         this.refreshStyles();
       });
     });
@@ -284,18 +285,29 @@ export class GuestsMapComponent implements OnInit, OnChanges, OnDestroy {
     this.themeObserver.observe(document.body, options);
   }
 
+  private updatePalette(): boolean {
+    if (!this.mapContainer) return false;
+
+    const next = readMapPalette(this.mapContainer, this._mapSettings.currentSettings.colors);
+    const changed = (Object.keys(next) as (keyof MapPalette)[]).some(key => next[key] !== this.palette[key]);
+
+    this.palette = next;
+    return changed;
+  }
+
   private syncTheme(): void {
     if (!this.map || !this.mapContainer) return;
 
     const isDark = isDarkTheme();
-    if (isDark === this.isDark && this.tileLayer) return;
 
+    if (!this.tileLayer) {
+      this.tileLayer = L.tileLayer(getTileUrl(isDark), TILE_OPTIONS).addTo(this.map);
+    } else if (isDark !== this.isDark) {
+      this.tileLayer.setUrl(getTileUrl(isDark)); // no need to destroy and recreate the layer
+    }
     this.isDark = isDark;
-    this.tileLayer?.remove();
-    this.tileLayer = L.tileLayer(getTileUrl(isDark), TILE_OPTIONS).addTo(this.map);
 
-    this.palette = readMapPalette(this.mapContainer);
-    this.refreshStyles();
+    if (this.updatePalette()) this.refreshStyles();
   }
 
   // COUNTRIES LAYER

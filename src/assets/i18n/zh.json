@@ -983,7 +983,10 @@
       "AUTOMATIC": "自动",
       "LOW_DESCRIPTION": "客人数量较少的国家。",
       "MEDIUM_DESCRIPTION": "客人数量适中的国家。",
-      "HIGH_DESCRIPTION": "客人数量超过中等阈值的国家。"
+      "HIGH_DESCRIPTION": "客人数量超过中等阈值的国家。",
+      "WINNER": "领先者",
+      "WINNER_DESCRIPTION": "注册客人数量最多的国家",
+      "RESTORE_DEFAULTS": "恢复默认设置"
     },
     "TOAST": {
       "EYEBROW": "通知偏好设置",

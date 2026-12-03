@@ -1,4 +1,5 @@
 import type { MapPalette } from '@type/guests-map.types';
+import { MapColorKey, MapColors } from '@settings/interfaces/map-settings.interface';
 
 export const DEFAULT_PALETTE: MapPalette = {
   border: '#ffffff',
@@ -13,22 +14,22 @@ export const DEFAULT_PALETTE: MapPalette = {
   hoverFill: '#590000',
 };
 
-/**
- * Reads every CSS variable ONCE with a single getComputedStyle call.
- * The old code called getComputedStyle for every feature on every style refresh.
- */
-export function readMapPalette(element: HTMLElement): MapPalette {
+//  Reads CSS variables once and applies custom map colors when provided.
+export function readMapPalette(element: HTMLElement, customColors: Partial<MapColors> = {}): MapPalette {
   const css = getComputedStyle(element);
   const read = (variable: string, fallback: string): string => css.getPropertyValue(variable).trim() || fallback;
   const d = DEFAULT_PALETTE;
 
+  // A custom color wins; otherwise the theme variable; otherwise the default.
+  const level = (key: MapColorKey): string => customColors[key] ?? read(`--map-country-${key}`, d[key]);
+
   return {
     border: read('--map-country-border', d.border),
     empty: read('--map-country-empty', d.empty),
-    low: read('--map-country-low', d.low),
-    medium: read('--map-country-medium', d.medium),
-    high: read('--map-country-high', d.high),
-    winner: read('--map-country-winner', d.winner),
+    low: level('low'),
+    medium: level('medium'),
+    high: level('high'),
+    winner: level('winner'),
     selectedStroke: read('--color-primary', d.selectedStroke),
     selectedFill: read('--color-accent', d.selectedFill),
     hoverStroke: read('--color-text', d.hoverStroke),

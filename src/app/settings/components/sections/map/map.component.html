@@ -1,62 +1,37 @@
-<div class="map-settings">
-  <!-- LOW -->
-  <div class="map-level">
+<div class="map-settings" *ngIf="vm$ | async as vm">
+  <div class="map-level" *ngFor="let level of levels">
     <div class="map-level-info">
-      <span class="level-indicator level-low"></span>
+      <span class="level-indicator" [style.background-color]="vm.colors[level.key].css"></span>
 
       <div>
-        <h4>{{ 'SETTINGS.MAP.LOW' | translate }}</h4>
-        <p>{{ 'SETTINGS.MAP.LOW_DESCRIPTION' | translate }}</p>
+        <h4>{{ level.title | translate }}</h4>
+        <p>{{ level.description | translate }}</p>
       </div>
     </div>
 
-    <label class="level-input">
-      <span>{{ 'SETTINGS.MAP.UP_TO' | translate }}</span>
-      <input
-        type="number"
-        min="1"
-        [max]="currentThresholds.medium - 1"
-        [value]="currentThresholds.low"
-        (change)="updateThreshold('low', $any($event.target))"
-      />
-    </label>
+    <div class="level-controls">
+      <label class="color-input">
+        <input type="color" [value]="vm.colors[level.key].hex" (change)="updateColor(level.key, $any($event.target))" />
+      </label>
+
+      <label class="level-input" *ngIf="level.threshold as key">
+        <span>{{ 'SETTINGS.MAP.UP_TO' | translate }}</span>
+        <input
+          type="number"
+          [min]="key === 'low' ? 1 : vm.thresholds.low + 1"
+          [max]="key === 'low' ? vm.thresholds.medium - 1 : maxThreshold"
+          [value]="vm.thresholds[key]"
+          (change)="updateThreshold(key, $any($event.target))"
+        />
+      </label>
+
+      <span class="level-range" *ngIf="level.key === 'high'">{{ vm.thresholds.medium + 1 }}+</span>
+    </div>
   </div>
 
-  <!-- MEDIUM -->
-  <div class="map-level">
-    <div class="map-level-info">
-      <span class="level-indicator level-medium"></span>
-
-      <div>
-        <h4>{{ 'SETTINGS.MAP.MEDIUM' | translate }}</h4>
-        <p>{{ 'SETTINGS.MAP.MEDIUM_DESCRIPTION' | translate }}</p>
-      </div>
-    </div>
-
-    <label class="level-input">
-      <span>{{ 'SETTINGS.MAP.UP_TO' | translate }}</span>
-      <input
-        type="number"
-        [min]="currentThresholds.low + 1"
-        [value]="currentThresholds.medium"
-        (change)="updateThreshold('medium', $any($event.target))"
-      />
-    </label>
-  </div>
-
-  <!-- HIGH -->
-  <div class="map-level">
-    <div class="map-level-info">
-      <span class="level-indicator level-high"></span>
-
-      <div>
-        <h4>{{ 'SETTINGS.MAP.HIGH' | translate }}</h4>
-        <p>{{ 'SETTINGS.MAP.HIGH_DESCRIPTION' | translate }}</p>
-      </div>
-    </div>
-
-    <span class="level-automatic">
-      {{ 'SETTINGS.MAP.AUTOMATIC' | translate }}
-    </span>
+  <div class="map-settings-footer">
+    <button type="button" class="reset-button" (click)="resetSettings()">
+      {{ 'SETTINGS.MAP.RESTORE_DEFAULTS' | translate }}
+    </button>
   </div>
 </div>
