@@ -1006,6 +1006,17 @@
     "FOOTER": {
       "TITLE": "CouchSurfingの設定",
       "DESCRIPTION": "設定はローカルに保存されます"
+    },
+    "ACTIONS": {
+      "SAVE": "変更を保存",
+      "DISCARD": "変更を破棄"
+    },
+    "CONFIRMATION": {
+      "TITLE": "保存されていない変更があります",
+      "DESCRIPTION": "今設定を閉じると、保存していない変更はすべて失われます。",
+      "SAVE": "保存して閉じる",
+      "DISCARD": "変更を破棄",
+      "CONTINUE": "編集を続ける"
     }
   }
 }

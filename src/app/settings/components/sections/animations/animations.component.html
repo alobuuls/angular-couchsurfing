@@ -5,7 +5,7 @@
       <p>{{ 'SETTINGS.ANIMATIONS.DESCRIPTION' | translate }}</p>
     </div>
 
-    <div class="animations-options">
+    <div class="animations-options" *ngIf="currentPref$ | async as currentPref">
       <label *ngFor="let option of options" class="animations-option" [class.selected]="currentPref === option.value">
         <input
           type="radio"

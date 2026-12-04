@@ -1010,6 +1010,17 @@
     "FOOTER": {
       "TITLE": "CouchSurfing 设置",
       "DESCRIPTION": "偏好设置已保存在本地"
+    },
+    "ACTIONS": {
+      "SAVE": "保存更改",
+      "DISCARD": "放弃更改"
+    },
+    "CONFIRMATION": {
+      "TITLE": "你有未保存的更改",
+      "DESCRIPTION": "如果现在关闭设置，所有尚未保存的更改都将丢失。",
+      "SAVE": "保存并关闭",
+      "DISCARD": "放弃更改",
+      "CONTINUE": "继续编辑"
     }
   }
 }

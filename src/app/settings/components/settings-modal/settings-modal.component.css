@@ -2,6 +2,18 @@
   display: contents;
 }
 
+.settings-body button:not(:disabled):hover,
+.settings-footer button:not(:disabled):hover {
+  background-color: var(--color-hover-country);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.settings-body button:not(:disabled):active,
+.settings-footer button:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+}
+
 /* MODAL */
 .settings-modal {
   background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 55%), var(--color-background);
@@ -179,9 +191,95 @@
   box-shadow: -1px 0 0 1px color-mix(in srgb, var(--color-text) 12%, transparent);
   color: var(--color-text-secondary);
   display: flex;
-  font-size: 0.72rem;
+  align-items: center;
   justify-content: space-between;
+  gap: 1.5rem;
+  font-size: 0.72rem;
   padding: 0.9rem 1.75rem;
+}
+
+.settings-footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.settings-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* buttons */
+.btn-save-changes,
+.btn-discard-changes,
+.btn-continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn-save-changes {
+  color: #ffffff;
+  background-color: color-mix(in srgb, var(--color-surface) 20%, var(--color-primary-dark));
+  box-shadow: 0px 0px 0px 1px color-mix(in srgb, var(--color-surface) 50%, var(--color-primary-light));
+}
+
+.btn-discard-changes {
+  color: #ffffff;
+  background-color: color-mix(in srgb, var(--color-surface) 20%, var(--color-accent));
+  box-shadow: 0px 0px 0px 1px color-mix(in srgb, var(--color-surface) 50%, var(--color-text));
+}
+
+.btn-continue {
+  color: #ffffff;
+  background-color: color-mix(in srgb, var(--color-surface) 20%, var(--color-primary-light));
+  box-shadow: 0px 0px 0px 1px color-mix(in srgb, var(--color-surface) 50%, var(--color-text));
+}
+
+/* CLOSE CONFIRMATION */
+.settings-confirmation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+  gap: 1rem;
+}
+
+.confirmation-title {
+  color: var(--color-primary);
+}
+.confirmation-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: var(--color-warning);
+  background-color: rgba(128, 128, 128, 0.12);
+}
+
+.confirmation-actions {
+  display: flex;
+  gap: 1rem;
 }
 
 /* RESPONSIVE */

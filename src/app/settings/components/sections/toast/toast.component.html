@@ -1,4 +1,4 @@
-<div class="toast-settings">
+<div class="toast-settings" *ngIf="currentSettings$ | async as currentSettings">
   <!-- DURATION -->
   <section class="toast-group">
     <div class="toast-group-header">

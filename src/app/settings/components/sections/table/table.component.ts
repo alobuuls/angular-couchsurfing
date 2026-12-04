@@ -10,6 +10,8 @@ import { TableSettingsService, TableViewMode } from '@settings/services/table-se
 export class TableComponent {
   private readonly _tableSettings = inject(TableSettingsService);
 
+  readonly currentMode$ = this._tableSettings.mode$;
+
   readonly options: { value: TableViewMode; labelKey: string; descKey: string }[] = [
     {
       value: 'basic',
@@ -22,10 +24,6 @@ export class TableComponent {
       descKey: 'SETTINGS.TABLE.DETAILED_DESC',
     },
   ];
-
-  get currentMode(): TableViewMode {
-    return this._tableSettings.currentMode;
-  }
 
   selectMode(mode: TableViewMode): void {
     this._tableSettings.setMode(mode);

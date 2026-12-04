@@ -1006,6 +1006,17 @@
     "FOOTER": {
       "TITLE": "Paramètres CouchSurfing",
       "DESCRIPTION": "Préférences enregistrées localement"
+    },
+    "ACTIONS": {
+      "SAVE": "Enregistrer les modifications",
+      "DISCARD": "Ignorer les modifications"
+    },
+    "CONFIRMATION": {
+      "TITLE": "Vous avez des modifications non enregistrées",
+      "DESCRIPTION": "Si vous fermez les paramètres maintenant, vous perdrez toutes les modifications que vous n'avez pas enregistrées.",
+      "SAVE": "Enregistrer et fermer",
+      "DISCARD": "Ignorer les modifications",
+      "CONTINUE": "Continuer la modification"
     }
   }
 }

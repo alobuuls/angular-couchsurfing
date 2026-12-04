@@ -12,6 +12,9 @@ import { LANG, Language } from '@type/word.types';
 // External Libraries
 import { enUS, es, de, zhCN, fr, it, pt, ru, ja, hi, ko, he, Locale } from 'date-fns/locale';
 
+// Utils
+import { DraftState } from '@settings/utils/draft-state';
+
 const DATE_FNS_LOCALES: Record<Language, Locale> = {
   en: enUS,
   es,
@@ -27,6 +30,8 @@ const DATE_FNS_LOCALES: Record<Language, Locale> = {
   he,
 };
 
+const STORAGE_KEY = 'language';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -36,17 +41,21 @@ export class LanguageService {
   private readonly _platformId = inject(PLATFORM_ID);
   private readonly _languages: readonly Language[] = LANG;
 
+  private readonly _draft = new DraftState<Language>(this.readLanguage(), language => this.persistLanguage(language));
+
+  readonly dirty$ = this._draft.dirty$;
+
   private get isBrowser(): boolean {
     return isPlatformBrowser(this._platformId);
   }
 
-  get dateFnsLocale(): Locale {
-    return DATE_FNS_LOCALES[this.currentLanguage];
+  // CURRENT SETTINGS
+  get currentLanguage(): Language {
+    return this._draft.value;
   }
 
-  get currentLanguage(): Language {
-    const language = this._translate.currentLang;
-    return this.isLanguage(language) ? language : 'en';
+  get dateFnsLocale(): Locale {
+    return DATE_FNS_LOCALES[this.currentLanguage];
   }
 
   get currentLocale(): string {
@@ -57,23 +66,63 @@ export class LanguageService {
     return LANGUAGE_LOCALES[language];
   }
 
+  // INITIALIZATION
+  initLanguage(): void {
+    this._translate.setDefaultLang('en');
+    this.applyLanguage(this.currentLanguage);
+  }
+
+  // PREVIEW SETTINGS
+  previewLanguage(language: Language) {
+    if (!this._languages.includes(language)) return;
+    this._draft.set(language);
+    return this.applyLanguage(language);
+  }
+
+  // IMMEDIATE SETTINGS (MENU)
   setLanguage(language: Language) {
     if (!this._languages.includes(language)) return;
+    this._draft.set(language);
+    this._draft.commit();
+    return this.applyLanguage(language);
+  }
+
+  // SAVE / DISCARD
+  commitSettings(): void {
+    this._draft.commit();
+  }
+
+  revertSettings() {
+    this._draft.revert();
+
+    return this.applyLanguage(this.currentLanguage);
+  }
+
+  // APPLY LANGUAGE
+  private applyLanguage(language: Language) {
     this._dateAdapter.setLocale(this.getLocale(language));
-    if (this.isBrowser) localStorage.setItem('language', language);
     return this._translate.use(language);
   }
 
-  initLanguage(): void {
-    this._translate.setDefaultLang('en');
-    const savedLanguage = this.isBrowser ? localStorage.getItem('language') : null;
-    const browserLanguage = this.isBrowser ? navigator.language.split('-')[0].toLowerCase() : null;
-    const language = this._languages.find(lang => lang === savedLanguage) ?? this._languages.find(lang => lang === browserLanguage) ?? 'en';
-
-    this.setLanguage(language);
+  // PERSISTENCE
+  private persistLanguage(language: Language): void {
+    if (!this.isBrowser) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, language);
+    } catch {
+      // Storage unavailable: keep settings in memory.
+    }
   }
 
-  private isLanguage(value: string | null): value is Language {
-    return value !== null && this._languages.includes(value as Language);
+  private readLanguage(): Language {
+    if (!this.isBrowser) return 'en';
+    try {
+      const savedLanguage = localStorage.getItem(STORAGE_KEY);
+      const browserLanguage = navigator.language.split('-')[0].toLowerCase();
+
+      return this._languages.find(lang => lang === savedLanguage) ?? this._languages.find(lang => lang === browserLanguage) ?? 'en';
+    } catch {
+      return 'en';
+    }
   }
 }

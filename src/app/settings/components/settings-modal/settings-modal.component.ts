@@ -1,7 +1,25 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  ElementRef,
+  EventEmitter,
+  inject,
+  OnDestroy,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
+// Services
+import { SettingsDraftService } from '@settings/services/draft.service';
 
 // Component
 import { SettingsSection } from '@settings/components/settings-sidebar/settings-sidebar.component';
+
 @Component({
   selector: 'settings-modal',
   templateUrl: './settings-modal.component.html',
@@ -17,8 +35,15 @@ export class SettingsModalComponent implements OnInit, AfterViewInit, OnDestroy 
   @ViewChild('closeButton')
   private closeButton!: ElementRef<HTMLButtonElement>;
 
+  private readonly _draft = inject(SettingsDraftService);
+  private readonly _cdr = inject(ChangeDetectorRef);
+  private readonly _destroyRef = inject(DestroyRef);
+
   private previousFocus: HTMLElement | null = null;
   private previousBodyOverflow = '';
+
+  hasChanges = false;
+  showCloseConfirmation = false;
 
   // Sidebar
   activeSection: SettingsSection = 'appearance';
@@ -35,6 +60,11 @@ export class SettingsModalComponent implements OnInit, AfterViewInit, OnDestroy 
     this.previousFocus = document.activeElement as HTMLElement;
     this.previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    this._draft.hasChanges$.pipe(takeUntilDestroyed(this._destroyRef)).subscribe(hasChanges => {
+      this.hasChanges = hasChanges;
+      this._cdr.markForCheck();
+    });
   }
 
   ngAfterViewInit(): void {
@@ -50,6 +80,14 @@ export class SettingsModalComponent implements OnInit, AfterViewInit, OnDestroy 
 
   // CLOSE MODAL
   onClose(): void {
+    if (this.hasChanges) {
+      this.showCloseConfirmation = true;
+      return;
+    }
+    this.closeDialog();
+  }
+
+  private closeDialog(): void {
     this.settingsDialog.nativeElement.close();
   }
 
@@ -57,10 +95,46 @@ export class SettingsModalComponent implements OnInit, AfterViewInit, OnDestroy 
     this.close.emit();
   }
 
+  // CLOSE CONFIRMATION
+  saveAndClose(): void {
+    this._draft.save();
+    this.closeDialog();
+  }
+  discardAndClose(): void {
+    this._draft.discard();
+    this.closeDialog();
+  }
+
+  continueEditing(): void {
+    this.showCloseConfirmation = false;
+  }
+
+  // KEYBOARD
+  onCancel(event: Event): void {
+    event.preventDefault();
+
+    if (this.showCloseConfirmation) {
+      this.continueEditing();
+      return;
+    }
+    this.onClose();
+  }
+
   // BACKDROP
   onBackdropClick(event: MouseEvent): void {
     if (event.target === event.currentTarget) {
       this.onClose();
     }
+  }
+
+  // FOOTER EVENTS
+  saveChanges(): void {
+    if (!this.hasChanges) return;
+    this._draft.save();
+  }
+
+  discardChanges(): void {
+    if (!this.hasChanges) return;
+    this._draft.discard();
   }
 }

@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { DraftState } from '@settings/utils/draft-state';
 
 // Interfaces
-import { MapColorKey, MapColorThresholds, MapSettings, MapColors } from '@settings/interfaces/map-settings.interface';
+import { MapColorKey, MapColorThresholds, MapSettings } from '@settings/interfaces/map-settings.interface';
 
 const STORAGE_KEY = 'pref-map-settings';
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
@@ -15,43 +16,66 @@ const DEFAULT_SETTINGS: MapSettings = {
 
 @Injectable({ providedIn: 'root' })
 export class MapSettingsService {
-  private readonly _settings$ = new BehaviorSubject<MapSettings>(this.read());
+  private readonly _draft = new DraftState<MapSettings>(this.read(), settings => this.persist(settings));
+
+  private readonly _settings$ = new BehaviorSubject<MapSettings>(this._draft.value);
+
   readonly settings$ = this._settings$.asObservable();
+  readonly dirty$ = this._draft.dirty$;
+
+  constructor() {
+    this._draft.value$.subscribe(settings => {
+      this._settings$.next(settings);
+    });
+  }
 
   get currentSettings(): MapSettings {
-    return this._settings$.value;
+    return this._draft.value;
   }
 
   get currentThresholds(): MapColorThresholds {
     return this.currentSettings.thresholds;
   }
 
-  /** Returns false, and changes nothing, when the settings are invalid. */
+  // Returns false, and changes nothing, when the settings are invalid
   setSettings(settings: MapSettings): boolean {
     if (!this.isValid(settings)) return false;
 
-    const updated = structuredClone(settings);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // Storage unavailable (private mode, quota): keep it in memory only.
-    }
-    this._settings$.next(updated);
+    this._draft.set(settings);
     return true;
   }
 
   setThresholds(thresholds: MapColorThresholds): boolean {
-    return this.setSettings({ ...this.currentSettings, thresholds });
+    return this.setSettings({
+      ...this.currentSettings,
+      thresholds,
+    });
   }
 
   setColor(key: MapColorKey, color: string | null): boolean {
-    return this.setSettings({ ...this.currentSettings, colors: { ...this.currentSettings.colors, [key]: color } });
+    return this.setSettings({
+      ...this.currentSettings,
+      colors: {
+        ...this.currentSettings.colors,
+        [key]: color,
+      },
+    });
   }
 
   resetSettings(): void {
     this.setSettings(DEFAULT_SETTINGS);
   }
 
+  // SAVE / DISCARD
+  commitSettings(): void {
+    this._draft.commit();
+  }
+
+  revertSettings(): void {
+    this._draft.revert();
+  }
+
+  // VALIDATION
   private isValid({ thresholds, colors }: MapSettings): boolean {
     const { low, medium, high } = thresholds;
 
@@ -68,6 +92,15 @@ export class MapSettingsService {
     const validColors = Object.values(colors).every(color => color === null || (typeof color === 'string' && HEX_COLOR.test(color)));
 
     return validThresholds && validColors;
+  }
+
+  // PERSISTENCE
+  private persist(settings: MapSettings): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    } catch {
+      // Storage unavailable: keep settings in memory.
+    }
   }
 
   private read(): MapSettings {

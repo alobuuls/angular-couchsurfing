@@ -40,10 +40,10 @@ export class ThemeComponent {
   }
 
   selectThemePreference(preference: ThemePreference): void {
-    this._theme.setThemePreference(preference);
+    this._theme.previewThemePreference(preference);
   }
 
   selectPalette(palette: ThemePalette): void {
-    this._theme.setPalette(palette);
+    this._theme.previewPalette(palette);
   }
 }

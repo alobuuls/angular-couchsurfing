@@ -1006,6 +1006,17 @@
     "FOOTER": {
       "TITLE": "Impostazioni CouchSurfing",
       "DESCRIPTION": "Preferenze salvate localmente"
+    },
+    "ACTIONS": {
+      "SAVE": "Salva modifiche",
+      "DISCARD": "Annulla modifiche"
+    },
+    "CONFIRMATION": {
+      "TITLE": "Hai modifiche non salvate",
+      "DESCRIPTION": "Se chiudi le impostazioni ora, perderai tutte le modifiche che non hai salvato.",
+      "SAVE": "Salva e chiudi",
+      "DISCARD": "Annulla modifiche",
+      "CONTINUE": "Continua a modificare"
     }
   }
 }

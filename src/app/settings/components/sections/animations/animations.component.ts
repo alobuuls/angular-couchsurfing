@@ -16,9 +16,7 @@ export class AnimationsComponent {
 
   private readonly _motion = inject(MotionAnimationService);
 
-  get currentPref(): MotionPref {
-    return this._motion.current;
-  }
+  readonly currentPref$ = this._motion.pref$;
 
   selectPref(pref: MotionPref): void {
     this._motion.set(pref);
