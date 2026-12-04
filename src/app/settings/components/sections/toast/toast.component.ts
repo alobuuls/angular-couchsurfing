@@ -11,6 +11,7 @@ export class ToastComponent {
   private readonly _toastSettings = inject(ToastSettingsService);
 
   readonly durations = Array.from({ length: 10 }, (_, index) => index + 1);
+  readonly currentSettings$ = this._toastSettings.settings$;
 
   get currentSettings(): ToastSettings {
     return this._toastSettings.currentSettings;

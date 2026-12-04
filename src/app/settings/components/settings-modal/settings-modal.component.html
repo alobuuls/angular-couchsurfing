@@ -3,6 +3,7 @@
   class="settings-modal"
   aria-labelledby="settings-title"
   (click)="onBackdropClick($event)"
+  (cancel)="onCancel($event)"
   (close)="onDialogClose()"
 >
   <!-- HEADER -->
@@ -19,6 +20,7 @@
     </div>
 
     <button
+      *ngIf="!showCloseConfirmation"
       #closeButton
       type="button"
       class="settings-close"
@@ -32,93 +34,132 @@
 
   <!-- CONTENT -->
   <div class="settings-body">
-    <!-- SIDEBAR -->
-    <settings-sidebar [activeSection]="activeSection" (sectionChange)="selectSection($event)"></settings-sidebar>
+    <!-- CLOSE CONFIRMATION -->
+    <ng-container *ngIf="showCloseConfirmation; else settingsEditor">
+      <main class="settings-confirmation" aria-label="confirmation-title">
+        <span class="confirmation-icon"><mat-icon fontIcon="warning"></mat-icon></span>
 
-    <!-- MAIN PANEL -->
-    <main class="settings-content">
-      <!-- APPEARANCE -->
-      <ng-container *ngIf="activeSection === 'appearance'">
-        <div class="section-heading">
-          <span class="section-eyebrow">{{ 'SETTINGS.APPEARANCE.EYEBROW' | translate }}</span>
-          <h3>{{ 'SETTINGS.SECTIONS.APPEARANCE' | translate }}</h3>
-          <p>{{ 'SETTINGS.APPEARANCE.DESCRIPTION' | translate }}</p>
+        <h3 class="confirmation-title">{{ 'SETTINGS.CONFIRMATION.TITLE' | translate }}</h3>
+        <p>{{ 'SETTINGS.CONFIRMATION.DESCRIPTION' | translate }}</p>
+
+        <div class="confirmation-actions">
+          <button type="button" class="btn-continue" (click)="continueEditing()">
+            {{ 'SETTINGS.CONFIRMATION.CONTINUE' | translate }}
+          </button>
+
+          <button type="button" class="btn-discard-changes" (click)="discardAndClose()">
+            {{ 'SETTINGS.CONFIRMATION.DISCARD' | translate }}
+          </button>
+
+          <button type="button" class="btn-save-changes" (click)="saveAndClose()">
+            {{ 'SETTINGS.CONFIRMATION.SAVE' | translate }}
+          </button>
         </div>
+      </main>
+    </ng-container>
 
-        <settings-theme></settings-theme>
-      </ng-container>
+    <!-- SETTINGS EDITOR -->
+    <ng-template #settingsEditor>
+      <!-- SIDEBAR -->
+      <settings-sidebar [activeSection]="activeSection" (sectionChange)="selectSection($event)"></settings-sidebar>
 
-      <!-- LANGUAGE -->
-      <ng-container *ngIf="activeSection === 'language'">
-        <div class="section-heading">
-          <span class="section-eyebrow">{{ 'SETTINGS.LANGUAGE.EYEBROW' | translate }}</span>
-          <h3>{{ 'SETTINGS.SECTIONS.LANGUAGE' | translate }}</h3>
-          <p>{{ 'SETTINGS.LANGUAGE.DESCRIPTION' | translate }}</p>
-        </div>
+      <!-- MAIN PANEL -->
+      <main class="settings-content">
+        <!-- APPEARANCE -->
+        <ng-container *ngIf="activeSection === 'appearance'">
+          <div class="section-heading">
+            <span class="section-eyebrow">{{ 'SETTINGS.APPEARANCE.EYEBROW' | translate }}</span>
+            <h3>{{ 'SETTINGS.SECTIONS.APPEARANCE' | translate }}</h3>
+            <p>{{ 'SETTINGS.APPEARANCE.DESCRIPTION' | translate }}</p>
+          </div>
 
-        <settings-language></settings-language>
-      </ng-container>
+          <settings-theme></settings-theme>
+        </ng-container>
 
-      <!-- ANIMATIONS -->
-      <ng-container *ngIf="activeSection === 'animations'">
-        <div class="section-heading">
-          <span class="section-eyebrow">{{ 'SETTINGS.ANIMATIONS.EYEBROW' | translate }}</span>
-          <h3>{{ 'SETTINGS.SECTIONS.ANIMATIONS' | translate }}</h3>
-          <p>{{ 'SETTINGS.ANIMATIONS.DESCRIPTION' | translate }}</p>
-        </div>
+        <!-- LANGUAGE -->
+        <ng-container *ngIf="activeSection === 'language'">
+          <div class="section-heading">
+            <span class="section-eyebrow">{{ 'SETTINGS.LANGUAGE.EYEBROW' | translate }}</span>
+            <h3>{{ 'SETTINGS.SECTIONS.LANGUAGE' | translate }}</h3>
+            <p>{{ 'SETTINGS.LANGUAGE.DESCRIPTION' | translate }}</p>
+          </div>
 
-        <settings-animations></settings-animations>
-      </ng-container>
+          <settings-language></settings-language>
+        </ng-container>
 
-      <!-- LAYOUT -->
-      <ng-container *ngIf="activeSection === 'layout'">
-        <div class="section-heading">
-          <span class="section-eyebrow">{{ 'SETTINGS.APPEARANCE.EYEBROW' | translate }}</span>
-          <h3>{{ 'SETTINGS.SECTIONS.LAYOUT' | translate }}</h3>
-          <p>{{ 'SETTINGS.LAYOUT.DESCRIPTION' | translate }}</p>
-        </div>
+        <!-- ANIMATIONS -->
+        <ng-container *ngIf="activeSection === 'animations'">
+          <div class="section-heading">
+            <span class="section-eyebrow">{{ 'SETTINGS.ANIMATIONS.EYEBROW' | translate }}</span>
+            <h3>{{ 'SETTINGS.SECTIONS.ANIMATIONS' | translate }}</h3>
+            <p>{{ 'SETTINGS.ANIMATIONS.DESCRIPTION' | translate }}</p>
+          </div>
 
-        <settings-layout></settings-layout>
-      </ng-container>
+          <settings-animations></settings-animations>
+        </ng-container>
 
-      <!-- TABLE -->
-      <ng-container *ngIf="activeSection === 'table'">
-        <div class="section-heading">
-          <span class="section-eyebrow">{{ 'SETTINGS.TABLE.EYEBROW' | translate }}</span>
-          <h3>{{ 'SETTINGS.SECTIONS.TABLE' | translate }}</h3>
-          <p>{{ 'SETTINGS.TABLE.DESCRIPTION' | translate }}</p>
-        </div>
+        <!-- LAYOUT -->
+        <ng-container *ngIf="activeSection === 'layout'">
+          <div class="section-heading">
+            <span class="section-eyebrow">{{ 'SETTINGS.APPEARANCE.EYEBROW' | translate }}</span>
+            <h3>{{ 'SETTINGS.SECTIONS.LAYOUT' | translate }}</h3>
+            <p>{{ 'SETTINGS.LAYOUT.DESCRIPTION' | translate }}</p>
+          </div>
 
-        <settings-table></settings-table>
-      </ng-container>
+          <settings-layout></settings-layout>
+        </ng-container>
 
-      <!-- MAP -->
-      <ng-container *ngIf="activeSection === 'map'">
-        <div class="section-heading">
-          <span class="section-eyebrow">{{ 'SETTINGS.MAP.EYEBROW' | translate }}</span>
-          <h3>{{ 'SETTINGS.SECTIONS.MAP' | translate }}</h3>
-          <p>{{ 'SETTINGS.MAP.DESCRIPTION' | translate }}</p>
-        </div>
+        <!-- TABLE -->
+        <ng-container *ngIf="activeSection === 'table'">
+          <div class="section-heading">
+            <span class="section-eyebrow">{{ 'SETTINGS.TABLE.EYEBROW' | translate }}</span>
+            <h3>{{ 'SETTINGS.SECTIONS.TABLE' | translate }}</h3>
+            <p>{{ 'SETTINGS.TABLE.DESCRIPTION' | translate }}</p>
+          </div>
 
-        <settings-map></settings-map>
-      </ng-container>
+          <settings-table></settings-table>
+        </ng-container>
 
-      <!-- TOAST -->
-      <ng-container *ngIf="activeSection === 'toast'">
-        <div class="section-heading">
-          <span class="section-eyebrow">{{ 'SETTINGS.TOAST.EYEBROW' | translate }}</span>
-          <h3>{{ 'SETTINGS.SECTIONS.TOAST' | translate }}</h3>
-          <p>{{ 'SETTINGS.TOAST.DESCRIPTION' | translate }}</p>
-        </div>
+        <!-- MAP -->
+        <ng-container *ngIf="activeSection === 'map'">
+          <div class="section-heading">
+            <span class="section-eyebrow">{{ 'SETTINGS.MAP.EYEBROW' | translate }}</span>
+            <h3>{{ 'SETTINGS.SECTIONS.MAP' | translate }}</h3>
+            <p>{{ 'SETTINGS.MAP.DESCRIPTION' | translate }}</p>
+          </div>
 
-        <settings-toast></settings-toast>
-      </ng-container>
-    </main>
+          <settings-map></settings-map>
+        </ng-container>
+
+        <!-- TOAST -->
+        <ng-container *ngIf="activeSection === 'toast'">
+          <div class="section-heading">
+            <span class="section-eyebrow">{{ 'SETTINGS.TOAST.EYEBROW' | translate }}</span>
+            <h3>{{ 'SETTINGS.SECTIONS.TOAST' | translate }}</h3>
+            <p>{{ 'SETTINGS.TOAST.DESCRIPTION' | translate }}</p>
+          </div>
+
+          <settings-toast></settings-toast>
+        </ng-container>
+      </main>
+    </ng-template>
   </div>
 
   <!-- FOOTER -->
-  <footer class="settings-footer">
-    <span>{{ 'SETTINGS.FOOTER.TITLE' | translate }}</span>
-    <span>{{ 'SETTINGS.FOOTER.DESCRIPTION' | translate }}</span>
+  <footer class="settings-footer" *ngIf="!showCloseConfirmation">
+    <div class="settings-footer-info">
+      <span>{{ 'SETTINGS.FOOTER.TITLE' | translate }}</span>
+      <span>{{ 'SETTINGS.FOOTER.DESCRIPTION' | translate }}</span>
+    </div>
+
+    <div class="settings-footer-actions">
+      <button type="button" class="btn-discard-changes" [disabled]="!hasChanges" (click)="discardChanges()">
+        {{ 'SETTINGS.ACTIONS.DISCARD' | translate }}
+      </button>
+
+      <button type="button" class="btn-save-changes" [disabled]="!hasChanges" (click)="saveChanges()">
+        {{ 'SETTINGS.ACTIONS.SAVE' | translate }}
+      </button>
+    </div>
   </footer>
 </dialog>

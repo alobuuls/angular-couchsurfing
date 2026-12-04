@@ -5,7 +5,7 @@
       <p>{{ 'SETTINGS.TABLE.DESCRIPTION' | translate }}</p>
     </div>
 
-    <div class="table-options">
+    <div class="table-options" *ngIf="currentMode$ | async as currentMode">
       <label *ngFor="let option of options" class="table-option" [class.selected]="currentMode === option.value">
         <input
           type="radio"

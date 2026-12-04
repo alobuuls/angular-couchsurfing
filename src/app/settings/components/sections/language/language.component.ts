@@ -39,6 +39,6 @@ export class LanguageComponent {
   }
 
   selectLanguage(language: Language): void {
-    this._language.setLanguage(language);
+    this._language.previewLanguage(language);
   }
 }

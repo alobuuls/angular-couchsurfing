@@ -1,54 +1,125 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
+// Utils
+import { DraftState } from '@settings/utils/draft-state';
+
 export type ThemeMode = 'light' | 'dark';
 export type ThemePreference = 'system' | ThemeMode;
 export type ThemePalette = 'coastal' | 'ocean' | 'pink' | 'lavender';
+
+interface ThemeSettings {
+  preference: ThemePreference;
+  palette: ThemePalette;
+}
+
+const DEFAULT_SETTINGS: ThemeSettings = {
+  preference: 'system',
+  palette: 'ocean',
+};
 
 @Injectable({
   providedIn: 'root',
 })
 export class ThemeService {
-  // Notifies components when the theme changes.
-  private readonly themeSubject = new BehaviorSubject<ThemeMode>('light');
-  readonly themeChanges$ = this.themeSubject.asObservable();
-
   private readonly themeKey = 'theme';
   private readonly paletteKey = 'themePalette';
 
-  private currentTheme: ThemeMode = 'light';
-  private currentThemePreference: ThemePreference = 'system';
-  private currentPalette: ThemePalette = 'ocean';
+  private readonly _settings = new DraftState<ThemeSettings>(this.readSettings(), settings => this.persistSettings(settings));
 
+  readonly dirty$ = this._settings.dirty$;
+
+  // Notifies components when the theme changes.
+  private themeSubject = new BehaviorSubject<ThemeMode>('light');
+  readonly themeChanges$ = this.themeSubject.asObservable();
+
+  private currentTheme: ThemeMode = 'light';
   private systemThemeQuery?: MediaQueryList;
 
   // Detects system theme changes while automatic mode is active.
   private readonly onSystemThemeChange = (event: MediaQueryListEvent): void => {
-    this.applyTheme(event.matches ? 'dark' : 'light');
+    if (this.themePreference === 'system') this.applyTheme(event.matches ? 'dark' : 'light');
   };
 
-  // Initializes the theme preference and palette.
-  initTheme(): void {
-    const savedTheme = localStorage.getItem(this.themeKey);
-    const savedPalette = localStorage.getItem(this.paletteKey);
-
-    if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') {
-      // Respect the user's saved preference.
-      this.setThemePreference(savedTheme);
-    } else {
-      // No manual preference: follow the system.
-      this.setThemePreference('system');
-    }
-
-    // Restore the saved palette.
-    if (savedPalette === 'coastal' || savedPalette === 'ocean' || savedPalette === 'pink' || savedPalette === 'lavender') {
-      this.setPalette(savedPalette);
-    } else {
-      this.setPalette('ocean');
-    }
+  // CURRENT SETTINGS
+  get theme(): ThemeMode {
+    return this.currentTheme;
   }
 
-  // Applies a theme and notifies subscribers.
+  get themePreference(): ThemePreference {
+    return this._settings.value.preference;
+  }
+
+  get palette(): ThemePalette {
+    return this._settings.value.palette;
+  }
+
+  // INITIALIZATION
+  // Initializes the theme preference and palette.
+  initTheme(): void {
+    this.applySettings(this._settings.value);
+  }
+
+  // PREVIEW SETTINGS (without saving)
+  previewThemePreference(preference: ThemePreference): void {
+    this._settings.set({
+      ...this._settings.value,
+      preference,
+    });
+    this.applyThemePreference(preference);
+  }
+
+  previewPalette(palette: ThemePalette): void {
+    this._settings.set({
+      ...this._settings.value,
+      palette,
+    });
+    this.applyPalette(palette);
+  }
+
+  // SAVE / DISCARD
+  commitSettings(): void {
+    this._settings.commit();
+  }
+
+  revertSettings(): void {
+    this._settings.revert();
+    this.applySettings(this._settings.value);
+  }
+
+  // IMMEDIATE SETTINGS (menu)
+  setThemePreference(preference: ThemePreference): void {
+    this.previewThemePreference(preference);
+    this.commitSettings();
+  }
+
+  setTheme(theme: ThemeMode): void {
+    this.setThemePreference(theme);
+  }
+
+  setPalette(palette: ThemePalette): void {
+    this.previewPalette(palette);
+    this.commitSettings();
+  }
+
+  // APPLY SETTINGS
+  private applySettings(settings: ThemeSettings): void {
+    this.applyThemePreference(settings.preference);
+    this.applyPalette(settings.palette);
+  }
+
+  private applyThemePreference(preference: ThemePreference): void {
+    this.stopListeningToSystemTheme();
+
+    if (preference === 'system') {
+      this.systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      this.applyTheme(this.systemThemeQuery.matches ? 'dark' : 'light');
+      this.systemThemeQuery.addEventListener('change', this.onSystemThemeChange);
+      return;
+    }
+    this.applyTheme(preference);
+  }
+
   private applyTheme(theme: ThemeMode): void {
     this.currentTheme = theme;
 
@@ -57,72 +128,38 @@ export class ThemeService {
     this.themeSubject.next(theme);
   }
 
-  // Follows the system until the user chooses a manual preference.
-  private applySystemTheme(): void {
-    this.stopListeningToSystemTheme();
-
-    this.systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    // Apply the current system preference immediately.
-    this.applyTheme(this.systemThemeQuery.matches ? 'dark' : 'light');
-
-    // Listen for future system changes.
-    this.systemThemeQuery.addEventListener('change', this.onSystemThemeChange);
+  private applyPalette(palette: ThemePalette): void {
+    const root = document.documentElement;
+    root.classList.remove('theme-coastal', 'theme-pink', 'theme-lavender');
+    if (palette !== 'ocean') root.classList.add(`theme-${palette}`);
   }
 
-  // Stops following the system after a manual selection.
   private stopListeningToSystemTheme(): void {
     this.systemThemeQuery?.removeEventListener('change', this.onSystemThemeChange);
     this.systemThemeQuery = undefined;
   }
 
-  // Applies and saves the user's theme preference.
-  setThemePreference(preference: ThemePreference): void {
-    this.currentThemePreference = preference;
-
-    localStorage.setItem(this.themeKey, preference);
-
-    if (preference === 'system') {
-      this.applySystemTheme();
-      return;
+  // PERSISTENCE
+  private persistSettings(settings: ThemeSettings): void {
+    try {
+      localStorage.setItem(this.themeKey, settings.preference);
+      localStorage.setItem(this.paletteKey, settings.palette);
+    } catch {
+      // Storage unavailable: keep settings in memory.
     }
-
-    this.stopListeningToSystemTheme();
-    this.applyTheme(preference);
   }
 
-  // Keeps compatibility with existing components using setTheme().
-  setTheme(theme: ThemeMode): void {
-    this.setThemePreference(theme);
-  }
+  private readSettings(): ThemeSettings {
+    try {
+      const preference = localStorage.getItem(this.themeKey);
+      const palette = localStorage.getItem(this.paletteKey);
 
-  // Returns the effective theme.
-  get theme(): ThemeMode {
-    return this.currentTheme;
-  }
-
-  // Returns the user's selected preference.
-  get themePreference(): ThemePreference {
-    return this.currentThemePreference;
-  }
-
-  // Applies and saves the selected color palette.
-  setPalette(palette: ThemePalette): void {
-    this.currentPalette = palette;
-
-    const root = document.documentElement;
-
-    root.classList.remove('theme-coastal', 'theme-pink', 'theme-lavender');
-
-    if (palette !== 'ocean') {
-      root.classList.add(`theme-${palette}`);
+      return {
+        preference: preference === 'light' || preference === 'dark' || preference === 'system' ? preference : DEFAULT_SETTINGS.preference,
+        palette: palette === 'coastal' || palette === 'ocean' || palette === 'pink' || palette === 'lavender' ? palette : DEFAULT_SETTINGS.palette,
+      };
+    } catch {
+      return { ...DEFAULT_SETTINGS };
     }
-
-    localStorage.setItem(this.paletteKey, palette);
-  }
-
-  // Returns the current palette.
-  get palette(): ThemePalette {
-    return this.currentPalette;
   }
 }

@@ -1006,6 +1006,17 @@
     "FOOTER": {
       "TITLE": "CouchSurfing 설정",
       "DESCRIPTION": "환경설정이 로컬에 저장되었습니다"
+    },
+    "ACTIONS": {
+      "SAVE": "변경 사항 저장",
+      "DISCARD": "변경 사항 취소"
+    },
+    "CONFIRMATION": {
+      "TITLE": "저장하지 않은 변경 사항이 있습니다",
+      "DESCRIPTION": "지금 설정을 닫으면 저장하지 않은 모든 변경 사항이 사라집니다.",
+      "SAVE": "저장하고 닫기",
+      "DISCARD": "변경 사항 취소",
+      "CONTINUE": "계속 편집하기"
     }
   }
 }

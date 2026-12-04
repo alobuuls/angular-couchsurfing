@@ -996,6 +996,17 @@
     "FOOTER": {
       "TITLE": "CouchSurfing Settings",
       "DESCRIPTION": "Preferences saved locally"
+    },
+    "ACTIONS": {
+      "SAVE": "Save changes",
+      "DISCARD": "Discard changes"
+    },
+    "CONFIRMATION": {
+      "TITLE": "You have unsaved changes",
+      "DESCRIPTION": "If you close settings now, you will lose any changes you haven't saved.",
+      "SAVE": "Save and close",
+      "DISCARD": "Discard changes",
+      "CONTINUE": "Continue editing"
     }
   }
 }
