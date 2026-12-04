@@ -30,12 +30,29 @@ interface Level {
 export class MapComponent {
   readonly maxThreshold = MAX_GUESTS_THRESHOLD;
 
+  thresholdErrors: Partial<Record<keyof MapColorThresholds, string>> = {};
+
   readonly levels: readonly Level[] = [
     { key: 'low', title: 'SETTINGS.MAP.LOW', description: 'SETTINGS.MAP.LOW_DESCRIPTION', threshold: 'low' },
     { key: 'medium', title: 'SETTINGS.MAP.MEDIUM', description: 'SETTINGS.MAP.MEDIUM_DESCRIPTION', threshold: 'medium' },
-    { key: 'high', title: 'SETTINGS.MAP.HIGH', description: 'SETTINGS.MAP.HIGH_DESCRIPTION' },
+    { key: 'high', title: 'SETTINGS.MAP.HIGH', description: 'SETTINGS.MAP.HIGH_DESCRIPTION', threshold: 'high' },
     { key: 'winner', title: 'SETTINGS.MAP.WINNER', description: 'SETTINGS.MAP.WINNER_DESCRIPTION' },
   ];
+
+  private validateThreshold(key: keyof MapColorThresholds, value: number, current: MapColorThresholds): string | null {
+    if (!Number.isInteger(value) || value < 1 || value > this.maxThreshold) {
+      return 'SETTINGS.MAP.ERROR_INVALID_RANGE';
+    }
+    const validations: Record<keyof MapColorThresholds, { condition: boolean; error: string }[]> = {
+      low: [{ condition: value >= current.medium, error: 'SETTINGS.MAP.ERROR_LOW' }],
+      medium: [
+        { condition: value <= current.low, error: 'SETTINGS.MAP.ERROR_MEDIUM_LOW' },
+        { condition: value >= current.high, error: 'SETTINGS.MAP.ERROR_MEDIUM_HIGH' },
+      ],
+      high: [{ condition: value <= current.medium, error: 'SETTINGS.MAP.ERROR_HIGH' }],
+    };
+    return validations[key].find(rule => rule.condition)?.error ?? null;
+  }
 
   private readonly _mapSettings = inject(MapSettingsService);
   private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -55,8 +72,35 @@ export class MapComponent {
   );
 
   updateThreshold(key: keyof MapColorThresholds, input: HTMLInputElement): void {
-    const applied = this._mapSettings.setThresholds({ ...this._mapSettings.currentThresholds, [key]: Number(input.value) });
-    if (!applied) input.value = String(this._mapSettings.currentThresholds[key]);
+    const current = this._mapSettings.currentThresholds;
+    const value = Number(input.value);
+    const error = this.validateThreshold(key, value, current);
+
+    if (error) {
+      this.thresholdErrors[key] = error;
+      return;
+    }
+
+    const updated: MapColorThresholds = {
+      ...current,
+      [key]: value,
+    };
+
+    if (this._mapSettings.setThresholds(updated)) this.refreshThresholdErrors(updated);
+  }
+
+  private refreshThresholdErrors(thresholds: MapColorThresholds): void {
+    const keys: (keyof MapColorThresholds)[] = ['low', 'medium', 'high'];
+
+    keys.forEach(key => {
+      const error = this.validateThreshold(key, thresholds[key], thresholds);
+
+      if (error) {
+        this.thresholdErrors[key] = error;
+      } else {
+        delete this.thresholdErrors[key];
+      }
+    });
   }
 
   updateColor(key: MapColorKey, input: HTMLInputElement): void {

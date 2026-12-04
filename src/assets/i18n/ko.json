@@ -982,7 +982,12 @@
       "HIGH_DESCRIPTION": "중간 기준보다 게스트 수가 많은 국가.",
       "WINNER": "최다",
       "WINNER_DESCRIPTION": "등록된 게스트 수가 가장 많은 국가",
-      "RESTORE_DEFAULTS": "기본값 복원"
+      "RESTORE_DEFAULTS": "기본값 복원",
+      "ERROR_INVALID_RANGE": "1부터 {{max}} 사이의 정수를 입력하세요.",
+      "ERROR_LOW": "낮음 값은 중간 값보다 작아야 합니다.",
+      "ERROR_MEDIUM_LOW": "중간 값은 낮음 값보다 커야 합니다.",
+      "ERROR_MEDIUM_HIGH": "중간 값은 높음 값보다 작아야 합니다.",
+      "ERROR_HIGH": "높음 값은 중간 값보다 커야 합니다."
     },
     "TOAST": {
       "EYEBROW": "알림 설정",

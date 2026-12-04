@@ -982,7 +982,12 @@
       "HIGH_DESCRIPTION": "Paesi con più ospiti rispetto alla soglia media.",
       "WINNER": "Primo classificato",
       "WINNER_DESCRIPTION": "Paese con il maggior numero di ospiti registrati",
-      "RESTORE_DEFAULTS": "Ripristina i valori predefiniti"
+      "RESTORE_DEFAULTS": "Ripristina i valori predefiniti",
+      "ERROR_INVALID_RANGE": "Inserisci un numero intero compreso tra 1 e {{max}}.",
+      "ERROR_LOW": "Il valore basso deve essere inferiore al valore medio.",
+      "ERROR_MEDIUM_LOW": "Il valore medio deve essere superiore al valore basso.",
+      "ERROR_MEDIUM_HIGH": "Il valore medio deve essere inferiore al valore alto.",
+      "ERROR_HIGH": "Il valore alto deve essere superiore al valore medio."
     },
     "TOAST": {
       "EYEBROW": "PREFERENZE DELLE NOTIFICHE",

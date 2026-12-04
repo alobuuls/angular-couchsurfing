@@ -1,13 +1,15 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { MapColorKey, MapColorThresholds, MapSettings } from '@settings/interfaces/map-settings.interface';
+
+// Interfaces
+import { MapColorKey, MapColorThresholds, MapSettings, MapColors } from '@settings/interfaces/map-settings.interface';
 
 const STORAGE_KEY = 'pref-map-settings';
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
-export const MAX_GUESTS_THRESHOLD = 100000;
+export const MAX_GUESTS_THRESHOLD = 999;
 
 const DEFAULT_SETTINGS: MapSettings = {
-  thresholds: { low: 2, medium: 4 },
+  thresholds: { low: 2, medium: 4, high: 6 },
   colors: { low: null, medium: null, high: null, winner: null },
 };
 
@@ -50,15 +52,22 @@ export class MapSettingsService {
     this.setSettings(DEFAULT_SETTINGS);
   }
 
-  private isValid({ thresholds: { low, medium }, colors }: MapSettings): boolean {
-    return (
+  private isValid({ thresholds, colors }: MapSettings): boolean {
+    const { low, medium, high } = thresholds;
+
+    const validThresholds =
       Number.isInteger(low) &&
       Number.isInteger(medium) &&
+      Number.isInteger(high) &&
       low >= 1 &&
       medium > low &&
       medium <= MAX_GUESTS_THRESHOLD &&
-      Object.values(colors).every(color => color === null || HEX_COLOR.test(color))
-    );
+      high > medium &&
+      high <= MAX_GUESTS_THRESHOLD;
+
+    const validColors = Object.values(colors).every(color => color === null || (typeof color === 'string' && HEX_COLOR.test(color)));
+
+    return validThresholds && validColors;
   }
 
   private read(): MapSettings {

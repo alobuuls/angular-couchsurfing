@@ -972,7 +972,12 @@
       "HIGH_DESCRIPTION": "Countries with more guests than the Medium limit.",
       "WINNER": "Winner",
       "WINNER_DESCRIPTION": "Country with the most registered guests",
-      "RESTORE_DEFAULTS": "Restore defaults"
+      "RESTORE_DEFAULTS": "Restore defaults",
+      "ERROR_INVALID_RANGE": "Enter a whole number between 1 and {{max}}.",
+      "ERROR_LOW": "Low must be lower than Medium.",
+      "ERROR_MEDIUM_LOW": "Medium must be higher than Low.",
+      "ERROR_MEDIUM_HIGH": "Medium must be lower than High.",
+      "ERROR_HIGH": "High must be higher than Medium."
     },
     "TOAST": {
       "EYEBROW": "NOTIFICATION PREFERENCES",

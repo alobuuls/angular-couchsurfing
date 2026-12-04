@@ -986,7 +986,12 @@
       "HIGH_DESCRIPTION": "客人数量超过中等阈值的国家。",
       "WINNER": "领先者",
       "WINNER_DESCRIPTION": "注册客人数量最多的国家",
-      "RESTORE_DEFAULTS": "恢复默认设置"
+      "RESTORE_DEFAULTS": "恢复默认设置",
+      "ERROR_INVALID_RANGE": "请输入介于 1 和 {{max}} 之间的整数。",
+      "ERROR_LOW": "低值必须小于中值。",
+      "ERROR_MEDIUM_LOW": "中值必须大于低值。",
+      "ERROR_MEDIUM_HIGH": "中值必须小于高值。",
+      "ERROR_HIGH": "高值必须大于中值。"
     },
     "TOAST": {
       "EYEBROW": "通知偏好设置",
