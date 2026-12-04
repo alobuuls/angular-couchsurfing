@@ -982,7 +982,12 @@
       "HIGH_DESCRIPTION": "Pays comptant plus d'invités que la limite moyenne.",
       "WINNER": "En tête",
       "WINNER_DESCRIPTION": "Pays comptant le plus d'invités enregistrés",
-      "RESTORE_DEFAULTS": "Rétablir les valeurs par défaut"
+      "RESTORE_DEFAULTS": "Rétablir les valeurs par défaut",
+      "ERROR_INVALID_RANGE": "Saisissez un nombre entier compris entre 1 et {{max}}.",
+      "ERROR_LOW": "La valeur faible doit être inférieure à la valeur moyenne.",
+      "ERROR_MEDIUM_LOW": "La valeur moyenne doit être supérieure à la valeur faible.",
+      "ERROR_MEDIUM_HIGH": "La valeur moyenne doit être inférieure à la valeur élevée.",
+      "ERROR_HIGH": "La valeur élevée doit être supérieure à la valeur moyenne."
     },
     "TOAST": {
       "EYEBROW": "PRÉFÉRENCES DE NOTIFICATION",

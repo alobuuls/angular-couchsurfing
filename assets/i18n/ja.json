@@ -982,7 +982,12 @@
       "HIGH_DESCRIPTION": "ゲスト数が中程度のしきい値を超える国。",
       "WINNER": "最多",
       "WINNER_DESCRIPTION": "登録ゲスト数が最も多い国",
-      "RESTORE_DEFAULTS": "デフォルトに戻す"
+      "RESTORE_DEFAULTS": "デフォルトに戻す",
+      "ERROR_INVALID_RANGE": "1から{{max}}までの整数を入力してください。",
+      "ERROR_LOW": "低の値は中の値より小さくしてください。",
+      "ERROR_MEDIUM_LOW": "中の値は低の値より大きくしてください。",
+      "ERROR_MEDIUM_HIGH": "中の値は高の値より小さくしてください。",
+      "ERROR_HIGH": "高の値は中の値より大きくしてください。"
     },
     "TOAST": {
       "EYEBROW": "通知設定",

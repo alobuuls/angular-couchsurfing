@@ -982,7 +982,12 @@
       "HIGH_DESCRIPTION": "Países con más huéspedes que el límite medio.",
       "WINNER": "Ganador",
       "WINNER_DESCRIPTION": "País con más huéspedes registrados",
-      "RESTORE_DEFAULTS": "Restaurar valores predeterminados"
+      "RESTORE_DEFAULTS": "Restaurar valores predeterminados",
+      "ERROR_INVALID_RANGE": "Introduce un número entero entre 1 y {{max}}.",
+      "ERROR_LOW": "El valor bajo debe ser menor que el valor medio.",
+      "ERROR_MEDIUM_LOW": "El valor medio debe ser mayor que el valor bajo.",
+      "ERROR_MEDIUM_HIGH": "El valor medio debe ser menor que el valor alto.",
+      "ERROR_HIGH": "El valor alto debe ser mayor que el valor medio."
     },
     "TOAST": {
       "EYEBROW": "PREFERENCIAS DE NOTIFICACIONES",
