@@ -10,22 +10,34 @@
     </div>
 
     <div class="level-controls">
-      <label class="color-input">
-        <input type="color" [value]="vm.colors[level.key].hex" (change)="updateColor(level.key, $any($event.target))" />
-      </label>
+      <div class="level-controls-main">
+        <label class="color-input">
+          <input
+            type="color"
+            [value]="vm.colors[level.key].hex"
+            (change)="updateColor(level.key, $any($event.target))"
+          />
+        </label>
 
-      <label class="level-input" *ngIf="level.threshold as key">
-        <span>{{ 'SETTINGS.MAP.UP_TO' | translate }}</span>
-        <input
-          type="number"
-          [min]="key === 'low' ? 1 : vm.thresholds.low + 1"
-          [max]="key === 'low' ? vm.thresholds.medium - 1 : maxThreshold"
-          [value]="vm.thresholds[key]"
-          (change)="updateThreshold(key, $any($event.target))"
-        />
-      </label>
+        <label class="level-input" *ngIf="level.threshold as key">
+          <span>{{ 'SETTINGS.MAP.UP_TO' | translate }}</span>
 
-      <span class="level-range" *ngIf="level.key === 'high'">{{ vm.thresholds.medium + 1 }}+</span>
+          <input
+            type="number"
+            min="1"
+            max="999"
+            step="1"
+            [value]="vm.thresholds[key]"
+            (change)="updateThreshold(key, $any($event.target))"
+          />
+        </label>
+      </div>
+
+      <small class="field-error" *ngIf="level.threshold as key">
+        <ng-container *ngIf="thresholdErrors[key] as error">
+          {{ error | translate: { max: maxThreshold } }}
+        </ng-container>
+      </small>
     </div>
   </div>
 

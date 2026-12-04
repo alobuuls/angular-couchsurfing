@@ -982,7 +982,12 @@
       "HIGH_DESCRIPTION": "Países com mais hóspedes do que o limite médio.",
       "WINNER": "Destaque",
       "WINNER_DESCRIPTION": "País com o maior número de hóspedes registados",
-      "RESTORE_DEFAULTS": "Restaurar predefinições"
+      "RESTORE_DEFAULTS": "Restaurar predefinições",
+      "ERROR_INVALID_RANGE": "Introduza um número inteiro entre 1 e {{max}}.",
+      "ERROR_LOW": "O valor baixo deve ser inferior ao valor médio.",
+      "ERROR_MEDIUM_LOW": "O valor médio deve ser superior ao valor baixo.",
+      "ERROR_MEDIUM_HIGH": "O valor médio deve ser inferior ao valor alto.",
+      "ERROR_HIGH": "O valor alto deve ser superior ao valor médio."
     },
     "TOAST": {
       "EYEBROW": "PREFERÊNCIAS DE NOTIFICAÇÃO",

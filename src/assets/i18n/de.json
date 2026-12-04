@@ -982,7 +982,12 @@
       "HIGH_DESCRIPTION": "Länder mit mehr Gästen als dem mittleren Grenzwert.",
       "WINNER": "Spitzenreiter",
       "WINNER_DESCRIPTION": "Land mit den meisten registrierten Gästen",
-      "RESTORE_DEFAULTS": "Standardeinstellungen wiederherstellen"
+      "RESTORE_DEFAULTS": "Standardeinstellungen wiederherstellen",
+      "ERROR_INVALID_RANGE": "Gib eine ganze Zahl zwischen 1 und {{max}} ein.",
+      "ERROR_LOW": "Der niedrige Wert muss kleiner als der mittlere Wert sein.",
+      "ERROR_MEDIUM_LOW": "Der mittlere Wert muss größer als der niedrige Wert sein.",
+      "ERROR_MEDIUM_HIGH": "Der mittlere Wert muss kleiner als der hohe Wert sein.",
+      "ERROR_HIGH": "Der hohe Wert muss größer als der mittlere Wert sein."
     },
     "TOAST": {
       "EYEBROW": "BENACHRICHTIGUNGSEINSTELLUNGEN",
