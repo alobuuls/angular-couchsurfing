@@ -1006,6 +1006,17 @@
     "FOOTER": {
       "TITLE": "CouchSurfing-Einstellungen",
       "DESCRIPTION": "Einstellungen lokal gespeichert"
+    },
+    "ACTIONS": {
+      "SAVE": "Änderungen speichern",
+      "DISCARD": "Änderungen verwerfen"
+    },
+    "CONFIRMATION": {
+      "TITLE": "Du hast ungespeicherte Änderungen",
+      "DESCRIPTION": "Wenn du die Einstellungen jetzt schließt, gehen alle nicht gespeicherten Änderungen verloren.",
+      "SAVE": "Speichern und schließen",
+      "DISCARD": "Änderungen verwerfen",
+      "CONTINUE": "Weiter bearbeiten"
     }
   }
 }
