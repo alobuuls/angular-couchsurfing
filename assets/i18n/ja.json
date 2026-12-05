@@ -987,7 +987,9 @@
       "ERROR_LOW": "低の値は中の値より小さくしてください。",
       "ERROR_MEDIUM_LOW": "中の値は低の値より大きくしてください。",
       "ERROR_MEDIUM_HIGH": "中の値は高の値より小さくしてください。",
-      "ERROR_HIGH": "高の値は中の値より大きくしてください。"
+      "ERROR_HIGH": "「高」は「中」より大きい値である必要があります。",
+      "GUEST_MARKERS": "ゲストマーカー",
+      "GUEST_MARKERS_DESCRIPTION": "地図上のゲストの位置を示すマーカーの色をカスタマイズします。"
     },
     "TOAST": {
       "EYEBROW": "通知設定",

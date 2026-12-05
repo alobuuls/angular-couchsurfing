@@ -991,7 +991,9 @@
       "ERROR_LOW": "低值必须小于中值。",
       "ERROR_MEDIUM_LOW": "中值必须大于低值。",
       "ERROR_MEDIUM_HIGH": "中值必须小于高值。",
-      "ERROR_HIGH": "高值必须大于中值。"
+      "ERROR_HIGH": "高值必须大于中值。",
+      "GUEST_MARKERS": "客人标记",
+      "GUEST_MARKERS_DESCRIPTION": "自定义地图上客人位置标记的颜色。"
     },
     "TOAST": {
       "EYEBROW": "通知偏好设置",

@@ -987,7 +987,9 @@
       "ERROR_LOW": "낮음 값은 중간 값보다 작아야 합니다.",
       "ERROR_MEDIUM_LOW": "중간 값은 낮음 값보다 커야 합니다.",
       "ERROR_MEDIUM_HIGH": "중간 값은 높음 값보다 작아야 합니다.",
-      "ERROR_HIGH": "높음 값은 중간 값보다 커야 합니다."
+      "ERROR_HIGH": "높음은 중간보다 커야 합니다.",
+      "GUEST_MARKERS": "게스트 마커",
+      "GUEST_MARKERS_DESCRIPTION": "지도에서 게스트 위치를 표시하는 마커의 색상을 설정합니다."
     },
     "TOAST": {
       "EYEBROW": "알림 설정",
