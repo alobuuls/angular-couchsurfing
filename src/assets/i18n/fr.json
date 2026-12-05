@@ -987,7 +987,9 @@
       "ERROR_LOW": "La valeur faible doit être inférieure à la valeur moyenne.",
       "ERROR_MEDIUM_LOW": "La valeur moyenne doit être supérieure à la valeur faible.",
       "ERROR_MEDIUM_HIGH": "La valeur moyenne doit être inférieure à la valeur élevée.",
-      "ERROR_HIGH": "La valeur élevée doit être supérieure à la valeur moyenne."
+      "ERROR_HIGH": "Élevé doit être supérieur à Moyen.",
+      "GUEST_MARKERS": "Marqueurs des invités",
+      "GUEST_MARKERS_DESCRIPTION": "Personnalisez la couleur des emplacements des invités sur la carte."
     },
     "TOAST": {
       "EYEBROW": "PRÉFÉRENCES DE NOTIFICATION",

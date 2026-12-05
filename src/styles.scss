@@ -1022,26 +1022,20 @@ html.backward::view-transition-new(root) {
   width: 4px;
   height: 4px;
   box-sizing: content-box;
-  background-color: var(--color-accent);
-  border: 2px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-text));
+  background-color: var(--guest-marker-color, var(--color-accent));
   border-radius: 50%;
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent),
+    0px 0px 0px 2px color-mix(in srgb, var(--guest-marker-color) 45%, var(--color-text)),
     0 2px 5px rgba(0, 0, 0, 0.25);
   transition:
     transform 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
+    background-color 0.2s ease;
 }
 
 /* HOVER */
 .guest-marker-wrapper:hover .guest-marker {
   transform: scale(1.35);
-  background-color: var(--color-secondary);
-  border-color: var(--color-secondary);
-  box-shadow:
-    0 0 0 5px color-mix(in srgb, var(--color-primary) 25%, transparent),
-    0 2px 7px rgba(0, 0, 0, 0.3);
+  background-color: var(--color-accent);
 }
 
 /* FOCUS */

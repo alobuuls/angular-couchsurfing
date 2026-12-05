@@ -102,6 +102,7 @@ export class GuestsMapComponent implements OnInit, OnChanges, OnDestroy {
       this._zone.runOutsideAngular(() => {
         this.updatePalette();
         this.refreshStyles();
+        this.updateMarkerColor();
       });
     });
 
@@ -226,6 +227,8 @@ export class GuestsMapComponent implements OnInit, OnChanges, OnDestroy {
       this.markersLayer = L.layerGroup().addTo(map);
 
       this.syncTheme();
+      this.updateMarkerColor();
+
       this.renderCountriesLayer();
       this.renderRegionsLayer();
       this.renderGuestMarkers();
@@ -502,5 +505,11 @@ export class GuestsMapComponent implements OnInit, OnChanges, OnDestroy {
           .addTo(layer);
       }
     }
+  }
+
+  private updateMarkerColor(): void {
+    const color = this._mapSettings.currentSettings.markerColor;
+
+    this.mapContainer?.style.setProperty('--guest-marker-color', color ?? 'var(--color-accent)');
   }
 }

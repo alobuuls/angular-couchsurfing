@@ -977,7 +977,9 @@
       "ERROR_LOW": "Low must be lower than Medium.",
       "ERROR_MEDIUM_LOW": "Medium must be higher than Low.",
       "ERROR_MEDIUM_HIGH": "Medium must be lower than High.",
-      "ERROR_HIGH": "High must be higher than Medium."
+      "ERROR_HIGH": "High must be higher than Medium.",
+      "GUEST_MARKERS": "Guest markers",
+      "GUEST_MARKERS_DESCRIPTION": "Customize the color of guest locations on the map."
     },
     "TOAST": {
       "EYEBROW": "NOTIFICATION PREFERENCES",
