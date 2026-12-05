@@ -74,13 +74,16 @@ export class MapComponent {
 
   // Computed once per settings change, not on every change detection.
   readonly vm$ = this._mapSettings.settings$.pipe(
-    map(({ thresholds, colors }) => {
+    map(({ thresholds, colors, markerColor }) => {
       const palette = readMapPalette(this._host, colors);
       const surface = getComputedStyle(this._host).getPropertyValue('--color-surface').trim() || '#ffffff';
       const swatch = (key: MapColorKey) => ({
         css: palette[key],
         hex: cssColorToHex(palette[key], surface),
       });
+
+      // Use the theme accent color when no custom marker color is selected.
+      const markerCss = markerColor ?? (getComputedStyle(this._host).getPropertyValue('--color-accent').trim() || '#e5bd63');
 
       return {
         thresholds,
@@ -89,6 +92,10 @@ export class MapComponent {
           medium: swatch('medium'),
           high: swatch('high'),
           winner: swatch('winner'),
+        },
+        markerColor: {
+          css: markerCss,
+          hex: cssColorToHex(markerCss, surface),
         },
       };
     })
@@ -136,6 +143,10 @@ export class MapComponent {
 
   updateColor(key: MapColorKey, input: HTMLInputElement): void {
     this._mapSettings.setColor(key, input.value);
+  }
+
+  updateMarkerColor(input: HTMLInputElement): void {
+    this._mapSettings.setMarkerColor(input.value);
   }
 
   resetSettings(): void {

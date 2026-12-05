@@ -12,6 +12,7 @@ export const MAX_GUESTS_THRESHOLD = 999;
 const DEFAULT_SETTINGS: MapSettings = {
   thresholds: { low: 2, medium: 4, high: 6 },
   colors: { low: null, medium: null, high: null, winner: null },
+  markerColor: null,
 };
 
 @Injectable({ providedIn: 'root' })
@@ -62,6 +63,13 @@ export class MapSettingsService {
     });
   }
 
+  setMarkerColor(color: string | null): boolean {
+    return this.setSettings({
+      ...this.currentSettings,
+      markerColor: color,
+    });
+  }
+
   resetSettings(): void {
     this.setSettings(DEFAULT_SETTINGS);
   }
@@ -76,7 +84,7 @@ export class MapSettingsService {
   }
 
   // VALIDATION
-  private isValid({ thresholds, colors }: MapSettings): boolean {
+  private isValid({ thresholds, colors, markerColor }: MapSettings): boolean {
     const { low, medium, high } = thresholds;
 
     const validThresholds =
@@ -89,7 +97,9 @@ export class MapSettingsService {
       high > medium &&
       high <= MAX_GUESTS_THRESHOLD;
 
-    const validColors = Object.values(colors).every(color => color === null || (typeof color === 'string' && HEX_COLOR.test(color)));
+    const isValidColor = (color: string | null): boolean => color === null || (typeof color === 'string' && HEX_COLOR.test(color));
+
+    const validColors = Object.values(colors).every(isValidColor) && isValidColor(markerColor);
 
     return validThresholds && validColors;
   }

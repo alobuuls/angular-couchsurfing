@@ -41,6 +41,26 @@
     </div>
   </div>
 
+  <!-- Guest markers -->
+  <div class="map-level">
+    <div class="map-level-info">
+      <span class="level-indicator guest-marker-indicator" [style.background-color]="vm.markerColor.css"></span>
+
+      <div>
+        <h4>{{ 'SETTINGS.MAP.GUEST_MARKERS' | translate }}</h4>
+        <p>{{ 'SETTINGS.MAP.GUEST_MARKERS_DESCRIPTION' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="level-controls">
+      <div class="level-controls-main">
+        <label class="color-input">
+          <input type="color" [value]="vm.markerColor.hex" (change)="updateMarkerColor($any($event.target))" />
+        </label>
+      </div>
+    </div>
+  </div>
+
   <div class="map-settings-footer">
     <button type="button" class="reset-button" (click)="resetSettings()">
       {{ 'SETTINGS.MAP.RESTORE_DEFAULTS' | translate }}

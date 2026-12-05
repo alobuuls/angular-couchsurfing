@@ -987,7 +987,9 @@
       "ERROR_LOW": "El valor bajo debe ser menor que el valor medio.",
       "ERROR_MEDIUM_LOW": "El valor medio debe ser mayor que el valor bajo.",
       "ERROR_MEDIUM_HIGH": "El valor medio debe ser menor que el valor alto.",
-      "ERROR_HIGH": "El valor alto debe ser mayor que el valor medio."
+      "ERROR_HIGH": "Alto debe ser mayor que Medio.",
+      "GUEST_MARKERS": "Marcadores de huéspedes",
+      "GUEST_MARKERS_DESCRIPTION": "Personaliza el color de las ubicaciones de los huéspedes en el mapa."
     },
     "TOAST": {
       "EYEBROW": "PREFERENCIAS DE NOTIFICACIONES",
