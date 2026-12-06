@@ -91,12 +91,17 @@
           <span>
             <mat-icon class="material-symbols-outlined">person</mat-icon>
             {{ month.totalPeople }}
-            {{ (month.totalPeople === 1 ? 'GUESTS_CARDS.GUEST' : 'GUESTS_CARDS.GUESTS') | translate }}
+
+            <span class="txt-hide-mb">
+              {{ (month.totalPeople === 1 ? 'GUESTS_CARDS.GUEST' : 'GUESTS_CARDS.GUESTS') | translate }}
+            </span>
           </span>
           <span>
             <mat-icon class="material-symbols-outlined">night_shelter</mat-icon>
             {{ month.totalVisits }}
-            {{ (month.totalVisits === 1 ? 'GUESTS_CARDS.VISIT' : 'GUESTS_CARDS.VISITS') | translate }}
+            <span class="txt-hide-mb">
+              {{ (month.totalVisits === 1 ? 'GUESTS_CARDS.VISIT' : 'GUESTS_CARDS.VISITS') | translate }}
+            </span>
           </span>
         </div>
       </div>

@@ -12,6 +12,7 @@
   background-color: color-mix(in srgb, var(--color-surface) 75%, transparent);
   border-radius: 1rem;
   corner-shape: bevel;
+  font-size: clamp(2rem, calc(5vw - 1rem), 2.5rem);
   box-shadow:
     0 0 0 1px inset color-mix(in srgb, var(--color-text) 15%, transparent),
     0 4px 16px color-mix(in srgb, var(--color-text) 10%, transparent);
@@ -61,7 +62,7 @@
 .year-stats span {
   align-items: center;
   display: flex;
-  gap: 0.35rem;
+  gap: 0.15rem;
 }
 
 .year-stats mat-icon {
@@ -74,7 +75,7 @@
 
 .month-title {
   color: color-mix(in srgb, var(--color-primary) 90%, #ffffff);
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 600;
 }
 
@@ -99,12 +100,13 @@
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
+  font-size: 1rem;
 }
 
 .month-year {
   display: none;
   color: var(--color-secondary);
-  font-size: clamp(2rem, calc(5vw - 1rem), 2.5rem);
+  font-size: 2rem;
   font-weight: 600;
   opacity: 0.85;
 }
@@ -117,7 +119,7 @@
 /* CARDS GRID */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 3rem 1.5rem;
   max-width: 100%;
   margin: 2rem auto;
@@ -945,9 +947,30 @@
   }
 
   .month-header {
-    align-items: flex-start;
-    flex-direction: column;
+    rotate: -90deg;
+    translate: -50% -50%;
+    top: 50%;
     gap: 0.5rem;
+    width: 80%;
+  }
+
+  .month-year,
+  .month-title {
+    font-size: 1rem;
+  }
+
+  .month-stats {
+    display: flex;
+    font-size: 0.75rem;
+    gap: 0.25rem;
+  }
+
+  .month-stats span {
+    gap: 0;
+
+    & > span.txt-hide-mb {
+      display: none;
+    }
   }
 
   .people-preview.group-preview {
@@ -956,10 +979,9 @@
 
   .book {
     grid-template-columns: 1fr;
-  }
-
-  .book::before {
-    display: none;
+    &:before {
+      display: none;
+    }
   }
 
   .book-page.left-page {
