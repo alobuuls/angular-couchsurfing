@@ -80,7 +80,11 @@
 
     <!-- MONTHS -->
     <div *ngFor="let month of year.months; trackBy: trackByMonth" class="month-group">
-      <div class="month-header">
+      <div class="month-header" [ngClass]="{ hidden: !isShowingHeader }">
+        <button class="btn-toogle-month-header" (click)="toggleHeader()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
         <div class="month-heading">
           <h3 class="month-title">{{ month.monthName | uppercase }}</h3>
         </div>
