@@ -43,7 +43,9 @@ export class GuestsCardsComponent implements OnInit, OnDestroy {
   // Cards that are currently open
   openCards = new Set<string>();
 
-  showBackToTop = false;
+  isShowingHeader: boolean = true;
+
+  showBackToTop: boolean = false;
 
   private _guests = inject(GuestsService);
   _format = inject(FormatService);
@@ -173,6 +175,10 @@ export class GuestsCardsComponent implements OnInit, OnDestroy {
     if ('groupId' in guest) return guest.groupId;
     if ('guestId' in guest) return guest.guestId;
     return undefined;
+  }
+
+  toggleHeader(): void {
+    this.isShowingHeader = !this.isShowingHeader;
   }
 
   private buildCardsGroups(): void {
