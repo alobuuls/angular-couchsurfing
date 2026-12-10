@@ -6,6 +6,7 @@ import { LanguageService } from '@core/services/language.service';
 
 /* Interfaces */
 import { Language } from '@type/word.types';
+import { CustomThemeService } from '@settings/services/custom-theme.service';
 
 @Component({
   selector: 'app-menu',
@@ -96,6 +97,7 @@ export class MenuComponent {
   private readonly _theme = inject(ThemeService);
   private readonly _language = inject(LanguageService);
   private readonly elementRef = inject(ElementRef<HTMLElement>);
+  private readonly _customThemes = inject(CustomThemeService);
 
   // ==========================================
   // CURRENT SETTINGS
@@ -103,6 +105,18 @@ export class MenuComponent {
 
   get currentPalette(): ThemePalette {
     return this._theme.palette;
+  }
+
+  get customTheme() {
+    return this._customThemes.themes[0] ?? null;
+  }
+
+  get customThemePalette(): ThemePalette | null {
+    return this.customTheme ? `custom:${this.customTheme.id}` : null;
+  }
+
+  get customThemeColor(): string {
+    return this.customTheme?.colors.light.primary ?? '#3265a8';
   }
 
   get currentLanguage(): Language {

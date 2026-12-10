@@ -157,7 +157,7 @@
   line-height: 34px;
   background-color: color-mix(in srgb, var(--color-primary-dark) 20%, var(--color-surface));
   color: var(--color-primary);
-  border: none;
+  border-style: none;
   font-size: 18px;
 }
 

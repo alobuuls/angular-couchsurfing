@@ -14,12 +14,14 @@ import { LayoutComponent } from '@settings/components/sections/layout/layout.com
 import { TableComponent } from '@settings/components/sections/table/table.component';
 import { MapComponent } from '@settings/components/sections/map/map.component';
 import { ToastComponent } from '@settings/components/sections/toast/toast.component';
+import { CustomThemeEditorComponent } from '@settings/components/sections/theme/custom-theme-editor/custom-theme-editor.component';
 
 @NgModule({
   declarations: [
     SettingsModalComponent,
     SettingsSidebarComponent,
     ThemeComponent,
+    CustomThemeEditorComponent,
     LanguageComponent,
     AnimationsComponent,
     LayoutComponent,

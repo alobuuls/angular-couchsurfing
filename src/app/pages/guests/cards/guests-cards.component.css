@@ -293,7 +293,7 @@
 .social-links .btn-detail,
 .btn-view-group {
   align-items: center;
-  border: none;
+  border-style: none;
   border-radius: 0.5rem;
   box-shadow: none;
   box-sizing: border-box;

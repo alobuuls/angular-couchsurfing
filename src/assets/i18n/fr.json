@@ -921,9 +921,15 @@
     },
     "APPEARANCE": {
       "EYEBROW": "PERSONNALISATION",
-      "DESCRIPTION": "Personnalisez l’apparence visuelle de votre application.",
+      "DESCRIPTION": "Personnalisez l'apparence visuelle de votre application.",
       "THEME_MODE": "Mode du thème",
-      "THEME_MODE_DESCRIPTION": "Choisissez comment l'apparence de votre application est déterminée.",
+      "THEME_MODE_DESCRIPTION": "Choisissez comment l'apparence de votre application est définie.",
+      "CUSTOM_THEMES": "Thèmes personnalisés",
+      "CUSTOM_THEMES_DESCRIPTION": "Gérez et personnalisez vos propres palettes de couleurs.",
+      "EDIT": "Modifier",
+      "DELETE": "Supprimer",
+      "EDIT_ARIA": "Modifier {{name}}",
+      "DELETE_ARIA": "Supprimer {{name}}",
       "SYSTEM": "Système",
       "LIGHT": "Clair",
       "DARK": "Sombre",
@@ -935,8 +941,38 @@
       "PALETTES": {
         "OCEAN": "Bleu océan",
         "COASTAL": "Nomade côtier",
-        "PINK": "Fleurs roses",
+        "PINK": "Fleur rose",
         "LAVENDER": "Nomade lavande"
+      }
+    },
+    "CUSTOM_THEME": {
+      "CREATE_TITLE": "Créer un thème personnalisé",
+      "EDIT_TITLE": "Modifier le thème personnalisé",
+      "CREATE_DESCRIPTION": "Personnalisez votre propre palette de couleurs.",
+      "NAME": "Nom du thème",
+      "NAME_PLACEHOLDER": "Mon thème personnalisé",
+      "NAME_EXISTS": "Ce nom est déjà utilisé.",
+      "MODE": "Mode du thème",
+      "LIGHT": "Clair",
+      "DARK": "Sombre",
+      "COLORS": "Couleurs du thème",
+      "PREVIEW": "Aperçu",
+      "PREVIEW_TITLE": "Aperçu de mon thème",
+      "PREVIEW_DESCRIPTION": "Voici comment vos couleurs s'harmonisent.",
+      "LIMIT_MESSAGE": "Vous ne pouvez créer qu'un seul thème personnalisé. Vous pouvez le modifier ou le supprimer à tout moment.",
+      "PRIMARY": "Primaire",
+      "SECONDARY": "Secondaire",
+      "ACCENT": "Accentuation",
+      "BACKGROUND": "Arrière-plan",
+      "RESET_COLOR": "Rétablir la couleur automatique",
+      "CANCEL": "Annuler",
+      "SAVE": "Enregistrer le thème",
+      "SAVE_CHANGES": "Enregistrer les modifications",
+      "DELETE": {
+        "TITLE": "Supprimer le thème personnalisé ?",
+        "MESSAGE": "Voulez-vous vraiment supprimer <strong>{{name}}</strong> ?",
+        "CONFIRM": "Supprimer",
+        "CANCEL": "Annuler"
       }
     },
     "LANGUAGE": {
