@@ -924,6 +924,12 @@
       "DESCRIPTION": "Personaliza la apariencia visual de tu aplicación.",
       "THEME_MODE": "Modo de tema",
       "THEME_MODE_DESCRIPTION": "Elige cómo se determina la apariencia de tu aplicación.",
+      "CUSTOM_THEMES": "Temas personalizados",
+      "CUSTOM_THEMES_DESCRIPTION": "Administra y personaliza tus propias paletas de colores.",
+      "EDIT": "Editar",
+      "DELETE": "Eliminar",
+      "EDIT_ARIA": "Editar {{name}}",
+      "DELETE_ARIA": "Eliminar {{name}}",
       "SYSTEM": "Sistema",
       "LIGHT": "Claro",
       "DARK": "Oscuro",
@@ -935,8 +941,38 @@
       "PALETTES": {
         "OCEAN": "Azul océano",
         "COASTAL": "Nómada costero",
-        "PINK": "Flores rosas",
+        "PINK": "Flor rosa",
         "LAVENDER": "Nómada lavanda"
+      }
+    },
+    "CUSTOM_THEME": {
+      "CREATE_TITLE": "Crear tema personalizado",
+      "EDIT_TITLE": "Editar tema personalizado",
+      "CREATE_DESCRIPTION": "Personaliza tu propia paleta de colores.",
+      "NAME": "Nombre del tema",
+      "NAME_PLACEHOLDER": "Mi tema personalizado",
+      "NAME_EXISTS": "Este nombre ya está en uso.",
+      "MODE": "Modo de tema",
+      "LIGHT": "Claro",
+      "DARK": "Oscuro",
+      "COLORS": "Colores del tema",
+      "PREVIEW": "Vista previa",
+      "PREVIEW_TITLE": "Vista previa de mi tema",
+      "PREVIEW_DESCRIPTION": "Así se combinan tus colores.",
+      "LIMIT_MESSAGE": "Solo puedes crear un tema personalizado. Puedes editarlo o eliminarlo cuando quieras.",
+      "LIGHT_MODE_NOTICE": "Actualmente, los temas personalizados solo se pueden aplicar en el modo claro.",
+      "PRIMARY": "Primario",
+      "SECONDARY": "Secundario",
+      "ACCENT": "Acento",
+      "BACKGROUND": "Fondo",
+      "CANCEL": "Cancelar",
+      "SAVE": "Guardar tema",
+      "SAVE_CHANGES": "Guardar cambios",
+      "DELETE": {
+        "TITLE": "¿Eliminar tema personalizado?",
+        "MESSAGE": "¿Seguro que quieres eliminar <strong>{{name}}</strong>?",
+        "CONFIRM": "Eliminar",
+        "CANCEL": "Cancelar"
       }
     },
     "LANGUAGE": {

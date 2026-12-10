@@ -1,0 +1,111 @@
+<div class="custom-theme-editor">
+  <!-- HEADER -->
+  <div class="editor-header">
+    <div>
+      <h3>
+        {{ (theme ? 'SETTINGS.CUSTOM_THEME.EDIT_TITLE' : 'SETTINGS.CUSTOM_THEME.CREATE_TITLE') | translate }}
+      </h3>
+
+      <p>{{ 'SETTINGS.CUSTOM_THEME.CREATE_DESCRIPTION' | translate }}</p>
+    </div>
+
+    <button type="button" class="close-button" (click)="cancel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- THEME NAME -->
+  <div class="editor-field">
+    <label for="themeName">
+      {{ 'SETTINGS.CUSTOM_THEME.NAME' | translate }}
+    </label>
+
+    <input
+      id="themeName"
+      type="text"
+      maxlength="30"
+      [placeholder]="'SETTINGS.CUSTOM_THEME.NAME_PLACEHOLDER' | translate"
+      [value]="name"
+      (input)="name = $any($event.target).value"
+    />
+
+    <small *ngIf="isNameTaken" class="error-message">
+      {{ 'SETTINGS.CUSTOM_THEME.NAME_EXISTS' | translate }}
+    </small>
+  </div>
+
+  <!-- COLORS -->
+  <div class="editor-field">
+    <label>{{ 'SETTINGS.CUSTOM_THEME.COLORS' | translate }}</label>
+
+    <div class="color-fields">
+      <div class="color-field" *ngFor="let key of colorKeys">
+        <label [for]="'color-' + key">
+          {{ 'SETTINGS.CUSTOM_THEME.' + (key | uppercase) | translate }}
+        </label>
+
+        <div class="color-input">
+          <input
+            [id]="'color-' + key"
+            type="color"
+            [value]="colors[key]"
+            (input)="
+              key === 'primary'
+                ? updatePrimaryColor($any($event.target).value)
+                : updateColor(key, $any($event.target).value)
+            "
+          />
+
+          <span>{{ colors[key] }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE PREVIEW -->
+  <div class="editor-field">
+    <label>{{ 'SETTINGS.CUSTOM_THEME.PREVIEW' | translate }}</label>
+
+    <div
+      class="theme-live-preview"
+      [style.backgroundColor]="colors.background"
+      [style.color]="colors.text"
+      [style.borderColor]="colors.secondary"
+    >
+      <div class="preview-surface" [style.backgroundColor]="colors.surface">
+        <strong>
+          {{ 'SETTINGS.CUSTOM_THEME.PREVIEW_TITLE' | translate }}
+        </strong>
+
+        <p>
+          {{ 'SETTINGS.CUSTOM_THEME.PREVIEW_DESCRIPTION' | translate }}
+        </p>
+
+        <div class="preview-buttons">
+          <span class="preview-button" [style.backgroundColor]="colors.primary">
+            {{ 'SETTINGS.CUSTOM_THEME.PRIMARY' | translate }}
+          </span>
+
+          <span class="preview-button" [style.backgroundColor]="colors.secondary">
+            {{ 'SETTINGS.CUSTOM_THEME.SECONDARY' | translate }}
+          </span>
+
+          <span class="preview-button" [style.backgroundColor]="colors.accent">
+            {{ 'SETTINGS.CUSTOM_THEME.ACCENT' | translate }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="editor-actions">
+    <button type="button" class="cancel-button" (click)="cancel()">
+      {{ 'SETTINGS.CUSTOM_THEME.CANCEL' | translate }}
+    </button>
+
+    <button type="button" class="save-button" [disabled]="!canSave" (click)="saveTheme()">
+      {{ (theme ? 'SETTINGS.CUSTOM_THEME.SAVE_CHANGES' : 'SETTINGS.CUSTOM_THEME.SAVE') | translate }}
+    </button>
+  </div>
+</div>

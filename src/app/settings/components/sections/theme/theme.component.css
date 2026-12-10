@@ -67,12 +67,12 @@
   align-items: center;
   gap: 0.65rem;
   padding: 0.9rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-text) 12%, transparent);
   border-radius: 0.8rem;
   background-color: var(--color-surface);
   cursor: pointer;
   transition:
-    border-color 0.2s ease,
+    box-shadow 0.2s ease,
     background-color 0.2s ease;
 
   input {
@@ -87,11 +87,11 @@
   }
 
   &:hover {
-    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
   }
 
   &.selected {
-    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
     background-color: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
   }
 
@@ -107,9 +107,9 @@
   flex-shrink: 0;
   width: 17px;
   height: 17px;
-  border: 2px solid color-mix(in srgb, var(--color-text) 35%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-text) 35%, transparent);
   border-radius: 50%;
-  transition: border-color 0.2s ease;
+  transition: box-shadow 0.2s ease;
 
   &::after {
     position: absolute;
@@ -125,7 +125,7 @@
 .theme-mode-option.selected,
 .palette-card.selected {
   .custom-radio {
-    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary);
 
     &::after {
       transform: scale(1);
@@ -145,12 +145,12 @@
   flex-direction: column;
   gap: 0.85rem;
   padding: 0.85rem;
-  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-text) 12%, transparent);
   border-radius: 1rem;
   background-color: var(--color-surface);
   cursor: pointer;
   transition:
-    border-color 0.2s ease,
+    box-shadow 0.2s ease,
     transform 0.2s ease;
 
   input {
@@ -160,13 +160,11 @@
   }
 
   &:hover {
-    transform: translateY(-2px);
-    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
   }
 
   &.selected {
-    border: 2px solid var(--color-primary);
-    padding: calc(0.85rem - 1px);
+    box-shadow: 0 0 0 2px var(--color-primary);
   }
 
   &:has(input:focus-visible) {
@@ -225,10 +223,114 @@
   padding: 0.75rem 1rem;
   border: 1px dashed color-mix(in srgb, var(--color-text) 25%, transparent);
   border-radius: 0.75rem;
-  background-color: transparent;
-  color: var(--color-text-secondary);
-  opacity: 0.65;
-  cursor: not-allowed;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+/* Custom theme palettes */
+.palette-custom .palette-preview {
+  background-color: var(--color-surface);
+}
+
+.palette-custom .palette-color {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.palette-custom .palette-name {
+  overflow: hidden;
+}
+
+.custom-theme-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.edit-theme-button,
+.delete-theme-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  box-shadow: 0 0 0 1px currentColor;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.edit-theme-button {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  mat-icon {
+    color: var(--color-primary-dark);
+  }
+
+  box-shadow: 0 0 0 1px var(--color-primary-dark);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  }
+}
+
+.delete-theme-button {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 0 0 1px var(--color-danger);
+
+  mat-icon {
+    color: var(--color-danger);
+  }
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-danger) 10%, transparent);
+  }
+}
+
+.custom-theme-actions mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+/* THEME NOTICES */
+.theme-notice {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.theme-notice mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+/* DANGER NOTICE */
+.theme-notice--danger {
+  color: var(--color-danger);
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-primary-light);
+}
+
+/* INFO NOTICE */
+.theme-notice--info {
+  color: var(--color-primary-dark);
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-primary-light);
 }
 
 /* RESPONSIVE */

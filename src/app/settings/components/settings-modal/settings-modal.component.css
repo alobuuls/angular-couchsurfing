@@ -16,6 +16,7 @@
 
 /* MODAL */
 .settings-modal {
+  overflow: hidden;
   background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 55%), var(--color-background);
   border-style: none;
   border-radius: 1.25rem;

@@ -1,0 +1,16 @@
+export const THEME_COLOR_KEYS = ['primary', 'secondary', 'accent', 'background', 'surface', 'text'] as const;
+
+export type ThemeColorKey = (typeof THEME_COLOR_KEYS)[number];
+
+export const THEME_EDITABLE_COLOR_KEYS = ['primary', 'secondary', 'accent', 'background'] as const;
+
+export type EditableThemeColorKey = (typeof THEME_EDITABLE_COLOR_KEYS)[number];
+
+export type CustomThemeColors = Record<ThemeColorKey, string>;
+
+export interface CustomTheme {
+  id: string;
+  name: string;
+  mode: 'light';
+  colors: CustomThemeColors;
+}

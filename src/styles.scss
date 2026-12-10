@@ -439,6 +439,43 @@
   --map-country-border: color-mix(in srgb, var(--color-text) 90%, #000000);
 }
 
+/* Custom themes */
+.theme-custom {
+  /* Brand */
+  --color-primary-light: color-mix(in srgb, var(--color-primary) 60%, #ffffff);
+  --color-primary-dark: color-mix(in srgb, var(--color-primary) 75%, #000000);
+
+  /* Text */
+  --color-text-secondary: color-mix(in srgb, var(--color-text) 70%, var(--color-background));
+  --color-text-muted: color-mix(in srgb, var(--color-text) 50%, var(--color-background));
+
+  /* Borders */
+  --color-border: color-mix(in srgb, var(--color-text) 15%, var(--color-surface));
+
+  /* Interaction */
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 85%, var(--color-primary-dark));
+  --color-primary-active: var(--color-primary-dark);
+
+  /* Feedback */
+  --color-success: #4f8f67;
+  --color-danger: #c95c52;
+  --color-warning: var(--color-accent);
+  --color-info: var(--color-primary);
+
+  /* Cards */
+  --color-card-hover: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
+}
+
+/* Custom theme map colors — Light */
+.theme-custom {
+  --map-country-empty: color-mix(in srgb, var(--color-text) 5%, var(--color-surface));
+  --map-country-low: color-mix(in srgb, var(--color-primary-light) 75%, var(--color-surface));
+  --map-country-medium: color-mix(in srgb, var(--color-secondary) 60%, var(--color-surface));
+  --map-country-high: color-mix(in srgb, var(--color-primary) 95%, var(--color-surface));
+  --map-country-winner: color-mix(in srgb, var(--color-primary) 50%, rgba(255, 0, 0, 0.7));
+  --map-country-border: color-mix(in srgb, var(--color-text) 90%, var(--color-surface));
+}
+
 /* =========================================================
   4. PRELOADER
    ========================================================= */
