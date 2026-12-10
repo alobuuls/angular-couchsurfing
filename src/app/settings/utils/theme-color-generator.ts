@@ -1,7 +1,6 @@
-import { CustomThemeColors } from '@settings/interfaces/custom-theme.interface';
+import { CustomThemeColors, CustomThemeMode } from '@settings/interfaces/custom-theme.interface';
 
-type ThemeMode = 'light' | 'dark';
-type GeneratedColors = Pick<CustomThemeColors, 'primary' | 'secondary' | 'accent' | 'background'>;
+type GeneratedColors = Pick<CustomThemeColors, 'primary' | 'secondary' | 'accent' | 'background' | 'surface'>;
 
 // Converts a HEX color into RGB values.
 function hexToRgb(hex: string): { r: number; g: number; b: number } {
@@ -90,8 +89,19 @@ function hslToHex(h: number, s: number, l: number): string {
   return rgbToHex((r + offset) * 255, (g + offset) * 255, (b + offset) * 255);
 }
 
+// Generates the equivalent primary color for the opposite theme mode.
+export function adaptPrimaryColor(primary: string, fromMode: CustomThemeMode, toMode: CustomThemeMode): string {
+  if (fromMode === toMode) return primary;
+
+  const { h, s, l } = hexToHsl(primary);
+
+  const adjustedLightness = fromMode === 'light' ? Math.min(80, Math.max(55, l + 20)) : Math.min(60, Math.max(30, l - 20));
+
+  return hslToHex(h, s, adjustedLightness);
+}
+
 // Generates a color palette from the primary color.
-export function generateThemeColors(primary: string, mode: ThemeMode): GeneratedColors {
+export function generateThemeColors(primary: string, mode: CustomThemeMode): GeneratedColors {
   const { h, s } = hexToHsl(primary);
   const isDark = mode === 'dark';
 
@@ -100,5 +110,6 @@ export function generateThemeColors(primary: string, mode: ThemeMode): Generated
     secondary: mixColors(primary, '#ffffff', isDark ? 0.25 : 0.35),
     accent: hslToHex((h + 150) % 360, Math.max(45, Math.min(s, 75)), isDark ? 65 : 55),
     background: mixColors(primary, isDark ? '#000000' : '#ffffff', 0.94),
+    surface: isDark ? mixColors('#222e3d', primary, 0.16) : mixColors('#ffffff', primary, 0.04),
   };
 }

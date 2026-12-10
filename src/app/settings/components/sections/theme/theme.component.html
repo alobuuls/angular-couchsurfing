@@ -1,5 +1,5 @@
 <div class="appearance-settings">
-  <section class="appearance-group" *ngIf="!isCustomThemeSelected">
+  <section class="appearance-group">
     <div class="appearance-group-header">
       <h3>{{ 'SETTINGS.APPEARANCE.THEME_MODE' | translate }}</h3>
       <p>{{ 'SETTINGS.APPEARANCE.THEME_MODE_DESCRIPTION' | translate }}</p>
@@ -84,10 +84,20 @@
             (change)="selectCustomTheme(theme)"
           />
 
-          <div class="palette-preview" [style.background]="theme.colors.surface">
-            <span class="palette-color primary" [style.background]="theme.colors.primary"></span>
-            <span class="palette-color secondary" [style.background]="theme.colors.secondary"></span>
-            <span class="palette-color accent" [style.background]="theme.colors.accent"></span>
+          <div class="custom-palette-previews">
+            <!-- LIGHT PREVIEW -->
+            <div class="palette-preview palette-preview-light" [style.background]="theme.colors.light.surface">
+              <span class="palette-color primary" [style.background]="theme.colors.light.primary"></span>
+              <span class="palette-color secondary" [style.background]="theme.colors.light.secondary"></span>
+              <span class="palette-color accent" [style.background]="theme.colors.light.accent"></span>
+            </div>
+
+            <!-- DARK PREVIEW -->
+            <div class="palette-preview palette-preview-dark" [style.background]="theme.colors.dark.surface">
+              <span class="palette-color primary" [style.background]="theme.colors.dark.primary"></span>
+              <span class="palette-color secondary" [style.background]="theme.colors.dark.secondary"></span>
+              <span class="palette-color accent" [style.background]="theme.colors.dark.accent"></span>
+            </div>
           </div>
 
           <div class="palette-info">
@@ -124,12 +134,6 @@
     <div class="theme-notice theme-notice--danger" *ngIf="customThemes.length >= 1">
       <mat-icon>info</mat-icon>
       <p>{{ 'SETTINGS.CUSTOM_THEME.LIMIT_MESSAGE' | translate }}</p>
-    </div>
-
-    <!-- LIGHT MODE NOTICE -->
-    <div class="theme-notice theme-notice--info" *ngIf="isCustomThemeSelected">
-      <mat-icon>light_mode</mat-icon>
-      <p>{{ 'SETTINGS.CUSTOM_THEME.LIGHT_MODE_NOTICE' | translate }}</p>
     </div>
   </section>
 

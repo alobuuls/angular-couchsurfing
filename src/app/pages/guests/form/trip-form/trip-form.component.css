@@ -202,7 +202,7 @@
 
   .form-section mat-checkbox {
     margin: 0;
-    justify-self: start;
+    justify-self: flex-start;
   }
 
   .form-section .nights-field {

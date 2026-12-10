@@ -43,8 +43,12 @@ export class ThemeService {
 
   // Detects system theme changes while automatic mode is active and prevent a system change from overwriting the custom theme mode.
   private readonly onSystemThemeChange = (event: MediaQueryListEvent): void => {
-    if (this.themePreference === 'system' && !this.palette.startsWith('custom:')) {
+    if (this.themePreference === 'system') {
       this.applyTheme(event.matches ? 'dark' : 'light');
+
+      if (this.palette.startsWith('custom:')) {
+        this.applyCustomPalette(this.palette);
+      }
     }
   };
 
@@ -146,27 +150,24 @@ export class ThemeService {
   private applyThemePreference(preference: ThemePreference): void {
     this.stopListeningToSystemTheme();
 
-    // Custom themes are always displayed in light mode
-    if (this.palette.startsWith('custom:')) {
-      this.applyTheme('light');
-      return;
-    }
-
     if (preference === 'system') {
       this.systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
       this.applyTheme(this.systemThemeQuery.matches ? 'dark' : 'light');
+
       this.systemThemeQuery.addEventListener('change', this.onSystemThemeChange);
       return;
     }
+
     this.applyTheme(preference);
   }
 
   private applyTheme(theme: ThemeMode): void {
     this.currentTheme = theme;
-
     document.documentElement.classList.toggle('dark-theme', theme === 'dark');
-
     this.themeSubject.next(theme);
+
+    if (this.palette.startsWith('custom:')) this.applyCustomPalette(this.palette);
   }
 
   private applyPalette(palette: ThemePalette): void {
@@ -178,18 +179,7 @@ export class ThemeService {
     root.classList.remove('theme-coastal', 'theme-pink', 'theme-lavender');
 
     if (palette.startsWith('custom:')) {
-      this.stopListeningToSystemTheme();
-
-      const theme = this.findCustomTheme(palette.slice(7));
-
-      if (theme) {
-        applyCustomTheme(theme, root);
-        this.applyTheme('light');
-        return;
-      }
-
-      // The custom theme no longer exists.
-      this.applyThemePreference(this.themePreference);
+      this.applyCustomPalette(palette);
       return;
     }
 
@@ -199,6 +189,18 @@ export class ThemeService {
     if (palette !== 'ocean') {
       root.classList.add(`theme-${palette}`);
     }
+  }
+
+  private applyCustomPalette(palette: ThemePalette): void {
+    const theme = this.findCustomTheme(palette.slice(7));
+
+    if (!theme) {
+      this.applyThemePreference(this.themePreference);
+      return;
+    }
+    const mode = this.currentTheme;
+
+    applyCustomTheme(theme, mode);
   }
 
   private stopListeningToSystemTheme(): void {

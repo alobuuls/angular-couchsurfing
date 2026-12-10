@@ -395,6 +395,11 @@ header {
       background-image: linear-gradient(135deg, #277c7a 50%, #ffffff 50%);
     }
 
+    /* CUSTOM */
+    &.custom {
+      background-image: linear-gradient(135deg, var(--custom-theme-primary, var(--color-primary)) 50%, var(--custom-theme-secondary, var(--color-secondary)) 50%);
+    }
+
     /* SELECTED PALETTE */
     &.selected {
       corner-shape: bevel;

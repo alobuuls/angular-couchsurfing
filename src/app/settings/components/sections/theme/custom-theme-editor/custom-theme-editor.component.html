@@ -34,6 +34,25 @@
     </small>
   </div>
 
+  <!-- MODE SELECTOR -->
+  <div class="editor-field">
+    <label>{{ 'SETTINGS.CUSTOM_THEME.MODE' | translate }}</label>
+
+    <div class="mode-selector">
+      <button
+        *ngFor="let mode of modes"
+        type="button"
+        class="mode-option"
+        [class.active]="activeMode === mode.value"
+        [attr.aria-pressed]="activeMode === mode.value"
+        (click)="selectMode(mode.value)"
+      >
+        <mat-icon>{{ mode.value === 'light' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        {{ mode.label }}
+      </button>
+    </div>
+  </div>
+
   <!-- COLORS -->
   <div class="editor-field">
     <label>{{ 'SETTINGS.CUSTOM_THEME.COLORS' | translate }}</label>
@@ -48,7 +67,7 @@
           <input
             [id]="'color-' + key"
             type="color"
-            [value]="colors[key]"
+            [value]="currentColors[key]"
             (input)="
               key === 'primary'
                 ? updatePrimaryColor($any($event.target).value)
@@ -56,8 +75,17 @@
             "
           />
 
-          <span>{{ colors[key] }}</span>
+          <span>{{ currentColors[key] }}</span>
         </div>
+
+        <button
+          *ngIf="key !== 'primary' && overrides[activeMode].includes(key)"
+          type="button"
+          class="reset-color-btn"
+          (click)="resetColor(key)"
+        >
+          {{ 'SETTINGS.CUSTOM_THEME.RESET_COLOR' | translate }}
+        </button>
       </div>
     </div>
   </div>
@@ -68,11 +96,11 @@
 
     <div
       class="theme-live-preview"
-      [style.backgroundColor]="colors.background"
-      [style.color]="colors.text"
-      [style.borderColor]="colors.secondary"
+      [style.backgroundColor]="currentColors.background"
+      [style.color]="currentColors.text"
+      [style.borderColor]="currentColors.secondary"
     >
-      <div class="preview-surface" [style.backgroundColor]="colors.surface">
+      <div class="preview-surface" [style.backgroundColor]="currentColors.surface">
         <strong>
           {{ 'SETTINGS.CUSTOM_THEME.PREVIEW_TITLE' | translate }}
         </strong>
@@ -82,15 +110,15 @@
         </p>
 
         <div class="preview-buttons">
-          <span class="preview-button" [style.backgroundColor]="colors.primary">
+          <span class="preview-button" [style.backgroundColor]="currentColors.primary">
             {{ 'SETTINGS.CUSTOM_THEME.PRIMARY' | translate }}
           </span>
 
-          <span class="preview-button" [style.backgroundColor]="colors.secondary">
+          <span class="preview-button" [style.backgroundColor]="currentColors.secondary">
             {{ 'SETTINGS.CUSTOM_THEME.SECONDARY' | translate }}
           </span>
 
-          <span class="preview-button" [style.backgroundColor]="colors.accent">
+          <span class="preview-button" [style.backgroundColor]="currentColors.accent">
             {{ 'SETTINGS.CUSTOM_THEME.ACCENT' | translate }}
           </span>
         </div>

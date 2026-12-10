@@ -6,11 +6,19 @@ export const THEME_EDITABLE_COLOR_KEYS = ['primary', 'secondary', 'accent', 'bac
 
 export type EditableThemeColorKey = (typeof THEME_EDITABLE_COLOR_KEYS)[number];
 
+export type CustomThemeMode = 'light' | 'dark';
+
 export type CustomThemeColors = Record<ThemeColorKey, string>;
+
+export type CustomThemeColorsByMode = Record<CustomThemeMode, CustomThemeColors>;
+
+export type CustomThemeOverrideKey = Exclude<EditableThemeColorKey, 'primary'>;
+
+export type CustomThemeOverrides = Record<CustomThemeMode, CustomThemeOverrideKey[]>;
 
 export interface CustomTheme {
   id: string;
   name: string;
-  mode: 'light';
-  colors: CustomThemeColors;
+  colors: CustomThemeColorsByMode;
+  overrides: CustomThemeOverrides;
 }

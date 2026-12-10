@@ -233,12 +233,28 @@
 }
 
 /* Custom theme palettes */
+.palette-custom .custom-palette-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
 .palette-custom .palette-preview {
-  background-color: var(--color-surface);
+  min-width: 0;
+  height: 65px;
+  padding: 0.5rem;
+}
+
+.palette-custom .palette-preview-light {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.palette-custom .palette-preview-dark {
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .palette-custom .palette-color {
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  box-shadow: none;
 }
 
 .palette-custom .palette-name {
