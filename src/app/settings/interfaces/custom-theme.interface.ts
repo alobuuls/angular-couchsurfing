@@ -1,24 +1,19 @@
-export const THEME_COLOR_KEYS = ['primary', 'secondary', 'accent', 'background', 'surface', 'text'] as const;
+export const THEME_OVERRIDABLE_KEYS = ['primary', 'secondary', 'accent', 'background'] as const;
+export type ThemeOverridableKey = (typeof THEME_OVERRIDABLE_KEYS)[number];
 
-export type ThemeColorKey = (typeof THEME_COLOR_KEYS)[number];
-
-export const THEME_EDITABLE_COLOR_KEYS = ['primary', 'secondary', 'accent', 'background'] as const;
-
-export type EditableThemeColorKey = (typeof THEME_EDITABLE_COLOR_KEYS)[number];
+// What gets written to the DOM: the overridable colors plus two derived ones.
+export const THEME_CSS_KEYS = [...THEME_OVERRIDABLE_KEYS, 'surface', 'text'] as const;
+export type ThemeColorKey = (typeof THEME_CSS_KEYS)[number];
 
 export type CustomThemeMode = 'light' | 'dark';
-
 export type CustomThemeColors = Record<ThemeColorKey, string>;
-
-export type CustomThemeColorsByMode = Record<CustomThemeMode, CustomThemeColors>;
-
-export type CustomThemeOverrideKey = Exclude<EditableThemeColorKey, 'primary'>;
-
-export type CustomThemeOverrides = Record<CustomThemeMode, CustomThemeOverrideKey[]>;
+export type CustomThemeOverrides = Partial<Record<ThemeOverridableKey, string>>;
 
 export interface CustomTheme {
   id: string;
   name: string;
-  colors: CustomThemeColorsByMode;
-  overrides: CustomThemeOverrides;
+  /** Only what the user set by hand. Everything else is derived. */
+  overrides: Record<CustomThemeMode, CustomThemeOverrides>;
 }
+
+export const MAX_THEME_NAME_LENGTH = 30;

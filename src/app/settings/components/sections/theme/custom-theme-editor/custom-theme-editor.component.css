@@ -251,6 +251,7 @@
 
 /* RESET COLOR BUTTON */
 .reset-color-btn {
+  width: fit-content;
   border-radius: 0.4rem;
   color: var(--color-primary);
   cursor: pointer;

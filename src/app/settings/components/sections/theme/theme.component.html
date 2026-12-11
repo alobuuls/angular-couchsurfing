@@ -66,93 +66,96 @@
     </div>
   </section>
 
-  <!-- CUSTOM THEMES -->
-  <section class="appearance-group" *ngIf="customThemes.length && !showCustomThemeEditor">
-    <div class="appearance-group-header">
-      <h3>{{ 'SETTINGS.APPEARANCE.CUSTOM_THEMES' | translate }}</h3>
-      <p>{{ 'SETTINGS.APPEARANCE.CUSTOM_THEMES_DESCRIPTION' | translate }}</p>
-    </div>
+  <ng-container *ngIf="vm$ | async as vm">
+    <!-- CUSTOM THEMES -->
+    <section class="appearance-group" *ngIf="vm.items.length && !showCustomThemeEditor">
+      <div class="appearance-group-header">
+        <h3>{{ 'SETTINGS.APPEARANCE.CUSTOM_THEMES' | translate }}</h3>
+        <p>{{ 'SETTINGS.APPEARANCE.CUSTOM_THEMES_DESCRIPTION' | translate }}</p>
+      </div>
 
-    <div class="palette-grid" role="radiogroup" aria-label="Custom color palettes">
-      <div class="custom-palette-wrapper" *ngFor="let theme of customThemes">
-        <label class="palette-card palette-custom" [class.selected]="currentPalette === 'custom:' + theme.id">
-          <input
-            type="radio"
-            name="themePalette"
-            [value]="'custom:' + theme.id"
-            [checked]="currentPalette === 'custom:' + theme.id"
-            (change)="selectCustomTheme(theme)"
-          />
+      <div class="palette-grid" role="radiogroup" aria-label="Custom color palettes">
+        <div class="custom-palette-wrapper" *ngFor="let item of vm.items">
+          <label class="palette-card palette-custom" [class.selected]="currentPalette === 'custom:' + item.theme.id">
+            <input
+              type="radio"
+              name="themePalette"
+              [value]="'custom:' + item.theme.id"
+              [checked]="currentPalette === 'custom:' + item.theme.id"
+              (change)="selectCustomTheme(item.theme)"
+            />
 
-          <div class="custom-palette-previews">
-            <!-- LIGHT PREVIEW -->
-            <div class="palette-preview palette-preview-light" [style.background]="theme.colors.light.surface">
-              <span class="palette-color primary" [style.background]="theme.colors.light.primary"></span>
-              <span class="palette-color secondary" [style.background]="theme.colors.light.secondary"></span>
-              <span class="palette-color accent" [style.background]="theme.colors.light.accent"></span>
+            <div class="custom-palette-previews">
+              <!-- LIGHT PREVIEW -->
+              <div class="palette-preview palette-preview-light" [style.background]="item.light.surface">
+                <span class="palette-color primary" [style.background]="item.light.primary"></span>
+                <span class="palette-color secondary" [style.background]="item.light.secondary"></span>
+                <span class="palette-color accent" [style.background]="item.light.accent"></span>
+              </div>
+
+              <!-- DARK PREVIEW -->
+              <div class="palette-preview palette-preview-dark" [style.background]="item.dark.surface">
+                <span class="palette-color primary" [style.background]="item.dark.primary"></span>
+                <span class="palette-color secondary" [style.background]="item.dark.secondary"></span>
+                <span class="palette-color accent" [style.background]="item.dark.accent"></span>
+              </div>
             </div>
 
-            <!-- DARK PREVIEW -->
-            <div class="palette-preview palette-preview-dark" [style.background]="theme.colors.dark.surface">
-              <span class="palette-color primary" [style.background]="theme.colors.dark.primary"></span>
-              <span class="palette-color secondary" [style.background]="theme.colors.dark.secondary"></span>
-              <span class="palette-color accent" [style.background]="theme.colors.dark.accent"></span>
+            <div class="palette-info">
+              <span class="palette-name">{{ item.theme.name }}</span>
+              <span class="custom-radio"></span>
             </div>
+          </label>
+
+          <div class="custom-theme-actions">
+            <button
+              type="button"
+              class="edit-theme-button"
+              [attr.aria-label]="'Edit ' + item.theme.name"
+              (click)="openEditTheme(item.theme)"
+            >
+              <mat-icon>edit</mat-icon>
+              {{ 'SETTINGS.APPEARANCE.EDIT' | translate }}
+            </button>
+
+            <button
+              type="button"
+              class="delete-theme-button"
+              [attr.aria-label]="'Delete ' + item.theme.name"
+              (click)="deleteCustomTheme(item.theme)"
+            >
+              <mat-icon>delete</mat-icon>
+              {{ 'SETTINGS.APPEARANCE.DELETE' | translate }}
+            </button>
           </div>
-
-          <div class="palette-info">
-            <span class="palette-name">{{ theme.name }}</span>
-            <span class="custom-radio"></span>
-          </div>
-        </label>
-
-        <div class="custom-theme-actions">
-          <button
-            type="button"
-            class="edit-theme-button"
-            [attr.aria-label]="'Edit' + theme.name"
-            (click)="openEditTheme(theme)"
-          >
-            <mat-icon>edit</mat-icon>
-            {{ 'SETTINGS.APPEARANCE.EDIT' | translate }}
-          </button>
-
-          <button
-            type="button"
-            class="delete-theme-button"
-            [attr.aria-label]="'Delete' + theme.name"
-            (click)="deleteCustomTheme(theme)"
-          >
-            <mat-icon>delete</mat-icon>
-            {{ 'SETTINGS.APPEARANCE.DELETE' | translate }}
-          </button>
         </div>
       </div>
-    </div>
 
-    <!-- THEME LIMIT NOTICE -->
-    <div class="theme-notice theme-notice--danger" *ngIf="customThemes.length >= 1">
-      <mat-icon>info</mat-icon>
-      <p>{{ 'SETTINGS.CUSTOM_THEME.LIMIT_MESSAGE' | translate }}</p>
-    </div>
-  </section>
+      <!-- THEME LIMIT NOTICE -->
+      <div class="theme-notice theme-notice--info" *ngIf="!vm.canCreate">
+        <mat-icon>info</mat-icon>
+        <p>{{ 'SETTINGS.CUSTOM_THEME.LIMIT_MESSAGE' | translate }}</p>
+      </div>
+    </section>
 
-  <!-- CREATE CUSTOM THEME -->
-  <section class="appearance-group create-theme-section" *ngIf="!showCustomThemeEditor && customThemes.length === 0">
-    <div class="appearance-group-header">
-      <h3>{{ 'SETTINGS.APPEARANCE.CREATE_THEME' | translate }}</h3>
-      <p>{{ 'SETTINGS.APPEARANCE.CREATE_THEME_DESCRIPTION' | translate }}</p>
-    </div>
+    <!-- CREATE CUSTOM THEME -->
+    <section class="appearance-group create-theme-section" *ngIf="vm.canCreate && !showCustomThemeEditor">
+      <div class="appearance-group-header">
+        <h3>{{ 'SETTINGS.APPEARANCE.CREATE_THEME' | translate }}</h3>
+        <p>{{ 'SETTINGS.APPEARANCE.CREATE_THEME_DESCRIPTION' | translate }}</p>
+      </div>
 
-    <button type="button" class="create-theme-button" (click)="openCreateTheme()">
-      <mat-icon>add</mat-icon>
-      {{ 'SETTINGS.APPEARANCE.CREATE_THEME' | translate }}
-    </button>
-  </section>
+      <button type="button" class="create-theme-button" (click)="openCreateTheme()">
+        <mat-icon>add</mat-icon>
+        {{ 'SETTINGS.APPEARANCE.CREATE_THEME' | translate }}
+      </button>
+    </section>
 
-  <custom-theme-editor
-    *ngIf="showCustomThemeEditor"
-    [theme]="editingTheme"
-    (close)="closeCustomThemeEditor()"
-  ></custom-theme-editor>
+    <custom-theme-editor
+      *ngIf="showCustomThemeEditor"
+      [theme]="editingTheme"
+      (saved)="onThemeSaved($event)"
+      (cancelled)="closeCustomThemeEditor()"
+    ></custom-theme-editor>
+  </ng-container>
 </div>

@@ -1,13 +1,15 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, inject } from '@angular/core';
 
 // Interfaces
 import { CustomTheme } from '@settings/interfaces/custom-theme.interface';
 
 // Services
 import { ThemePreference, ThemeService, ThemePalette } from '@core/services/theme.service';
-import { CustomThemeService } from '@settings/services/custom-theme.service';
+import { CustomThemeService, MAX_CUSTOM_THEMES, MAX_THEMES } from '@settings/services/custom-theme.service';
 import { AlertsService } from '@core/services/alerts.service';
 import { TranslateService } from '@ngx-translate/core';
+import { map } from 'rxjs';
+import { resolveThemeColors } from '../../../utils/theme-color-generator';
 
 @Component({
   selector: 'settings-theme',
@@ -16,6 +18,8 @@ import { TranslateService } from '@ngx-translate/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeComponent {
+  readonly maxThemes = MAX_THEMES;
+
   readonly themePreferences: {
     value: ThemePreference;
     label: string;
@@ -38,20 +42,24 @@ export class ThemeComponent {
   // CUSTOM THEME EDITOR
   showCustomThemeEditor = false;
   editingTheme: CustomTheme | null = null;
-  customThemes: CustomTheme[] = [];
 
-  private readonly _cdr = inject(ChangeDetectorRef);
+  private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly _theme = inject(ThemeService);
   private readonly _customThemeService = inject(CustomThemeService);
   private readonly _alerts = inject(AlertsService);
   private readonly _translate = inject(TranslateService);
 
-  constructor() {
-    this._customThemeService.themes$.subscribe(themes => {
-      this.customThemes = themes;
-      this._cdr.markForCheck();
-    });
-  }
+  // One async subscription in the template (the manual subscribe was never cancelled).
+  readonly vm$ = this._customThemeService.themes$.pipe(
+    map(themes => ({
+      canCreate: themes.length < MAX_CUSTOM_THEMES,
+      items: themes.map(theme => ({
+        theme,
+        light: resolveThemeColors(theme, 'light'),
+        dark: resolveThemeColors(theme, 'dark'),
+      })),
+    }))
+  );
 
   get currentPalette() {
     return this._theme.palette;
@@ -59,10 +67,6 @@ export class ThemeComponent {
 
   get currentThemePreference() {
     return this._theme.themePreference;
-  }
-
-  get isCustomThemeSelected(): boolean {
-    return this.currentPalette.startsWith('custom:');
   }
 
   selectThemePreference(preference: ThemePreference): void {
@@ -95,7 +99,7 @@ export class ThemeComponent {
   }
 
   async deleteCustomTheme(theme: CustomTheme): Promise<void> {
-    const settingsDialog = document.querySelector<HTMLDialogElement>('.settings-modal');
+    const settingsDialog = this._host.closest('dialog') ?? document.body;
 
     const result = await this._alerts.showAlert({
       title: this._translate.instant('SETTINGS.CUSTOM_THEME.DELETE.TITLE'),
@@ -115,9 +119,7 @@ export class ThemeComponent {
     this._customThemeService.remove(theme.id);
   }
 
-  /**
-   * Escapes HTML characters to safely display the custom theme name in SweetAlert.
-   */
+  // Escapes HTML characters to safely display the custom theme name in SweetAlert.
   private escapeHtml(value: string): string {
     return value.replace(/[&<>"']/g, char => {
       const entities: Record<string, string> = {
@@ -130,5 +132,10 @@ export class ThemeComponent {
 
       return entities[char];
     });
+  }
+
+  onThemeSaved(theme: CustomTheme): void {
+    if (!this.editingTheme) this.selectCustomTheme(theme); // new theme: preview it right away
+    this.closeCustomThemeEditor();
   }
 }

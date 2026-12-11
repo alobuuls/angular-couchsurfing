@@ -9,7 +9,12 @@
       <p>{{ 'SETTINGS.CUSTOM_THEME.CREATE_DESCRIPTION' | translate }}</p>
     </div>
 
-    <button type="button" class="close-button" (click)="cancel()">
+    <button
+      type="button"
+      class="close-button"
+      [attr.aria-label]="'SETTINGS.CUSTOM_THEME.CLOSE_EDITOR' | translate"
+      (click)="cancel()"
+    >
       <mat-icon>close</mat-icon>
     </button>
   </div>
@@ -36,9 +41,11 @@
 
   <!-- MODE SELECTOR -->
   <div class="editor-field">
-    <label>{{ 'SETTINGS.CUSTOM_THEME.MODE' | translate }}</label>
+    <label id="theme-mode-label">
+      {{ 'SETTINGS.CUSTOM_THEME.MODE' | translate }}
+    </label>
 
-    <div class="mode-selector">
+    <div class="mode-selector" role="group" aria-labelledby="theme-mode-label">
       <button
         *ngFor="let mode of modes"
         type="button"
@@ -47,8 +54,10 @@
         [attr.aria-pressed]="activeMode === mode.value"
         (click)="selectMode(mode.value)"
       >
-        <mat-icon>{{ mode.value === 'light' ? 'light_mode' : 'dark_mode' }}</mat-icon>
-        {{ mode.label }}
+        <mat-icon aria-hidden="true">
+          {{ mode.value === 'light' ? 'light_mode' : 'dark_mode' }}
+        </mat-icon>
+        {{ mode.label | translate }}
       </button>
     </div>
   </div>
@@ -58,7 +67,7 @@
     <label>{{ 'SETTINGS.CUSTOM_THEME.COLORS' | translate }}</label>
 
     <div class="color-fields">
-      <div class="color-field" *ngFor="let key of colorKeys">
+      <div class="color-field" *ngFor="let key of keys">
         <label [for]="'color-' + key">
           {{ 'SETTINGS.CUSTOM_THEME.' + (key | uppercase) | translate }}
         </label>
@@ -67,23 +76,14 @@
           <input
             [id]="'color-' + key"
             type="color"
-            [value]="currentColors[key]"
-            (input)="
-              key === 'primary'
-                ? updatePrimaryColor($any($event.target).value)
-                : updateColor(key, $any($event.target).value)
-            "
+            [value]="colors[key]"
+            (input)="updateColor(key, $any($event.target).value)"
           />
 
-          <span>{{ currentColors[key] }}</span>
+          <span>{{ colors[key] }}</span>
         </div>
 
-        <button
-          *ngIf="key !== 'primary' && overrides[activeMode].includes(key)"
-          type="button"
-          class="reset-color-btn"
-          (click)="resetColor(key)"
-        >
+        <button *ngIf="isOverridden(key)" type="button" class="reset-color-btn" (click)="resetColor(key)">
           {{ 'SETTINGS.CUSTOM_THEME.RESET_COLOR' | translate }}
         </button>
       </div>
@@ -96,11 +96,11 @@
 
     <div
       class="theme-live-preview"
-      [style.backgroundColor]="currentColors.background"
-      [style.color]="currentColors.text"
-      [style.borderColor]="currentColors.secondary"
+      [style.backgroundColor]="colors.background"
+      [style.color]="colors.text"
+      [style.borderColor]="colors.secondary"
     >
-      <div class="preview-surface" [style.backgroundColor]="currentColors.surface">
+      <div class="preview-surface" [style.backgroundColor]="colors.surface">
         <strong>
           {{ 'SETTINGS.CUSTOM_THEME.PREVIEW_TITLE' | translate }}
         </strong>
@@ -110,15 +110,15 @@
         </p>
 
         <div class="preview-buttons">
-          <span class="preview-button" [style.backgroundColor]="currentColors.primary">
+          <span class="preview-button" [style.backgroundColor]="colors.primary">
             {{ 'SETTINGS.CUSTOM_THEME.PRIMARY' | translate }}
           </span>
 
-          <span class="preview-button" [style.backgroundColor]="currentColors.secondary">
+          <span class="preview-button" [style.backgroundColor]="colors.secondary">
             {{ 'SETTINGS.CUSTOM_THEME.SECONDARY' | translate }}
           </span>
 
-          <span class="preview-button" [style.backgroundColor]="currentColors.accent">
+          <span class="preview-button" [style.backgroundColor]="colors.accent">
             {{ 'SETTINGS.CUSTOM_THEME.ACCENT' | translate }}
           </span>
         </div>
@@ -132,7 +132,7 @@
       {{ 'SETTINGS.CUSTOM_THEME.CANCEL' | translate }}
     </button>
 
-    <button type="button" class="save-button" [disabled]="!canSave" (click)="saveTheme()">
+    <button type="button" class="save-button" [disabled]="!canSave" (click)="save()">
       {{ (theme ? 'SETTINGS.CUSTOM_THEME.SAVE_CHANGES' : 'SETTINGS.CUSTOM_THEME.SAVE') | translate }}
     </button>
   </div>

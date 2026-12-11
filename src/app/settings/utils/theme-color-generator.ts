@@ -1,6 +1,53 @@
-import { CustomThemeColors, CustomThemeMode } from '@settings/interfaces/custom-theme.interface';
+import { CustomTheme, CustomThemeColors, CustomThemeMode } from '@settings/interfaces/custom-theme.interface';
 
-type GeneratedColors = Pick<CustomThemeColors, 'primary' | 'secondary' | 'accent' | 'background' | 'surface'>;
+type GeneratedColors = Pick<CustomThemeColors, 'secondary' | 'accent' | 'background' | 'surface'>;
+
+const DEFAULT_PRIMARY = '#3265a8';
+const DARK_TEXT = '#1f2937';
+const LIGHT_TEXT = '#f1f5f9';
+
+function luminance(hex: string): number {
+  const { r, g, b } = hexToRgb(hex);
+  const [R, G, B] = [r, g, b].map(v => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+}
+
+function contrastRatio(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/** Dark or light text, whichever reads better on the background. */
+const readableText = (background: string): string => (contrastRatio(DARK_TEXT, background) >= contrastRatio(LIGHT_TEXT, background) ? DARK_TEXT : LIGHT_TEXT);
+
+function resolvePrimary(overrides: CustomTheme['overrides'], mode: CustomThemeMode): string {
+  const own = overrides[mode].primary;
+  if (own) return own;
+
+  const other: CustomThemeMode = mode === 'light' ? 'dark' : 'light';
+  const fromOther = overrides[other].primary;
+  return adaptPrimaryColor(fromOther ?? DEFAULT_PRIMARY, fromOther ? other : 'light', mode);
+}
+
+/** The full palette for a mode: manual choices first, derived values for the rest. */
+export function resolveThemeColors(theme: Pick<CustomTheme, 'overrides'>, mode: CustomThemeMode): CustomThemeColors {
+  const own = theme.overrides[mode];
+  const primary = resolvePrimary(theme.overrides, mode);
+  const generated = generateThemeColors(primary, mode);
+  const background = own.background ?? generated.background;
+
+  return {
+    primary,
+    secondary: own.secondary ?? generated.secondary,
+    accent: own.accent ?? generated.accent,
+    background,
+    surface: generated.surface,
+    text: readableText(background),
+  };
+}
 
 // Converts a HEX color into RGB values.
 function hexToRgb(hex: string): { r: number; g: number; b: number } {
@@ -106,7 +153,6 @@ export function generateThemeColors(primary: string, mode: CustomThemeMode): Gen
   const isDark = mode === 'dark';
 
   return {
-    primary,
     secondary: mixColors(primary, '#ffffff', isDark ? 0.25 : 0.35),
     accent: hslToHex((h + 150) % 360, Math.max(45, Math.min(s, 75)), isDark ? 65 : 55),
     background: mixColors(primary, isDark ? '#000000' : '#ffffff', 0.94),

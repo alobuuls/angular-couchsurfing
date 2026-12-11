@@ -77,16 +77,16 @@
           ></button>
 
           <button
-            *ngIf="customTheme && customThemePalette"
+            *ngIf="customTheme$ | async as custom"
             type="button"
             class="btn-tint custom"
-            [style.--custom-theme-primary]="customTheme.colors.light.primary"
-            [style.--custom-theme-secondary]="customTheme.colors.light.secondary"
-            [attr.aria-label]="customTheme.name + ' palette'"
-            [title]="customTheme.name"
-            [class.selected]="currentPalette === customThemePalette"
-            [attr.aria-pressed]="currentPalette === customThemePalette"
-            (click)="selectPalette(customThemePalette)"
+            [style.--custom-theme-primary]="custom.primary"
+            [style.--custom-theme-secondary]="custom.secondary"
+            [attr.aria-label]="custom.name + ' palette'"
+            [title]="custom.name"
+            [class.selected]="currentPalette === custom.palette"
+            [attr.aria-pressed]="currentPalette === custom.palette"
+            (click)="selectPalette(custom.palette)"
           ></button>
         </div>
       </div>
