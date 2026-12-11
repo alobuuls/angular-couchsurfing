@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, combineLatest } from 'rxjs';
 
 // Utils
 import { DraftState } from '@settings/utils/draft-state';
@@ -7,10 +7,17 @@ import { applyCustomTheme, clearCustomTheme } from '@settings/utils/custom-theme
 
 // Services
 import { CustomThemeService } from '@settings/services/custom-theme.service';
+import { resolveThemeColors } from '@settings/utils/theme-color-generator';
+
+const BUILT_IN_PALETTES = ['ocean', 'coastal', 'pink', 'lavender'] as const;
+const PREFERENCES = ['system', 'light', 'dark'] as const;
+const CUSTOM_PREFIX = 'custom:';
+const THEME_KEY = 'theme';
+const PALETTE_KEY = 'themePalette';
 
 export type ThemeMode = 'light' | 'dark';
-export type ThemePreference = 'system' | ThemeMode;
-export type BuiltInThemePalette = 'coastal' | 'ocean' | 'pink' | 'lavender';
+export type ThemePreference = (typeof PREFERENCES)[number];
+export type BuiltInThemePalette = (typeof BUILT_IN_PALETTES)[number];
 export type ThemePalette = BuiltInThemePalette | `custom:${string}`;
 
 interface ThemeSettings {
@@ -23,110 +30,56 @@ const DEFAULT_SETTINGS: ThemeSettings = {
   palette: 'ocean',
 };
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class ThemeService {
-  private readonly themeKey = 'theme';
-  private readonly paletteKey = 'themePalette';
-
-  private readonly _settings = new DraftState<ThemeSettings>(this.readSettings(), settings => this.persistSettings(settings));
+  // Order matters: the initializers below use the fields declared above them.
+  private readonly _customThemes = inject(CustomThemeService);
+  private readonly _systemQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  private readonly _settings = new DraftState<ThemeSettings>(this.readSettings(), s => this.persistSettings(s));
+  private readonly _mode$ = new BehaviorSubject<ThemeMode>('light');
 
   readonly dirty$ = this._settings.dirty$;
-
-  // Notifies components when the theme changes.
-  private themeSubject = new BehaviorSubject<ThemeMode>('light');
-  readonly themeChanges$ = this.themeSubject.asObservable();
-
-  private currentTheme: ThemeMode = 'light';
-  private systemThemeQuery?: MediaQueryList;
-
-  // Detects system theme changes while automatic mode is active and prevent a system change from overwriting the custom theme mode.
-  private readonly onSystemThemeChange = (event: MediaQueryListEvent): void => {
-    if (this.themePreference === 'system') {
-      this.applyTheme(event.matches ? 'dark' : 'light');
-
-      if (this.palette.startsWith('custom:')) {
-        this.applyCustomPalette(this.palette);
-      }
-    }
-  };
-
-  private readonly _customThemes = inject(CustomThemeService);
+  readonly themeChanges$ = this._mode$.asObservable();
 
   constructor() {
-    this._customThemes.themes$.subscribe(() => {
-      const palette = this.palette;
+    // Any change (draft, custom themes, OS theme) re-renders. Preview and revert need no manual apply.
+    combineLatest([this._settings.value$, this._customThemes.themes$]).subscribe(() => this.render());
 
-      if (!palette.startsWith('custom:')) return;
-
-      const themeId = palette.slice(7);
-      const theme = this.findCustomTheme(themeId);
-
-      if (!theme) {
-        // The selected custom theme no longer exists.
-        this._settings.set({
-          preference: 'system',
-          palette: 'ocean',
-        });
-
-        this._settings.commit();
-        this.applySettings(this._settings.value);
-        return;
-      }
-
-      // Refresh the selected custom theme when its colors or mode change.
-      this.applyPalette(palette);
+    this._systemQuery.addEventListener('change', () => {
+      if (this.themePreference === 'system') this.render();
     });
   }
 
-  // CURRENT SETTINGS
   get theme(): ThemeMode {
-    return this.currentTheme;
+    return this._mode$.value;
   }
 
   get themePreference(): ThemePreference {
     return this._settings.value.preference;
   }
 
+  /** The palette in use. A deleted custom theme falls back to Ocean without touching any setting. */
   get palette(): ThemePalette {
-    return this._settings.value.palette;
+    const { palette } = this._settings.value;
+    return this.isKnownPalette(palette) ? palette : 'ocean';
   }
 
-  // INITIALIZATION
-  // Initializes the theme preference and palette.
-  initTheme(): void {
-    this.applySettings(this._settings.value);
-  }
-
-  // PREVIEW SETTINGS (without saving)
   previewThemePreference(preference: ThemePreference): void {
-    this._settings.set({
-      ...this._settings.value,
-      preference,
-    });
-    this.applyThemePreference(preference);
+    this._settings.set({ ...this._settings.value, preference });
   }
 
   previewPalette(palette: ThemePalette): void {
-    this._settings.set({
-      ...this._settings.value,
-      palette,
-    });
-    this.applyPalette(palette);
+    this._settings.set({ ...this._settings.value, palette });
   }
 
-  // SAVE / DISCARD
   commitSettings(): void {
     this._settings.commit();
   }
 
   revertSettings(): void {
     this._settings.revert();
-    this.applySettings(this._settings.value);
   }
 
-  // IMMEDIATE SETTINGS (menu)
   setThemePreference(preference: ThemePreference): void {
     this.previewThemePreference(preference);
     this.commitSettings();
@@ -141,78 +94,34 @@ export class ThemeService {
     this.commitSettings();
   }
 
-  // APPLY SETTINGS
-  private applySettings(settings: ThemeSettings): void {
-    this.applyThemePreference(settings.preference);
-    this.applyPalette(settings.palette);
-  }
-
-  private applyThemePreference(preference: ThemePreference): void {
-    this.stopListeningToSystemTheme();
-
-    if (preference === 'system') {
-      this.systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-      this.applyTheme(this.systemThemeQuery.matches ? 'dark' : 'light');
-
-      this.systemThemeQuery.addEventListener('change', this.onSystemThemeChange);
-      return;
-    }
-
-    this.applyTheme(preference);
-  }
-
-  private applyTheme(theme: ThemeMode): void {
-    this.currentTheme = theme;
-    document.documentElement.classList.toggle('dark-theme', theme === 'dark');
-    this.themeSubject.next(theme);
-
-    if (this.palette.startsWith('custom:')) this.applyCustomPalette(this.palette);
-  }
-
-  private applyPalette(palette: ThemePalette): void {
+  private render(): void {
     const root = document.documentElement;
+    const { preference } = this._settings.value;
+    const mode: ThemeMode = preference === 'system' ? (this._systemQuery.matches ? 'dark' : 'light') : preference;
 
-    // Remove any previously applied custom theme.
     clearCustomTheme(root);
-
     root.classList.remove('theme-coastal', 'theme-pink', 'theme-lavender');
+    root.classList.toggle('dark-theme', mode === 'dark');
 
-    if (palette.startsWith('custom:')) {
-      this.applyCustomPalette(palette);
-      return;
-    }
+    const palette = this.palette;
+    const custom = palette.startsWith(CUSTOM_PREFIX) ? this._customThemes.find(palette.slice(CUSTOM_PREFIX.length)) : undefined;
 
-    // Restore the selected light/dark preference for built-in themes.
-    this.applyThemePreference(this.themePreference);
+    if (custom) applyCustomTheme(resolveThemeColors(custom, mode), root);
+    else if (palette !== 'ocean') root.classList.add(`theme-${palette}`);
 
-    if (palette !== 'ocean') {
-      root.classList.add(`theme-${palette}`);
-    }
+    if (mode !== this._mode$.value) this._mode$.next(mode);
   }
 
-  private applyCustomPalette(palette: ThemePalette): void {
-    const theme = this.findCustomTheme(palette.slice(7));
-
-    if (!theme) {
-      this.applyThemePreference(this.themePreference);
-      return;
-    }
-    const mode = this.currentTheme;
-
-    applyCustomTheme(theme, mode);
+  private isKnownPalette(value: string | null): value is ThemePalette {
+    if (!value) return false;
+    if (value.startsWith(CUSTOM_PREFIX)) return !!this._customThemes.find(value.slice(CUSTOM_PREFIX.length));
+    return (BUILT_IN_PALETTES as readonly string[]).includes(value);
   }
 
-  private stopListeningToSystemTheme(): void {
-    this.systemThemeQuery?.removeEventListener('change', this.onSystemThemeChange);
-    this.systemThemeQuery = undefined;
-  }
-
-  // PERSISTENCE
-  private persistSettings(settings: ThemeSettings): void {
+  private persistSettings({ preference, palette }: ThemeSettings): void {
     try {
-      localStorage.setItem(this.themeKey, settings.preference);
-      localStorage.setItem(this.paletteKey, settings.palette);
+      localStorage.setItem(THEME_KEY, preference);
+      localStorage.setItem(PALETTE_KEY, palette);
     } catch {
       // Storage unavailable: keep settings in memory.
     }
@@ -220,28 +129,15 @@ export class ThemeService {
 
   private readSettings(): ThemeSettings {
     try {
-      const preference = localStorage.getItem(this.themeKey);
-      const palette = localStorage.getItem(this.paletteKey);
+      const preference = localStorage.getItem(THEME_KEY);
+      const palette = localStorage.getItem(PALETTE_KEY);
 
       return {
-        preference: preference === 'light' || preference === 'dark' || preference === 'system' ? preference : DEFAULT_SETTINGS.preference,
-
-        palette:
-          palette === 'coastal' || palette === 'ocean' || palette === 'pink' || palette === 'lavender' || (palette?.startsWith('custom:') && palette.length > 7)
-            ? (palette as ThemePalette)
-            : DEFAULT_SETTINGS.palette,
+        preference: (PREFERENCES as readonly string[]).includes(preference ?? '') ? (preference as ThemePreference) : DEFAULT_SETTINGS.preference,
+        palette: this.isKnownPalette(palette) ? palette : DEFAULT_SETTINGS.palette,
       };
     } catch {
       return { ...DEFAULT_SETTINGS };
     }
-  }
-
-  findCustomTheme(id: string) {
-    return this._customThemes.find(id);
-  }
-
-  isValidPalette(palette: ThemePalette): boolean {
-    if (!palette.startsWith('custom:')) return true;
-    return !!this.findCustomTheme(palette.slice(7));
   }
 }

@@ -955,6 +955,7 @@
       "ACCENT": "Accent",
       "BACKGROUND": "Background",
       "RESET_COLOR": "Reset to automatic",
+      "CLOSE_EDITOR": "Close editor",
       "CANCEL": "Cancel",
       "SAVE": "Save theme",
       "SAVE_CHANGES": "Save changes",

@@ -7,6 +7,15 @@ import { LanguageService } from '@core/services/language.service';
 /* Interfaces */
 import { Language } from '@type/word.types';
 import { CustomThemeService } from '@settings/services/custom-theme.service';
+import { map, Observable } from 'rxjs';
+import { resolveThemeColors } from '../../settings/utils/theme-color-generator';
+
+interface MenuCustomTheme {
+  name: string;
+  palette: ThemePalette;
+  primary: string;
+  secondary: string;
+}
 
 @Component({
   selector: 'app-menu',
@@ -99,24 +108,18 @@ export class MenuComponent {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly _customThemes = inject(CustomThemeService);
 
-  // ==========================================
-  // CURRENT SETTINGS
-  // ==========================================
+  readonly customTheme$: Observable<MenuCustomTheme | null> = this._customThemes.themes$.pipe(
+    map(themes => {
+      const theme = themes[0];
+      if (!theme) return null;
+
+      const { primary, secondary } = resolveThemeColors(theme, 'light');
+      return { name: theme.name, palette: `custom:${theme.id}` as ThemePalette, primary, secondary };
+    })
+  );
 
   get currentPalette(): ThemePalette {
     return this._theme.palette;
-  }
-
-  get customTheme() {
-    return this._customThemes.themes[0] ?? null;
-  }
-
-  get customThemePalette(): ThemePalette | null {
-    return this.customTheme ? `custom:${this.customTheme.id}` : null;
-  }
-
-  get customThemeColor(): string {
-    return this.customTheme?.colors.light.primary ?? '#3265a8';
   }
 
   get currentLanguage(): Language {

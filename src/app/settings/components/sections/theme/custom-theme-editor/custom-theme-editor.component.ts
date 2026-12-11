@@ -1,22 +1,21 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
 
 // Interfaces
 import {
   CustomTheme,
   CustomThemeColors,
-  CustomThemeColorsByMode,
   CustomThemeMode,
-  CustomThemeOverrideKey,
   CustomThemeOverrides,
-  EditableThemeColorKey,
-  THEME_EDITABLE_COLOR_KEYS,
+  MAX_THEME_NAME_LENGTH,
+  THEME_OVERRIDABLE_KEYS,
+  ThemeOverridableKey,
 } from '@settings/interfaces/custom-theme.interface';
 
 // Services
 import { CustomThemeService } from '@settings/services/custom-theme.service';
 
 // Utils
-import { adaptPrimaryColor, generateThemeColors } from '@settings/utils/theme-color-generator';
+import { resolveThemeColors } from '@settings/utils/theme-color-generator';
 
 @Component({
   selector: 'custom-theme-editor',
@@ -24,191 +23,77 @@ import { adaptPrimaryColor, generateThemeColors } from '@settings/utils/theme-co
   styleUrls: ['./custom-theme-editor.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CustomThemeEditorComponent {
+export class CustomThemeEditorComponent implements OnInit {
   @Input() theme: CustomTheme | null = null;
+  @Output() saved = new EventEmitter<CustomTheme>();
+  @Output() cancelled = new EventEmitter<void>();
 
-  @Output() close = new EventEmitter<void>();
-
-  private readonly _customThemeService = inject(CustomThemeService);
-
-  readonly colorKeys = THEME_EDITABLE_COLOR_KEYS;
-
-  readonly modes: { value: CustomThemeMode; label: string }[] = [
-    { value: 'light', label: 'Light' },
-    { value: 'dark', label: 'Dark' },
+  readonly keys = THEME_OVERRIDABLE_KEYS;
+  readonly maxNameLength = MAX_THEME_NAME_LENGTH;
+  readonly modes: { value: CustomThemeMode; icon: string; label: string }[] = [
+    { value: 'light', icon: 'light_mode', label: 'SETTINGS.APPEARANCE.LIGHT' },
+    { value: 'dark', icon: 'dark_mode', label: 'SETTINGS.APPEARANCE.DARK' },
   ];
 
   name = '';
   activeMode: CustomThemeMode = 'light';
+  colors!: CustomThemeColors; // resolved palette of the active mode, computed once per change
 
-  colors: CustomThemeColorsByMode = {
-    light: {
-      primary: '#3265a8',
-      secondary: '#729bd1',
-      accent: '#f59e0b',
-      background: '#f8fafc',
-      surface: '#ffffff',
-      text: '#1f2937',
-    },
-    dark: {
-      primary: '#78a9df',
-      secondary: '#496b91',
-      accent: '#e8a94f',
-      background: '#18212e',
-      surface: '#222e3d',
-      text: '#f1f5f9',
-    },
-  };
+  private overrides: CustomTheme['overrides'] = { light: {}, dark: {} };
+  private readonly _themes = inject(CustomThemeService);
 
-  overrides: CustomThemeOverrides = {
-    light: [],
-    dark: [],
-  };
-
-  // INITIALIZATION
   ngOnInit(): void {
     if (this.theme) {
       this.name = this.theme.name;
-      this.colors = {
-        light: { ...this.theme.colors.light },
-        dark: { ...this.theme.colors.dark },
-      };
-      this.overrides = {
-        light: [...this.theme.overrides.light],
-        dark: [...this.theme.overrides.dark],
-      };
-      return;
+      this.overrides = structuredClone(this.theme.overrides);
     }
-
-    this.generateAllColors();
+    this.refresh();
   }
 
-  // CURRENT PALETTE
-  get currentColors(): CustomThemeColors {
-    return this.colors[this.activeMode];
-  }
-
-  // VALIDATION
   get isNameTaken(): boolean {
-    return this._customThemeService.isNameTaken(this.name, this.theme?.id);
-  }
-
-  get isNameValid(): boolean {
-    return !!this.name.trim() && !this.isNameTaken && this.name.trim().length <= 30;
+    return this._themes.isNameTaken(this.name, this.theme?.id);
   }
 
   get canSave(): boolean {
-    return this.isNameValid;
+    const name = this.name.trim();
+    return !!name && name.length <= this.maxNameLength && !this.isNameTaken;
   }
 
-  // CHANGE ACTIVE MODE
+  isOverridden(key: ThemeOverridableKey): boolean {
+    return this.overrides[this.activeMode][key] !== undefined;
+  }
+
   selectMode(mode: CustomThemeMode): void {
     this.activeMode = mode;
+    this.refresh();
   }
 
-  // UPDATE PRIMARY COLOR
-  updatePrimaryColor(value: string): void {
-    const otherMode: CustomThemeMode = this.activeMode === 'light' ? 'dark' : 'light';
-
-    const otherPrimary = adaptPrimaryColor(value, this.activeMode, otherMode);
-
-    this.colors = {
-      ...this.colors,
-      [this.activeMode]: {
-        ...this.colors[this.activeMode],
-        primary: value,
-      },
-      [otherMode]: {
-        ...this.colors[otherMode],
-        primary: otherPrimary,
-      },
-    };
-    this.generateAllColors();
+  updateColor(key: ThemeOverridableKey, value: string): void {
+    this.setModeOverrides({ ...this.overrides[this.activeMode], [key]: value });
   }
 
-  // UPDATE MANUAL COLOR
-  updateColor(key: EditableThemeColorKey, value: string): void {
-    if (key === 'primary') {
-      this.updatePrimaryColor(value);
-      return;
-    }
-
-    const mode = this.activeMode;
-
-    this.colors = {
-      ...this.colors,
-      [mode]: {
-        ...this.colors[mode],
-        [key]: value,
-      },
-    };
-
-    const overrides = new Set(this.overrides[mode]);
-    overrides.add(key as CustomThemeOverrideKey);
-
-    this.overrides = {
-      ...this.overrides,
-      [mode]: Array.from(overrides),
-    };
+  resetColor(key: ThemeOverridableKey): void {
+    const next = { ...this.overrides[this.activeMode] };
+    delete next[key];
+    this.setModeOverrides(next);
   }
 
-  // RESET MANUAL COLOR TO AUTOMATIC
-  resetColor(key: CustomThemeOverrideKey): void {
-    const mode = this.activeMode;
-    const overrides = this.overrides[mode].filter(item => item !== key);
-
-    this.overrides = {
-      ...this.overrides,
-      [mode]: overrides,
-    };
-
-    this.generateModeColors(mode);
-  }
-
-  // GENERATE BOTH PALETTES
-  private generateAllColors(): void {
-    this.generateModeColors('light');
-    this.generateModeColors('dark');
-  }
-
-  // GENERATE COLORS FOR ONE MODE, KEEPING MANUAL OVERRIDES
-  private generateModeColors(mode: CustomThemeMode): void {
-    const generated = generateThemeColors(this.colors[mode].primary, mode);
-    const current = this.colors[mode];
-
-    const nextColors: CustomThemeColors = {
-      ...current,
-      primary: generated.primary,
-      secondary: this.overrides[mode].includes('secondary') ? current.secondary : generated.secondary,
-      accent: this.overrides[mode].includes('accent') ? current.accent : generated.accent,
-      background: this.overrides[mode].includes('background') ? current.background : generated.background,
-      surface: generated.surface,
-    };
-
-    this.colors = {
-      ...this.colors,
-      [mode]: nextColors,
-    };
-  }
-
-  // SAVE
-  saveTheme(): void {
+  save(): void {
     if (!this.canSave) return;
-
-    const savedTheme = this._customThemeService.save({
-      ...(this.theme ? { id: this.theme.id } : {}),
-      name: this.name,
-      colors: this.colors,
-      overrides: this.overrides,
-    });
-
-    if (!savedTheme) return;
-
-    this.close.emit();
+    const saved = this._themes.save({ id: this.theme?.id, name: this.name, overrides: this.overrides });
+    if (saved) this.saved.emit(saved);
   }
 
-  // CLOSE
   cancel(): void {
-    this.close.emit();
+    this.cancelled.emit();
+  }
+
+  private setModeOverrides(next: CustomThemeOverrides): void {
+    this.overrides = { ...this.overrides, [this.activeMode]: next };
+    this.refresh();
+  }
+
+  private refresh(): void {
+    this.colors = resolveThemeColors({ overrides: this.overrides }, this.activeMode);
   }
 }

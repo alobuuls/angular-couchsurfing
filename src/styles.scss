@@ -172,225 +172,67 @@
   --color-male: #4e90b6;
 }
 
-//  Pink Blossom — Light
+// Pink Blossom — Light
 .theme-pink {
-  /* Brand */
   --color-primary: #d95785;
-  --color-primary-light: color-mix(in srgb, var(--color-primary) 60%, #ffffff);
-  --color-primary-dark: color-mix(in srgb, var(--color-primary) 75%, #000000);
   --color-secondary: #b477a0;
   --color-accent: #e5b85c;
-
-  /* Backgrounds & Surfaces */
   --color-background: #fff1f5;
   --color-surface: #ffffff;
-
-  /* Text */
   --color-text: #3d2630;
-  --color-text-secondary: color-mix(in srgb, var(--color-text) 70%, var(--color-surface));
-  --color-text-muted: color-mix(in srgb, var(--color-text) 50%, var(--color-surface));
-
-  /* Borders */
-  --color-border: color-mix(in srgb, var(--color-text) 15%, var(--color-surface));
-
-  /* Interaction */
-  --color-primary-hover: color-mix(in srgb, var(--color-primary) 85%, var(--color-primary-dark));
-  --color-primary-active: var(--color-primary-dark);
-
-  /* Feedback */
-  --color-success: #4f8f67;
-  --color-danger: #c95c52;
-  --color-warning: var(--color-accent);
-  --color-info: var(--color-primary);
-
-  /* Cards */
-  --color-card-hover: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
 }
 
-//  Pink Blossom — Dark
+// Pink Blossom — Dark
 .theme-pink.dark-theme {
-  /* Brand */
   --color-primary: #c95d83;
-  --color-primary-light: color-mix(in srgb, var(--color-primary) 70%, #ffffff);
-  --color-primary-dark: color-mix(in srgb, var(--color-primary) 70%, #000000);
   --color-secondary: #c18bb0;
   --color-accent: #d8ae57;
-
-  /* Backgrounds & Surfaces */
   --color-background: color-mix(in srgb, #21151c 94%, var(--color-primary));
   --color-surface: color-mix(in srgb, #30202a 90%, var(--color-primary));
-
-  /* Text */
   --color-text: #f9eaf0;
-  --color-text-secondary: color-mix(in srgb, var(--color-text) 72%, var(--color-background));
-  --color-text-muted: color-mix(in srgb, var(--color-text) 50%, var(--color-background));
-
-  /* Borders */
-  --color-border: color-mix(in srgb, var(--color-text) 15%, var(--color-surface));
-
-  /* Interaction */
-  --color-primary-hover: color-mix(in srgb, var(--color-primary) 75%, var(--color-primary-light));
-  --color-primary-active: var(--color-primary-dark);
-
-  /* Feedback */
-  --color-success: #69a87d;
-  --color-danger: #d8756b;
-  --color-warning: var(--color-accent);
-  --color-info: var(--color-primary-light);
-
-  /* Cards */
-  --color-card-hover: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
 }
 
-//  Lavender Nomad — Light
+// Lavender Nomad — Light
 .theme-lavender {
-  /* Brand */
   --color-primary: #8064a2;
-  --color-primary-light: color-mix(in srgb, var(--color-primary) 60%, #ffffff);
-  --color-primary-dark: color-mix(in srgb, var(--color-primary) 75%, #000000);
   --color-secondary: #7896c8;
   --color-accent: #d9b878;
-
-  /* Backgrounds & Surfaces */
   --color-background: #ede5f5;
   --color-surface: #ffffff;
-
-  /* Text */
   --color-text: #392f46;
-  --color-text-secondary: color-mix(in srgb, var(--color-text) 70%, var(--color-surface));
-  --color-text-muted: color-mix(in srgb, var(--color-text) 50%, var(--color-surface));
-
-  /* Borders */
-  --color-border: color-mix(in srgb, var(--color-text) 15%, var(--color-surface));
-
-  /* Interaction */
-  --color-primary-hover: color-mix(in srgb, var(--color-primary) 85%, var(--color-primary-dark));
-  --color-primary-active: var(--color-primary-dark);
-
-  /* Feedback */
-  --color-success: #4f8f67;
-  --color-danger: #c95c52;
-  --color-warning: var(--color-accent);
-  --color-info: var(--color-primary);
-
-  /* Cards */
-  --color-card-hover: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
 }
 
-//  Lavender Nomad — Dark
+// Lavender Nomad — Dark
 .theme-lavender.dark-theme {
-  /* Brand */
   --color-primary: #a58bc5;
-  --color-primary-light: color-mix(in srgb, var(--color-primary) 70%, #ffffff);
-  --color-primary-dark: color-mix(in srgb, var(--color-primary) 70%, #000000);
   --color-secondary: #96acd8;
   --color-accent: #e2c98d;
-
-  /* Backgrounds & Surfaces */
   --color-background: color-mix(in srgb, #201929 94%, var(--color-primary));
   --color-surface: color-mix(in srgb, #2c2338 90%, var(--color-primary));
-
-  /* Text */
   --color-text: #f0eaf7;
-  --color-text-secondary: color-mix(in srgb, var(--color-text) 72%, var(--color-background));
-  --color-text-muted: color-mix(in srgb, var(--color-text) 50%, var(--color-background));
-
-  /* Borders */
-  --color-border: color-mix(in srgb, var(--color-text) 15%, var(--color-surface));
-
-  /* Interaction */
-  --color-primary-hover: color-mix(in srgb, var(--color-primary) 75%, var(--color-primary-light));
-  --color-primary-active: var(--color-primary-dark);
-
-  /* Feedback */
-  --color-success: #69a87d;
-  --color-danger: #d8756b;
-  --color-warning: var(--color-accent);
-  --color-info: var(--color-primary-light);
-
-  /* Cards */
-  --color-card-hover: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
 }
 
-//  Coastal Nomad — Light
+// Coastal Nomad — Light
 .theme-coastal {
-  /* Brand */
   --color-primary: #277c7a;
-  --color-primary-light: color-mix(in srgb, var(--color-primary) 60%, #ffffff);
-  --color-primary-dark: color-mix(in srgb, var(--color-primary) 75%, #000000);
   --color-secondary: #c97855;
   --color-accent: #e5b85c;
-
-  /* Backgrounds & Surfaces */
   --color-background: #f5f1e8;
   --color-surface: #ffffff;
-
-  /* Text */
   --color-text: #2b2d2f;
-  --color-text-secondary: color-mix(in srgb, var(--color-text) 70%, var(--color-surface));
-  --color-text-muted: color-mix(in srgb, var(--color-text) 50%, var(--color-surface));
-
-  /* Borders */
-  --color-border: color-mix(in srgb, var(--color-text) 15%, var(--color-surface));
-
-  /* Interaction */
-  --color-primary-hover: color-mix(in srgb, var(--color-primary) 85%, var(--color-primary-dark));
-  --color-primary-active: var(--color-primary-dark);
-
-  /* Feedback */
-  --color-success: #4f8f67;
-  --color-danger: #c95c52;
-  --color-warning: var(--color-accent);
-  --color-info: var(--color-primary);
-
-  /* Cards */
-  --color-card-hover: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
 }
 
-//  Coastal Nomad — Dark
+// Coastal Nomad — Dark
 .theme-coastal.dark-theme {
-  /* Brand */
   --color-primary: #2f7773;
-  --color-primary-light: color-mix(in srgb, var(--color-primary) 70%, #ffffff);
-  --color-primary-dark: color-mix(in srgb, var(--color-primary) 70%, #000000);
   --color-secondary: #cb623b;
   --color-accent: #d8ae57;
-
-  /* Backgrounds & Surfaces */
   --color-background: color-mix(in srgb, #101214 94%, var(--color-primary));
   --color-surface: color-mix(in srgb, #191d1f 90%, var(--color-primary));
-
-  /* Text */
   --color-text: #e8efec;
-  --color-text-secondary: color-mix(in srgb, var(--color-text) 72%, var(--color-background));
-  --color-text-muted: color-mix(in srgb, var(--color-text) 50%, var(--color-background));
-
-  /* Borders */
-  --color-border: color-mix(in srgb, var(--color-text) 15%, var(--color-surface));
-
-  /* Interaction */
-  --color-primary-hover: color-mix(in srgb, var(--color-primary) 75%, var(--color-primary-light));
-  --color-primary-active: var(--color-primary-dark);
-
-  /* Feedback */
-  --color-success: #69a87d;
-  --color-danger: #d8756b;
-  --color-warning: var(--color-accent);
-  --color-info: var(--color-primary-light);
-
-  /* Cards */
-  --color-card-hover: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
 }
 
-/* Angular Material — Theme Colors */
-:root,
-.dark-theme,
-.theme-coastal,
-.theme-coastal.dark-theme,
-.theme-pink,
-.theme-pink.dark-theme,
-.theme-lavender,
-.theme-lavender.dark-theme {
+:root {
   --mat-paginator-container-background-color: var(--color-surface);
   --mat-paginator-container-text-color: var(--color-text);
   --mdc-filled-text-field-container-color: var(--color-surface);
@@ -405,10 +247,7 @@
 
 /* MAP COLORS */
 //  — LIGHT THEMES
-:root,
-.theme-coastal:not(.dark-theme),
-.theme-pink:not(.dark-theme),
-.theme-lavender:not(.dark-theme) {
+:root {
   --map-country-empty: color-mix(in srgb, var(--color-text) 5%, var(--color-surface));
   --map-country-low: color-mix(in srgb, var(--color-primary-light) 75%, var(--color-surface));
   --map-country-medium: color-mix(in srgb, var(--color-secondary) 60%, var(--color-surface));
@@ -427,92 +266,18 @@
   --map-country-border: color-mix(in srgb, var(--color-text) 90%, #000000);
 }
 
-/* Ensure the selected palette's dark values win. */
-.theme-coastal.dark-theme,
-.theme-pink.dark-theme,
-.theme-lavender.dark-theme {
-  --map-country-empty: color-mix(in srgb, var(--color-surface) 95%, var(--color-background));
-  --map-country-low: color-mix(in srgb, var(--color-primary-dark) 75%, transparent);
-  --map-country-medium: color-mix(in srgb, var(--color-secondary) 60%, var(--color-surface));
-  --map-country-high: color-mix(in srgb, var(--color-primary) 95%, var(--color-surface));
-  --map-country-winner: color-mix(in srgb, var(--color-primary) 50%, rgba(255, 166, 0, 0.7));
-  --map-country-border: color-mix(in srgb, var(--color-text) 90%, #000000);
-}
-
 /* Custom themes */
-.theme-custom {
-  /* Brand */
-  --color-primary-light: color-mix(in srgb, var(--color-primary) 60%, #ffffff);
-  --color-primary-dark: color-mix(in srgb, var(--color-primary) 75%, #000000);
 
-  /* Text */
+// Preserve custom theme text colors
+.theme-custom {
   --color-text-secondary: color-mix(in srgb, var(--color-text) 70%, var(--color-background));
   --color-text-muted: color-mix(in srgb, var(--color-text) 50%, var(--color-background));
-
-  /* Borders */
-  --color-border: color-mix(in srgb, var(--color-text) 15%, var(--color-surface));
-
-  /* Interaction */
-  --color-primary-hover: color-mix(in srgb, var(--color-primary) 85%, var(--color-primary-dark));
-  --color-primary-active: var(--color-primary-dark);
-
-  /* Feedback */
-  --color-success: #4f8f67;
-  --color-danger: #c95c52;
-  --color-warning: var(--color-accent);
-  --color-info: var(--color-primary);
-
-  /* Cards */
-  --color-card-hover: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
 }
 
-/* Custom themes — Dark */
 .theme-custom.dark-theme {
-  /* Brand */
-  --color-primary-light: color-mix(in srgb, var(--color-primary) 70%, #ffffff);
-  --color-primary-dark: color-mix(in srgb, var(--color-primary) 70%, #000000);
-
-  /* Text */
   --color-text-secondary: color-mix(in srgb, var(--color-text) 72%, var(--color-background));
   --color-text-muted: color-mix(in srgb, var(--color-text) 50%, var(--color-background));
-
-  /* Borders */
-  --color-border: color-mix(in srgb, var(--color-text) 15%, var(--color-surface));
-
-  /* Interaction */
-  --color-primary-hover: color-mix(in srgb, var(--color-primary) 75%, var(--color-primary-light));
-  --color-primary-active: var(--color-primary-dark);
-
-  /* Feedback */
-  --color-success: #69a87d;
-  --color-danger: #d8756b;
-  --color-warning: var(--color-accent);
-  --color-info: var(--color-primary-light);
-
-  /* Cards */
-  --color-card-hover: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
 }
-
-/* Custom theme map colors — Light */
-.theme-custom {
-  --map-country-empty: color-mix(in srgb, var(--color-text) 5%, var(--color-surface));
-  --map-country-low: color-mix(in srgb, var(--color-primary-light) 75%, var(--color-surface));
-  --map-country-medium: color-mix(in srgb, var(--color-secondary) 60%, var(--color-surface));
-  --map-country-high: color-mix(in srgb, var(--color-primary) 95%, var(--color-surface));
-  --map-country-winner: color-mix(in srgb, var(--color-primary) 50%, rgba(255, 0, 0, 0.7));
-  --map-country-border: color-mix(in srgb, var(--color-text) 90%, var(--color-surface));
-}
-
-// /* Custom theme map colors — Dark */
-// .theme-custom.dark-theme {
-//   --map-country-empty: color-mix(in srgb, var(--color-surface) 95%, var(--color-background));
-//   --map-country-low: color-mix(in srgb, var(--color-primary-dark) 75%, var(--color-surface));
-//   --map-country-medium: color-mix(in srgb, var(--color-secondary) 65%, var(--color-surface));
-//   --map-country-high: color-mix(in srgb, var(--color-primary) 90%, var(--color-surface));
-//   --map-country-winner: color-mix(in srgb, var(--color-primary) 50%, rgba(255, 0, 0, 0.7));
-//   --map-country-border: color-mix(in srgb, var(--color-text) 35%, var(--color-surface));
-// }
-
 /* =========================================================
   4. PRELOADER
    ========================================================= */

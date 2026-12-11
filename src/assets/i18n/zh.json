@@ -969,6 +969,7 @@
       "ACCENT": "强调色",
       "BACKGROUND": "背景",
       "RESET_COLOR": "重置为自动颜色",
+      "CLOSE_EDITOR": "关闭编辑器",
       "CANCEL": "取消",
       "SAVE": "保存主题",
       "SAVE_CHANGES": "保存更改",

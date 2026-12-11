@@ -8,11 +8,10 @@ import { LanguageService } from '@core/services/language.service';
   template: '<router-outlet></router-outlet>',
 })
 export class AppComponent {
-  private readonly _theme = inject(ThemeService);
   private readonly _language = inject(LanguageService);
 
   constructor() {
-    this._theme.initTheme();
+    inject(ThemeService); // its constructor applies the saved theme
     this._language.initLanguage();
   }
 }
