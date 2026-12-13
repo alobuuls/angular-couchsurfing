@@ -1,4 +1,4 @@
-# 🌎 Angular Couchsurfing Dashboard
+# 🌎 Angular Memorystay Dashboard
 
 <p align="center">
 
@@ -58,7 +58,7 @@
 
 # 🌐 Live Demo
 
-🔗 **[Open Angular Couchsurfing Dashboard](https://alobuuls.github.io/angular-couchsurfing/)**
+🔗 **[Open Angular Memorystay Dashboard](https://alobuuls.github.io/angular-couchsurfing/)**
 
 The application is deployed as a static Angular application using GitHub Pages.
 
@@ -66,7 +66,7 @@ The application is deployed as a static Angular application using GitHub Pages.
 
 # 📖 Description
 
-> [!NOTE] **Angular Couchsurfing Dashboard** is an Angular 16 application focused on managing, filtering,
+> [!NOTE] **Angular Memorystay Dashboard** is an Angular 16 application focused on managing, filtering,
 > visualizing, and analyzing traveler information through an interactive dashboard.
 
 The application allows users to:
@@ -839,7 +839,8 @@ Before making changes, please read the:
 For issues, use the appropriate GitHub template:
 
 - **Bug Report** → **[`.github/ISSUE_TEMPLATE/bug_report.md`](.github/ISSUE_TEMPLATE/bug_report.md)**
-- **Feature Request** → **[`.github/ISSUE_TEMPLATE/feature_request.md`](.github/ISSUE_TEMPLATE/feature_request.md)**
+- **Feature Request** →
+  **[`.github/ISSUE_TEMPLATE/feature_request.md`](.github/ISSUE_TEMPLATE/feature_request.md)**
 
 For code contributions, open a Pull Request using the repository's Pull Request template.
 
@@ -856,5 +857,5 @@ This project is intended for educational and portfolio purposes.
 Created by **Alondra Francisco**.
 
 - GitHub: [@alobuuls](https://github.com/alobuuls)
-- Repository: [Angular Couchsurfing Dashboard](https://github.com/alobuuls/angular-couchsurfing)
-- Live Demo: [Angular Couchsurfing Dashboard](https://alobuuls.github.io/angular-couchsurfing/)
+- Repository: [Angular Memorystay Dashboard](https://github.com/alobuuls/angular-couchsurfing)
+- Live Demo: [Angular Memorystay Dashboard](https://alobuuls.github.io/angular-couchsurfing/)

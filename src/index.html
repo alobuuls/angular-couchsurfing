@@ -2,10 +2,68 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>Couchsurfing</title>
+    <title>Memorystay</title>
     <base href="/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <!-- General -->
+    <meta
+      name="description"
+      content="Memorystay: Manage, filter, and analyze your guests and travelers with interactive maps, statistics, and a custom-built dashboard. By Alondra Francisco."
+    />
+    <meta name="author" content="Alondra Francisco" />
+    <meta
+      name="keywords"
+      content="Memorystay, Alondra Francisco, huéspedes, viajeros, travellers, travel, trip, alobuuls"
+    />
+    <meta name="application-name" content="Memorystay" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://alobuuls.github.io/angular-couchsurfing/" />
+
+    <!-- Open Graph: Facebook, Instagram, WhatsApp, LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Memorystay" />
+    <meta property="og:title" content="Memorystay" />
+    <meta
+      property="og:description"
+      content="Memorystay: Manage, filter, and analyze your guests and travelers with interactive maps, statistics, and a custom-built dashboard. By Alondra Francisco."
+    />
+    <meta property="og:url" content="https://alobuuls.github.io/angular-couchsurfing/" />
+    <meta property="og:image" content="https://alobuuls.github.io/angular-couchsurfing/assets/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Memorystay, panel de huéspedes y viajeros" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:locale:alternate" content="es_MX" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Memorystay" />
+    <meta
+      name="twitter:description"
+      content="Memorystay: Manage, filter, and analyze your guests and travelers with interactive maps, statistics, and a custom-built dashboard. By Alondra Francisco."
+    />
+    <meta name="twitter:image" content="https://alobuuls.github.io/angular-couchsurfing/assets/images/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Memorystay, Guests and Traveler Panel" />
+
+    <!-- Browser bar color (kept in sync with the active theme by the script below) -->
+    <meta name="theme-color" content="#2457a7" />
+    <meta name="msapplication-TileColor" content="#2457a7" />
+    <meta name="msapplication-TileImage" content="assets/favicons/mstile-144x144.png" />
+
+    <!-- Installable app (iOS / Android) -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Memorystay" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/favicons/site.webmanifest" />
+
     <link
       rel="preload"
       href="assets/fonts/poiret-one/poiret-one-variable.woff2"
@@ -47,6 +105,21 @@
         const validPalettes = ['coastal', 'ocean', 'pink', 'lavender'];
 
         validPalettes.includes(palette) ? root.classList.add(`theme-${palette}`) : root.classList.add('theme-ocean');
+      })();
+    </script>
+
+    <script>
+      (function () {
+        const root = document.documentElement;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const sync = () => {
+          const color = getComputedStyle(root).getPropertyValue('--color-primary').trim();
+          if (color) meta.setAttribute('content', color);
+        };
+
+        // Re-sync when the theme or palette changes, and once the styles have loaded.
+        new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class', 'style'] });
+        window.addEventListener('load', sync);
       })();
     </script>
   </head>
