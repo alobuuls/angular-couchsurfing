@@ -1,0 +1,14 @@
+{
+  "name": "Memorystay",
+  "short_name": "Memorystay",
+  "description": "Memorystay: Manage, filter, and analyze your guests and travelers with interactive maps, statistics, and a custom-built dashboard. By Alondra Francisco.",
+  "start_url": "../../",
+  "scope": "../../",
+  "display": "standalone",
+  "theme_color": "#2457a7",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
